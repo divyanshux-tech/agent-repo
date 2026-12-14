@@ -1,4 +1,4 @@
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 def generate_explanation(destination: Dict[str, Any], user_context: Dict[str, Any], score_breakdown: Dict[str, float], is_hidden_alt: bool = False) -> str:
     parts = []

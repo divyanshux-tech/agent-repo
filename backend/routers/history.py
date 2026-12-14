@@ -1,5 +1,5 @@
 import logging
-from fastapi import APIRouter, HTTPException, Header, Query
+from fastapi import APIRouter, HTTPException, Query
 from typing import Optional
 from db.supabase_client import get_supabase
 
@@ -32,7 +32,7 @@ async def toggle_pin(trip_id: str, user_id: Optional[str] = Query(None), pinned:
     try:
         supabase.table("trips").update({"is_pinned": pinned}).eq("id", trip_id).eq("user_id", user_id).execute()
         return {"success": True}
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Database error")
 
 @router.patch("/{trip_id}/archive")
@@ -43,7 +43,7 @@ async def toggle_archive(trip_id: str, user_id: Optional[str] = Query(None), arc
     try:
         supabase.table("trips").update({"is_archived": archived}).eq("id", trip_id).eq("user_id", user_id).execute()
         return {"success": True}
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Database error")
 
 @router.patch("/{trip_id}/rename")
@@ -54,7 +54,7 @@ async def rename_trip(trip_id: str, request: RenameRequest, user_id: Optional[st
     try:
         supabase.table("trips").update({"title": request.title}).eq("id", trip_id).eq("user_id", user_id).execute()
         return {"success": True}
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Database error")
 
 @router.delete("/{trip_id}")
@@ -65,7 +65,7 @@ async def delete_trip(trip_id: str, user_id: Optional[str] = Query(None)):
     try:
         supabase.table("trips").update({"is_deleted": True}).eq("id", trip_id).eq("user_id", user_id).execute()
         return {"success": True}
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Database error")
 
 @router.get("/{trip_id}")

@@ -1,7 +1,5 @@
-import asyncio
 import logging
 import time
-import uuid
 from enum import Enum
 from fastapi import WebSocket
 
@@ -44,10 +42,6 @@ class VoiceSession:
             "created_at": time.time(),
             "last_active": time.time()
         }
-        
-    def generate_turn_id(self) -> str:
-        self.active_turn_id = str(uuid.uuid4())
-        return self.active_turn_id
         
     async def set_state(self, state: VoiceState):
         self.state = state

@@ -3,9 +3,8 @@ import logging
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from services.voice.gemini_live_gateway import GeminiLiveGateway
-from services.voice.voice_gateway import VoiceGateway
 from services.auth import get_current_user
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query, Response
+from fastapi import Query, Response
 from fastapi.responses import StreamingResponse
 import edge_tts
 import os

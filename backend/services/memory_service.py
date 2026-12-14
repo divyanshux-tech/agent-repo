@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import Optional, Dict, List, Any
+from typing import Optional
 from db.supabase_client import supabase
 
 logger = logging.getLogger(__name__)

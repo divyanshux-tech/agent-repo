@@ -1,5 +1,5 @@
 from typing import List, Optional
-from models.chat import Intent, OrchestratorTurnResult, TripRequirements, Message
+from models.chat import OrchestratorTurnResult, Message
 from services.conversation.nlu_schema import NLUInput
 from services.conversation.nlu_service import NLUService
 from services.conversation.state_updater import StateUpdater
@@ -170,47 +170,3 @@ async def handle_chat_turn(request) -> OrchestratorTurnResult:
         is_code_mixed=request.is_code_mixed,
         current_state=request.current_state,
     )
-
-
-async def parse_intent(message: str, history: List[Message]) -> Intent:
-    result = await handle_turn(message=message, history=history)
-    state = result.updated_state
-    return Intent(
-        intent=result.action,
-        language=result.language,
-        trip_requirements=TripRequirements(
-            source=_location_name(state.get("origin")),
-            destination=_location_name(state.get("destination")),
-            travel_date=_travel_date(state.get("travel_dates")),
-            days=_scalar_value(state.get("duration_days")),
-            travellers=_scalar_value(state.get("travellers")),
-            total_budget_inr=(state.get("budget") or {}).get("amount"),
-            interests=state.get("interests", []),
-            spending_style="standard",
-            constraints={
-                "constraints": state.get("constraints", []),
-                "excluded_preferences": state.get("excluded_preferences", []),
-            },
-        ),
-        missing_required_fields=result.missing_required_fields,
-        next_question=result.nlu.get("next_question"),
-        user_facing_message=result.user_facing_message,
-    )
-
-
-def _location_name(value):
-    if isinstance(value, dict):
-        return value.get("canonical_value") or value.get("canonical") or value.get("raw_value") or value.get("raw")
-    return value
-
-
-def _scalar_value(value):
-    if isinstance(value, dict):
-        return value.get("value")
-    return value
-
-
-def _travel_date(value):
-    if isinstance(value, dict):
-        return value.get("start") or value.get("exact_date") or value.get("raw_value")
-    return value

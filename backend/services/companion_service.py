@@ -8,7 +8,6 @@ from typing import List, Optional
 import google.generativeai as genai
 import cloudinary
 import cloudinary.uploader
-import requests
 
 from db.supabase_client import get_supabase
 from models.companion import PackingChecklist, PackingItem, TripDocument, FlightStatusData

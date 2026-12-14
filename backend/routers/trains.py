@@ -1,1 +1,0 @@
-# GET /trains/search endpoint

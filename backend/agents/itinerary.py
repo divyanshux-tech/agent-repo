@@ -1,6 +1,5 @@
 import json
 import logging
-from datetime import datetime
 from pydantic import ValidationError, TypeAdapter
 
 from models.itinerary_schemas import Itinerary

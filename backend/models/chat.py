@@ -36,14 +36,6 @@ class Intent(BaseModel):
     next_question: Optional[str] = None
     user_facing_message: str
 
-class ChatResponse(BaseModel):
-    type: str
-    message: Optional[str] = None
-    content: Optional[str] = None
-    language: Optional[str] = None
-    data: Optional[Any] = None
-    status: Optional[str] = None
-
 class OrchestratorTurnResult(BaseModel):
     action: str
     intent: str

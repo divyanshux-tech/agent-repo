@@ -1,1 +1,0 @@
-# GET /flights/search endpoint

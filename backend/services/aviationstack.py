@@ -12,14 +12,6 @@ class AviationstackRateLimitedError(Exception): pass
 # In-memory cache: { "from_to_date": (expiry_timestamp, [raw_rows]) }
 _FLIGHT_CACHE: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}
 
-def _should_retry_httpx(exc: Exception) -> bool:
-    if isinstance(exc, httpx.TransportError):
-        return True
-    if isinstance(exc, httpx.HTTPStatusError):
-        if exc.response.status_code >= 500:
-            return True
-    return False
-
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=1, max=4),

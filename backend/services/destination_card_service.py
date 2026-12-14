@@ -4,7 +4,6 @@ Returns rich place cards for a destination using Geoapify Places API + curated f
 Each card has: name, category, description, image_url, lat, lon, rating
 """
 import os
-import asyncio
 import httpx
 from typing import List, Dict, Any
 

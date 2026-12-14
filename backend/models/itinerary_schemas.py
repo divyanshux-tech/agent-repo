@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, model_validator, field_validator
+from pydantic import BaseModel, Field, model_validator
 from typing import Literal, List, Optional
 from datetime import date, datetime, timedelta
 

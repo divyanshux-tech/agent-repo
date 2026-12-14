@@ -222,7 +222,7 @@ class VoiceGateway:
         if not session.panorama_active or not session.current_scene_id:
             return
         
-        from services.panorama_service import get_related_scenes, get_scene_by_id, build_panorama_event
+        from services.panorama_service import get_related_scenes, build_panorama_event
         related = get_related_scenes(session.current_scene_id, limit=4)
         
         # Pick next related scene for forward/next directions
@@ -1078,19 +1078,6 @@ IMPORTANT:
     # ──────────────────────────────────────────────────────────────────────────
     # Language detection helpers
     # ──────────────────────────────────────────────────────────────────────────
-    def _detect_language(self, text: str) -> str:
-        hindi_words = {"mujhe", "mein", "hai", "hoon", "chahiye", "karo", "jaana", "kahan",
-                       "dikhao", "kitne", "nahi", "aur", "bahut", "ek", "do", "kya", "ye",
-                       "wahan", "acha", "bilkul", "haan", "theek", "bolo", "kar", "se", "ke"}
-        words = set(text.lower().split())
-        has_hindi = bool(words & hindi_words)
-        has_english = any(len(w) > 3 and w.isalpha() and w not in hindi_words for w in words)
-        if has_hindi and has_english:
-            return "hinglish"
-        elif has_hindi:
-            return "hi-IN"
-        return "en-IN"
-
     def _tts_language(self, lang: str) -> str:
         if lang in ("hi-IN", "hi"):
             return "hi-IN"

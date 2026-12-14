@@ -1,1 +1,0 @@
-// Open-Meteo API integration

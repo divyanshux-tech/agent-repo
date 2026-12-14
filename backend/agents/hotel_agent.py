@@ -1,4 +1,3 @@
-import asyncio
 from models.candidate import HotelCandidate
 
 async def search_hotels(destination: str, checkin: str, checkout: str, guests: int, nights: int = 4):

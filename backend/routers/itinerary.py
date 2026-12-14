@@ -1,6 +1,4 @@
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from typing import Optional
 
 from db.supabase_client import supabase
 from agents.itinerary import generate_itinerary, regenerate_single_day, ItineraryGenerationError
@@ -27,7 +25,7 @@ async def api_generate_itinerary(trip_id: str):
     except ValueError as e:
         # e.g., validation failed early before generating
         raise HTTPException(status_code=422, detail=str(e))
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Unexpected internal error")
 
 @router.get("")
@@ -74,5 +72,5 @@ async def api_regenerate_day(trip_id: str, day_number: int):
         raise HTTPException(status_code=422, detail=str(e))
     except ItineraryGenerationError as e:
         raise HTTPException(status_code=422, detail=str(e))
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="Unexpected internal error")

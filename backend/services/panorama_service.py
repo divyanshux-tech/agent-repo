@@ -7,7 +7,6 @@ Loads the curated 200-scene Indian panorama database and provides:
 """
 import json
 import logging
-import os
 import re
 from pathlib import Path
 from typing import Optional
@@ -91,16 +90,6 @@ def get_related_scenes(scene_id: str, limit: int = 5) -> list[dict]:
         if s:
             result.append(s)
     return result
-
-
-def get_scenes_by_city(city: str, limit: int = 6) -> list[dict]:
-    city_l = city.lower()
-    return [s for s in _SCENES if s["city"].lower() == city_l][:limit]
-
-
-def get_scenes_by_category(category: str, limit: int = 6) -> list[dict]:
-    cat_l = category.lower()
-    return [s for s in _SCENES if s.get("category", "").lower() == cat_l][:limit]
 
 
 def scene_preview(scene: dict) -> dict:

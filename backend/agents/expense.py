@@ -1,7 +1,6 @@
 import json
 import os
 import time
-from typing import Optional
 
 from models.expense_schemas import ExpenseEstimateRequest, ExpenseEstimateResponse, ExpenseBreakdown
 from db.supabase_client import supabase

@@ -1,1 +1,0 @@
-// User and assistant message bubbles

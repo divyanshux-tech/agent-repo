@@ -1,14 +1,12 @@
 import os
 from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form
 from pydantic import BaseModel
-from typing import List, Optional
 from services.companion_service import (
     generate_packing_checklist,
     update_packing_item,
     upload_document,
     get_documents,
-    get_flight_status,
-    CompanionServiceError
+    get_flight_status
 )
 
 router = APIRouter()

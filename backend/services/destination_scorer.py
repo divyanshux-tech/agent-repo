@@ -92,7 +92,6 @@ def novelty_bonus(footfall: str, user_prefers_offbeat: bool, user_avoids_offbeat
     return 0.1
 
 import httpx
-import asyncio
 from datetime import datetime
 
 async def get_weather_signal(dest_name: str, travel_month: int) -> float:

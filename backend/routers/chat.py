@@ -26,7 +26,6 @@ from agents.activity_agent import search_activities
 from agents.budget_optimizer import optimize
 from agents.hotel_agent import search_hotels
 from agents.orchestrator import handle_chat_turn
-from agents.travel_agent import search_travel  # noqa: F401 — kept for import compat
 from models.chat import ChatRequest
 from services.estimator_service import estimate_expenses
 from services.rag_service import answer as rag_answer

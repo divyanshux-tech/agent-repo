@@ -21,9 +21,6 @@ def calc_sustainability(hotel: HotelCandidate, activities: List[ActivityCandidat
             score += 0.1
     return min(1.0, score)
 
-def calc_crowd_score(date_str: str, destination: str) -> float:
-    return 0.8  # Mock
-
 def optimize(travel_candidates: List[FlightCandidate | TrainCandidate], 
              hotel_candidates: List[HotelCandidate], 
              activity_candidates: List[ActivityCandidate],

@@ -12,7 +12,7 @@ from typing import Optional, List, Dict, Any
 from google import genai
 from google.genai.types import (
     LiveConnectConfig, SpeechConfig, VoiceConfig,
-    PrebuiltVoiceConfig, Content, Part, Tool, FunctionDeclaration,
+    PrebuiltVoiceConfig, Tool, FunctionDeclaration,
     LiveClientToolResponse, FunctionResponse
 )
 from fastapi import WebSocket
@@ -40,13 +40,6 @@ class ConversationBuffer:
         self.turns.append({"role": role, "text": text})
         if entities:
             self.entity_memory.update(entities)
-
-    def get_context_for_prompt(self) -> str:
-        lines = [f"{t['role']}: {t['text']}" for t in self.turns]
-        return "\n".join(lines[-10:])  # last 10 turns
-
-    def get_entity(self, key: str) -> Any:
-        return self.entity_memory.get(key)
 
 
 # ── Native Gemini Function Declarations ─────────────────────────────────────

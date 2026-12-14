@@ -1,5 +1,5 @@
-from fastapi import APIRouter, Request, HTTPException, Query
-from typing import List, Optional
+from fastapi import APIRouter, HTTPException, Query
+from typing import List
 import json
 
 from models.travel_schemas import TravelSearchRequest, TravelSearchResult, TravelCandidate
