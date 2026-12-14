@@ -146,7 +146,7 @@ Answer:"""
         try:
             genai.configure(api_key=api_key)
             model = genai.GenerativeModel(
-                "gemini-2.0-flash",
+                os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-lite-latest"),
                 generation_config=genai.types.GenerationConfig(temperature=0.55),
             )
             response = await model.generate_content_async(synthesis_prompt)

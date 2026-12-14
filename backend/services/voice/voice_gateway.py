@@ -507,7 +507,7 @@ class VoiceGateway:
                     logger.warning(f"Failed to build memory ctx: {e}")
 
             model = genai.GenerativeModel(
-                "gemini-2.0-flash",
+                os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-lite-latest"),
                 system_instruction=VOICE_SYSTEM_PROMPT + state_ctx + memory_ctx,
                 generation_config=genai.types.GenerationConfig(
                     temperature=0.8,
@@ -688,7 +688,7 @@ End with: suggest ONE thing the user can do next (look left, explore nearby plac
 Generate the tour narration now:"""
 
         try:
-            model = genai.GenerativeModel("gemini-2.0-flash",
+            model = genai.GenerativeModel(os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-lite-latest"),
                 generation_config=genai.types.GenerationConfig(temperature=0.9, max_output_tokens=200))
             response = await asyncio.to_thread(model.generate_content, prompt)
             return response.text.strip()
@@ -1020,7 +1020,7 @@ IMPORTANT:
 - Return ONLY the JSON, no markdown or preamble"""
 
             model = genai.GenerativeModel(
-                "gemini-2.0-flash",
+                os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-lite-latest"),
                 generation_config={"response_mime_type": "application/json"},
             )
             response = await asyncio.to_thread(

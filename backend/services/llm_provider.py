@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 class LLMProvider:
     """Provider for orchestrator/NLU calls, prioritizing Groq for text and Gemini as fallback."""
 
-    def __init__(self, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, model_name: str = os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-lite-latest")):
         self.model_name = model_name
         self.api_key = os.environ.get("GEMINI_API_KEY")
         self._configured = False
