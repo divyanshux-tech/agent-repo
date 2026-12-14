@@ -240,7 +240,7 @@ const Hero = ({ onStart }) => {
           Free 360° tours with a voice guide — in Hindi, Hinglish & English
         </motion.div>
 
-        <h1 className="max-w-4xl font-display text-[44px] font-light leading-[1.02] tracking-tight text-white sm:text-[64px] lg:text-[88px]">
+        <h1 className="max-w-4xl font-display text-[32px] leading-[1.02] tracking-tight text-white sm:text-[42px] lg:text-[52px]">
           <SplitWords text="Discover India," delay={0.3} />
           <br />
           <span className="italic">
@@ -299,7 +299,7 @@ const Hero = ({ onStart }) => {
             transition={{ duration: 0.5 }}
             className="mb-3 text-right"
           >
-            <div className="font-display text-[22px] italic text-white">{current.name}</div>
+            <div className="font-display text-[18px] italic text-white">{current.name}</div>
             <div className="flex items-center justify-end gap-1 text-[12px] text-white/60"><MapPin size={12} /> {current.place}</div>
           </motion.div>
         </AnimatePresence>
@@ -349,7 +349,7 @@ const DestinationMarquee = () => {
       <div className="mask-fade-x flex">
         <div className="flex shrink-0 animate-marquee items-center gap-10 pr-10 hover:[animation-play-state:paused]">
           {[...names, ...names].map((n, i) => (
-            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-[28px] font-light italic text-ink-900/70 md:text-[34px]">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-[22px] italic text-ink-900/70 md:text-[26px]">
               {n}
               <svg width="14" height="14" viewBox="0 0 14 14" className="text-saffron-500" aria-hidden="true">
                 <path d="M7 0c1.5 3 1.5 5 0 7-1.5-2-1.5-4 0-7zM7 7c1.5 3 1.5 5 0 7-1.5-2-1.5-4 0-7zM0 7c3-1.5 5-1.5 7 0-2 1.5-4 1.5-7 0zM7 7c3-1.5 5-1.5 7 0-2 1.5-4 1.5-7 0z" fill="currentColor" />
@@ -393,7 +393,7 @@ const LiveGuideSection = ({ onStart }) => {
       <div className="relative mx-auto max-w-7xl px-6 md:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal><div className="eyebrow mb-5 text-peacock-300">Free · Immersive · Narrated live</div></Reveal>
-          <h2 className="font-display text-[40px] font-light leading-[1.05] tracking-tight md:text-[64px]">
+          <h2 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[42px]">
             <SplitWords text="Stand on the ghats." />
             <br />
             <span className="italic text-gradient-peacock"><SplitWords text="Your guide is already talking." delay={0.2} /></span>
@@ -602,7 +602,7 @@ const VoiceSection = ({ onStart }) => {
         {/* Copy + chat */}
         <div className="order-1 lg:order-2">
           <Reveal><div className="eyebrow mb-5 text-saffron-600">Voice-first travel agent</div></Reveal>
-          <h2 className="font-display text-[40px] font-light leading-[1.05] tracking-tight md:text-[58px]">
+          <h2 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
             <SplitWords text="Just say it." />
             <span className="italic text-gradient-saffron"><SplitWords text="Nura handles the rest." delay={0.15} /></span>
           </h2>
@@ -704,7 +704,7 @@ const JourneySection = () => {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="max-w-2xl">
           <Reveal><div className="eyebrow mb-5 text-rani-500">One conversation</div></Reveal>
-          <h2 className="font-display text-[40px] font-light leading-[1.05] tracking-tight md:text-[58px]">
+          <h2 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
             <SplitWords text="From a passing thought" />
             <span className="italic text-gradient-saffron"><SplitWords text="to a planned journey." delay={0.15} /></span>
           </h2>
@@ -773,7 +773,7 @@ const DestinationsSection = ({ onStart }) => {
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <Reveal><div className="eyebrow mb-5 text-peacock-700">Where travellers are headed</div></Reveal>
-            <h2 className="font-display text-[40px] font-light leading-[1.05] tracking-tight md:text-[58px]">
+            <h2 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
               <SplitWords text="Twenty-eight states." />
               <span className="italic text-gradient-saffron"><SplitWords text="Endless stories." delay={0.15} /></span>
             </h2>
@@ -800,7 +800,7 @@ const DestinationsSection = ({ onStart }) => {
                     {d.tag}
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-5" style={{ transform: 'translateZ(40px)' }}>
-                    <div className="font-display text-[26px] font-medium leading-none text-white md:text-[30px]">{d.name}</div>
+                    <div className="font-display text-[21px] leading-none text-white md:text-[24px]">{d.name}</div>
                     <div className="mt-1 flex items-center gap-1 text-[12px] text-white/70"><MapPin size={11} /> {d.state}</div>
                     <p className="mt-3 max-h-0 overflow-hidden text-[13px] leading-relaxed text-white/80 opacity-0 transition-all duration-500 group-hover:max-h-24 group-hover:opacity-100">
                       {d.line}
@@ -827,7 +827,7 @@ const HowItWorks = () => (
     <div className="relative mx-auto max-w-7xl px-6 md:px-10">
       <div className="mx-auto mb-16 max-w-2xl text-center">
         <Reveal><div className="eyebrow mb-5 text-marigold-400">How it works</div></Reveal>
-        <h2 className="font-display text-[40px] font-light leading-[1.05] tracking-tight md:text-[58px]">
+        <h2 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
           <SplitWords text="Three steps." /> <span className="italic text-gradient-saffron"><SplitWords text="Zero tabs." delay={0.15} /></span>
         </h2>
       </div>
@@ -839,7 +839,7 @@ const HowItWorks = () => (
         ].map((s, i) => (
           <Reveal key={s.n} delay={i * 0.12}>
             <div className="group relative h-full overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-8 transition-all duration-500 hover:-translate-y-1 hover:border-marigold-400/30">
-              <div className="absolute -right-4 -top-6 font-display text-[140px] font-light leading-none text-white/[0.04] transition-colors duration-500 group-hover:text-marigold-400/10">{s.n}</div>
+              <div className="absolute -right-4 -top-6 font-display text-[88px] leading-none text-white/[0.04] transition-colors duration-500 group-hover:text-marigold-400/10">{s.n}</div>
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-saffron-gradient shadow-glow">
                 <s.icon size={20} className="text-white" />
               </div>
@@ -870,7 +870,7 @@ const CapabilitiesSection = () => {
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="mb-12 max-w-2xl">
           <Reveal><div className="eyebrow mb-5 text-saffron-600">Everything in one place</div></Reveal>
-          <h2 className="font-display text-[36px] font-light leading-[1.08] tracking-tight md:text-[48px]">
+          <h2 className="font-display text-[28px] leading-[1.08] tracking-tight md:text-[34px]">
             A full travel desk, <span className="italic text-gradient-saffron">in one conversation.</span>
           </h2>
         </div>
@@ -899,7 +899,7 @@ const FinalCTA = ({ onStart }) => (
     <div className="absolute left-1/2 top-1/3 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-r from-marigold-500/20 via-saffron-500/20 to-rani-500/20 blur-[120px]" />
     <div className="relative mx-auto max-w-4xl px-6 text-center">
       <Reveal><div className="eyebrow mb-6 text-marigold-400">Your next trip starts with a sentence</div></Reveal>
-      <h2 className="font-display text-[44px] font-light leading-[1.02] tracking-tight md:text-[76px]">
+      <h2 className="font-display text-[32px] leading-[1.02] tracking-tight md:text-[46px]">
         <SplitWords text="Kahan chalein?" />
       </h2>
       <Reveal delay={0.2}>

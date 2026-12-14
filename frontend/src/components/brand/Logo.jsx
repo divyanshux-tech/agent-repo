@@ -32,7 +32,7 @@ export const Logo = ({ dark = false, size = 36, className, showTagline = false }
   <div className={cn('flex items-center gap-2.5 select-none', className)}>
     <LogoMark size={size} className="shrink-0 drop-shadow-[0_6px_14px_rgba(239,108,30,0.35)]" />
     <div className="leading-none">
-      <div className={cn('font-display text-[21px] font-semibold tracking-tight', dark ? 'text-white' : 'text-ink-900')}>
+      <div className={cn('font-display text-[18px] font-semibold tracking-tight', dark ? 'text-white' : 'text-ink-900')}>
         Nura<span className="text-gradient-saffron">Travel</span>
       </div>
       {showTagline && (

@@ -283,7 +283,7 @@ export const VoiceSphere = ({
             {(state === 'LISTENING' || state === 'SPEAKING') && (
               <VoiceBars bars={5} className="h-4" barClassName={state === 'LISTENING' ? 'bg-peacock-300' : 'bg-marigold-300'} />
             )}
-            <span className="font-display text-[22px] font-light italic tracking-wide text-white">{stateLabel}</span>
+            <span className="font-display text-[18px] italic tracking-wide text-white">{stateLabel}</span>
             {(state === 'LISTENING' || state === 'SPEAKING') && (
               <VoiceBars bars={5} className="h-4" barClassName={state === 'LISTENING' ? 'bg-peacock-300' : 'bg-marigold-300'} />
             )}

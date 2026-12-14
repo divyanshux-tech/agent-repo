@@ -107,7 +107,7 @@ const DayCard = ({ day, index, totalBudget, isLast }) => {
         >
           <div>
             <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-400">Day {day.day}</div>
-            <div className="font-display text-[16px] font-medium leading-tight text-ink-900">
+            <div className="font-display text-[16px] leading-tight text-ink-900">
               {day.title || `Day ${day.day}`}
             </div>
           </div>
@@ -203,7 +203,7 @@ export const ItineraryView = ({ itinerary, onDownload }) => {
             <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-marigold-400">
               <CalendarDays size={11} /> Day-by-day itinerary
             </div>
-            <div className="font-display text-[28px] font-light leading-tight">
+            <div className="font-display text-[22px] leading-tight">
               {destination} <span className="italic text-gradient-saffron">· {totalDays} days</span>
             </div>
           </div>

@@ -30,7 +30,7 @@ export default function TrainCard({ candidate, onSelect }) {
 
         <div className="flex items-center justify-between gap-3">
           <div>
-            <div className="text-[24px] font-bold leading-none text-ink-900">{depTime}</div>
+            <div className="text-[20px] font-bold leading-none text-ink-900">{depTime}</div>
             <div className="mt-1 font-mono text-[12px] font-semibold tracking-wider text-ink-500">{candidate.from_code}</div>
           </div>
 
@@ -46,7 +46,7 @@ export default function TrainCard({ candidate, onSelect }) {
           </div>
 
           <div className="text-right">
-            <div className="text-[24px] font-bold leading-none text-ink-900">{arrTime}</div>
+            <div className="text-[20px] font-bold leading-none text-ink-900">{arrTime}</div>
             <div className="mt-1 font-mono text-[12px] font-semibold tracking-wider text-ink-500">{candidate.to_code}</div>
           </div>
         </div>

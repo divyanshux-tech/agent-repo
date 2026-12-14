@@ -150,7 +150,7 @@ export const AuthPage = () => {
               transition={{ duration: 0.25 }}
               className="mb-7"
             >
-              <h2 className="font-display text-[34px] font-normal leading-tight tracking-tight text-ink-900">
+              <h2 className="font-display text-[26px] font-normal leading-tight tracking-tight text-ink-900">
                 {mode === 'signup' ? <>Begin your <span className="italic text-gradient-saffron">journey</span></> : <>Welcome <span className="italic text-gradient-saffron">back</span></>}
               </h2>
               <p className="mt-2 text-[14px] text-ink-500">
@@ -422,7 +422,7 @@ const ShowcasePanel = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-          className="max-w-[520px] font-display text-[52px] font-light leading-[1.02] tracking-tight text-white xl:text-[60px]"
+          className="max-w-[520px] font-display text-[36px] leading-[1.02] tracking-tight text-white xl:text-[40px]"
         >
           One conversation away from your <span className="italic text-gradient-saffron">dream trip.</span>
         </motion.h1>

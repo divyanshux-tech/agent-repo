@@ -176,13 +176,13 @@ export default function PanoramaPanel({ scene, narration, relatedScenes = [], qu
           className="glass-dark pointer-events-auto flex items-center gap-3 rounded-2xl py-2.5 pl-2.5 pr-4"
         >
           <span
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-[22px]"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[18px]"
             style={{ background: `linear-gradient(135deg, ${catStyle.accent}33, ${catStyle.bg})` }}
           >
             {catStyle.icon}
           </span>
           <div>
-            <h2 className="font-display text-[20px] font-medium leading-tight">{currentScene?.name}</h2>
+            <h2 className="font-display text-[20px] leading-tight">{currentScene?.name}</h2>
             <p className="flex items-center gap-1 text-[12px]" style={{ color: catStyle.accent }}>
               <MapPin size={11} />
               {currentScene?.city}, {currentScene?.state}
@@ -352,7 +352,7 @@ export default function PanoramaPanel({ scene, narration, relatedScenes = [], qu
                     >
                       {/* Thumbnail */}
                       <div
-                        className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden text-[22px]"
+                        className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden text-[18px]"
                         style={{ background: rs_style.bg }}
                       >
                         {rs.preview_url

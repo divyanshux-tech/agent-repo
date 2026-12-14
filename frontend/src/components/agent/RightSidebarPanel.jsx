@@ -297,7 +297,7 @@ export const RightSidebarPanel = ({ type, onClose, onSearchResults }) => {
             <Icon size={17} className="text-white" />
           </div>
           <div>
-            <div className="font-display text-[22px] font-medium leading-tight text-ink-900">{titles[type]}</div>
+            <div className="font-display text-[18px] leading-tight text-ink-900">{titles[type]}</div>
             <div className="text-[10px] text-ink-400 uppercase tracking-wider font-semibold">{subtitles[type]}</div>
           </div>
         </div>

@@ -107,7 +107,7 @@ function renderMarkdown(text) {
     // Headings ##
     if (trimmed.startsWith('## ')) {
       elements.push(
-        <div key={key++} className="mb-1 mt-3 font-display text-[18px] font-medium text-ink-900">
+        <div key={key++} className="mb-1 mt-3 font-display text-[18px] text-ink-900">
           {trimmed.slice(3)}
         </div>
       );
@@ -115,7 +115,7 @@ function renderMarkdown(text) {
     }
     if (trimmed.startsWith('# ')) {
       elements.push(
-        <div key={key++} className="mb-1 mt-3 font-display text-[21px] font-medium text-ink-900">
+        <div key={key++} className="mb-1 mt-3 font-display text-[18px] text-ink-900">
           {trimmed.slice(2)}
         </div>
       );

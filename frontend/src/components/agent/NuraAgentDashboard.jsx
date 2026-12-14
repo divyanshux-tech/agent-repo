@@ -111,7 +111,7 @@ const HotelCard = ({ hotel }) => (
       <div className="absolute bottom-2.5 left-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">{hotel.category} · {hotel.price_band}</div>
     </div>
     <div className="p-4">
-      <div className="mb-3 line-clamp-2 font-display text-[16px] font-medium leading-tight text-ink-900">{hotel.name}</div>
+      <div className="mb-3 line-clamp-2 font-display text-[16px] leading-tight text-ink-900">{hotel.name}</div>
       <div className="flex items-end justify-between">
         <div>
           <div className="text-[18px] font-bold text-ink-900">₹{(hotel.price_total_inr || 0).toLocaleString('en-IN')}</div>
@@ -148,7 +148,7 @@ const PlaceCard = ({ card }) => (
       </div>
     )}
     <div className="absolute inset-x-0 bottom-0 p-3.5">
-      <div className="mb-1 font-display text-[17px] font-medium leading-tight text-white">{card.name}</div>
+      <div className="mb-1 font-display text-[17px] leading-tight text-white">{card.name}</div>
       <div className="line-clamp-2 text-[11.5px] leading-snug text-white/70">{card.description}</div>
     </div>
   </motion.div>
@@ -1267,7 +1267,7 @@ export const NuraAgentDashboard = () => {
             <AnimatePresence>
               {isSidebarOpen && (
                 <motion.span initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }}
-                  className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-white">
+                  className="whitespace-nowrap font-display text-[19px] tracking-tight text-white">
                   Nura<span className="text-gradient-saffron">Travel</span>
                 </motion.span>
               )}
@@ -1437,7 +1437,7 @@ export const NuraAgentDashboard = () => {
                 </motion.div>
                 <motion.h1
                   initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-                  className="mb-4 text-center font-display text-[46px] font-light leading-none tracking-tight text-ink-900 md:text-[68px]"
+                  className="mb-4 text-center font-display text-[32px] leading-none tracking-tight text-ink-900 md:text-[44px]"
                 >
                   Where shall we <span className="italic text-gradient-saffron pr-2">go?</span>
                 </motion.h1>
@@ -1525,7 +1525,7 @@ export const NuraAgentDashboard = () => {
                       <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-sand-100 bg-peacock-500" />
                     </div>
                     <div>
-                      <h2 className="font-display text-[19px] font-medium leading-tight tracking-tight text-ink-900">
+                      <h2 className="font-display text-[19px] leading-tight tracking-tight text-ink-900">
                         {isVoiceMode ? 'Live conversation' : 'Travel workspace'}
                       </h2>
                       <div className="text-[11.5px] font-medium text-ink-400">
@@ -1549,7 +1549,7 @@ export const NuraAgentDashboard = () => {
                     <div className="flex flex-col space-y-6">
                       {messages.length === 0 ? (
                         <div className="my-auto flex w-full flex-col items-center justify-center py-10">
-                          <p className="mb-10 text-center font-display text-[28px] font-light tracking-tight text-ink-700">
+                          <p className="mb-10 text-center font-display text-[22px] tracking-tight text-ink-700">
                             Start talking or type your <span className="italic text-gradient-saffron">travel query…</span>
                           </p>
                           <EmptyStateGrid />

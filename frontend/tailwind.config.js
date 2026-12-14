@@ -50,6 +50,23 @@ export default {
           700: '#0F766E',
         },
         gold: '#C9A15B',
+        // ── Night-forest surfaces + brass accents (chat & live voice) ──────
+        forest: {
+          950: '#040B09',
+          900: '#07110E',
+          850: '#0A1713',
+          800: '#0E1E19',
+          700: '#152B24',
+          600: '#1F3D34',
+          500: '#2E5246',
+        },
+        brass: {
+          200: '#F7E4B3',
+          300: '#F2D28A',
+          400: '#EBC05F',
+          500: '#E0AA3E',
+          600: '#C08C28',
+        },
         // Legacy tokens (kept so older class names keep working)
         nura: {
           orange: '#FF8A3D',
@@ -61,9 +78,9 @@ export default {
         }
       },
       fontFamily: {
-        display: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
-        serif:   ['Fraunces', 'Georgia', 'serif'],
-        sans:    ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans:    ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono:    ['"JetBrains Mono"', 'Fira Code', 'monospace'],
       },
       backgroundImage: {
