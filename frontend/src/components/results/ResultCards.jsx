@@ -9,6 +9,8 @@ import {
 import { cn } from '../../utils/cn';
 import { downloadItineraryPdf, openPlanPage, tripOf } from './ItineraryPlan';
 import MiniMap, { LAYER_COLORS, LINE_COLORS } from './MiniMap';
+import { useWikiPhoto } from '../../data/india/wikiPhotos';
+import { photoUrl, STANDARD_LABELS } from '../../lib/gems';
 
 /* ── shared bits ─────────────────────────────────────────────────────────── */
 const inr = (n) => (n == null ? '—' : `₹${Math.round(n).toLocaleString('en-IN')}`);
@@ -96,6 +98,13 @@ const Weather = ({ data, attribution }) => {
   );
 };
 
+/* a small square photo: the given image, else (for gems that name a Wikipedia article) a Wikimedia lead image */
+const Thumb = ({ src, item, className = 'h-12 w-12 rounded-lg' }) => {
+  const live = useWikiPhoto(src || !item?.wiki ? null : item, 330);
+  const url = src ? photoUrl(src) : live?.src;
+  return url ? <img src={url} alt="" loading="lazy" className={cn('shrink-0 object-cover', className)} /> : null;
+};
+
 const Places = ({ data, attribution }) => {
   const items = data.gems || data.results || [];
   const isGems = !!data.gems;
@@ -104,21 +113,89 @@ const Places = ({ data, attribution }) => {
     <Card icon={isGems ? Sparkles : MapPin} title={title} subtitle={`${items.length} found`} attribution={attribution}>
       {!items.length && <Empty>Nothing mapped here yet.</Empty>}
       <div className="divide-y divide-white/[0.05]">
-        {items.slice(0, 8).map((p) => (
-          <div key={p.name} className="flex gap-3 py-2">
-            {p.image && <img src={p.image} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-3">
-                <span className="truncate text-[13px] text-white/90">{p.name}</span>
-                {p.distance_km != null && <span className="shrink-0 text-[11px] text-white/40">{p.distance_km} km</span>}
+        {items.slice(0, 8).map((p) => {
+          const body = (
+            <>
+              <Thumb src={p.image} item={p} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate text-[13px] text-white/90">{p.name}</span>
+                  {p.distance_km != null && <span className="shrink-0 text-[11px] text-white/40">{p.distance_km} km</span>}
+                </div>
+                {p.source === 'community' && <div className="mt-0.5 text-[10.5px] text-brass-300">Shared by {p.submitted_by || 'a traveller'}</div>}
+                <div className="mt-0.5 line-clamp-2 text-[11.5px] text-white/45">
+                  {p.why || [p.type_label, p.cuisine, p.opening_hours].filter(Boolean).join(' · ') || p.description}
+                </div>
               </div>
-              <div className="mt-0.5 line-clamp-2 text-[11.5px] text-white/45">
-                {p.why || [p.type_label, p.cuisine, p.opening_hours].filter(Boolean).join(' · ') || p.description}
-              </div>
-            </div>
-          </div>
-        ))}
+            </>
+          );
+          return p.url ? (
+            <a key={p.name} href={p.url} target="_blank" rel="noreferrer" className="flex gap-3 py-2 hover:bg-white/[0.02]">{body}</a>
+          ) : <div key={p.name} className="flex gap-3 py-2">{body}</div>;
+        })}
       </div>
+      {isGems && (
+        <a href="/hidden-gems" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[11.5px] text-brass-300 hover:text-brass-200">
+          See all hidden gems, or share one <ExternalLink className="h-3 w-3" />
+        </a>
+      )}
+    </Card>
+  );
+};
+
+/* travel_diary: the title, story and captions Safar wrote, and a link into Safarnama with the stops filled in. */
+const DiaryCard = ({ data }) => (
+  <Card icon={Sparkles} title={`Safarnama · ${data.title}`} subtitle={data.ai ? 'Written by Safar' : 'From your stops'}>
+    {data.tagline && <div className="text-[11.5px] uppercase tracking-[0.14em] text-brass-300">{data.tagline}</div>}
+    {data.story && <p className="mt-1.5 text-[13px] leading-relaxed text-white/80">{data.story}</p>}
+    {data.captions?.length > 0 && (
+      <ol className="mt-2 space-y-1 text-[12px] text-white/65">
+        {data.captions.slice(0, 6).map((c, i) => <li key={`${i}${c}`}><span className="text-white/40">{data.stops?.[i] || `#${i + 1}`}:</span> {c}</li>)}
+      </ol>
+    )}
+    {data.hashtags?.length > 0 && <div className="mt-2 text-[11.5px] text-white/50">{data.hashtags.map((h) => `#${h}`).join(' ')}</div>}
+    <a href={data.url || '/safarnama'} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[12px] text-brass-300">Add photos and make the reel <ExternalLink className="h-3 w-3" /></a>
+  </Card>
+);
+
+/* hidden_gem_details: one traveller-shared place with review, safety checks and local insights */
+const GemCard = ({ data, attribution }) => {
+  if (!data.found) {
+    return (
+      <Card icon={Sparkles} title={`Hidden gems · ${data.place}`} subtitle="Not shared yet">
+        <Empty>No traveller has shared {data.place} on Safar yet.</Empty>
+        <a href="/hidden-gems/share" target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-[12px] text-brass-300">Been there? Share it <ExternalLink className="h-3 w-3" /></a>
+      </Card>
+    );
+  }
+  const g = data.gem;
+  const st = g.safety?.standards || {};
+  const photos = (g.photos || []).map((p) => p.url);
+  return (
+    <Card icon={Sparkles} title={g.name} subtitle={`${g.state} · ${g.source === 'community' ? `shared by ${g.submitted_by || 'a traveller'}` : "Safar's pick"}`} attribution={attribution}>
+      <div className="flex gap-1.5">
+        {photos.length ? photos.slice(0, 3).map((u) => <Thumb key={u} src={u} className="h-20 flex-1 rounded-xl" />)
+          : <Thumb item={g} className="h-24 w-full rounded-xl" />}
+      </div>
+      {g.tagline && <p className="mt-3 text-[13px] text-white/85">{g.tagline}</p>}
+      {g.review?.text && (
+        <p className="mt-2 text-[12px] italic leading-relaxed text-white/55">
+          “{g.review.text}” <span className="not-italic text-brass-300">{'★'.repeat(g.review.rating || 0)}</span>
+        </p>
+      )}
+      <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px]">
+        <div className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-white/70"><ShieldCheck className="mr-1 inline h-3 w-3 text-brass-300" />Safety {g.safety?.rating}/5</div>
+        {Object.entries(STANDARD_LABELS).map(([k, l]) => st[k] && (
+          <div key={k} className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-white/60">{l.label}: <span className="text-white/85">{l[st[k]]}</span></div>
+        ))}
+        {st.medical_km != null && <div className="rounded-lg bg-white/[0.04] px-2 py-1.5 text-white/60">Medical help: <span className="text-white/85">~{st.medical_km} km</span></div>}
+      </div>
+      {st.permit && <p className="mt-2 text-[11.5px] text-brass-200">Permit: {st.permit}</p>}
+      {g.local_insights?.[0] && <p className="mt-2 text-[11.5px] text-white/55">Local tip: {g.local_insights[0]}</p>}
+      <a href={`/hidden-gems/${g.slug}`} target="_blank" rel="noreferrer"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-brass-400/30 px-3 py-1.5 text-[12px] font-medium text-brass-300 hover:bg-brass-400/10">
+        Full page: things to do, map & insights <ExternalLink className="h-3 w-3" />
+      </a>
     </Card>
   );
 };
@@ -1084,6 +1161,8 @@ const RENDERERS = {
   SHOW_RAIL_LOOKUP: RailLookup,
   SHOW_REVIEWS: Reviews,
   SHOW_EXPERIENCES: Experiences,
+  SHOW_GEM: GemCard,
+  SHOW_DIARY: DiaryCard,
 };
 
 export function ResultCard({ result, onOpenPanorama, onOpenItinerary }) {

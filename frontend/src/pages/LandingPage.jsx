@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
+import { FloatingSOS } from '../components/safety/SosModal';
 import { useSmartAuth } from '../components/auth/AuthProvider';
 import {
   Train, Building2, Mic, MapPin, Wallet, CloudSun, ArrowUpRight, ArrowRight, Rotate3d, Route, Menu, X,
@@ -20,12 +21,16 @@ const EASE = [0.2, 0.8, 0.2, 1];
 
 const SUGGESTIONS = ['Mujhe Kalpa dekhna hai', '5 days in Kerala under ₹30k', 'Best time to visit Spiti?'];
 
+// each link opens its own page (the homepage sections are previews of them)
 const NAV = [
   { href: '/things-to-do', label: 'Things to do' },
-  { href: '#guide', label: '360° guide' },
-  { href: '#destinations', label: 'Destinations' },
-  { href: '#voice', label: 'Voice' },
-  { href: '#features', label: 'Features' },
+  { href: '/destinations', label: 'Destinations' },
+  { href: '/hidden-gems', label: 'Hidden gems' },
+  { href: '/safety', label: 'Safety & SOS' },
+  { href: '/safarnama', label: 'Safarnama' },
+  { href: '/360-guide', label: '360° guide', more: true },
+  { href: '/voice-agent', label: 'Voice' },
+  { href: '/features', label: 'Features', more: true },
 ];
 
 const Eyebrow = ({ children, light = false }) => (
@@ -88,6 +93,7 @@ export const LandingPage = () => {
       <HowItWorks />
       <FinalCTA onChat={() => toChat()} onVoice={() => toVoice()} />
       <Footer />
+      <FloatingSOS />
     </div>
   );
 };
@@ -107,12 +113,12 @@ const NavBar = ({ onStart }) => {
       }`}>
         <Link to="/" aria-label="Safar home"><Logo dark={light} size={30} /></Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}
+        <nav className="hidden items-center gap-5 xl:flex">
+          {NAV.filter((n) => !n.more).map((n) => (
+            <Link key={n.href} to={n.href}
               className={`text-[13.5px] transition-colors ${light ? 'text-white/85 hover:text-white' : 'text-pine-600 hover:text-pine-900'}`}>
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -125,7 +131,7 @@ const NavBar = ({ onStart }) => {
         </div>
 
         <button onClick={() => setOpen((v) => !v)} aria-label="Menu"
-          className={`grid h-10 w-10 place-items-center rounded-full md:hidden ${light ? 'text-white' : 'text-pine-900'}`}>
+          className={`grid h-10 w-10 place-items-center rounded-full ${light ? 'text-white' : 'text-pine-900'}`}>
           {open ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>
@@ -134,12 +140,12 @@ const NavBar = ({ onStart }) => {
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-2 flex max-w-[1180px] flex-col gap-1 rounded-[24px] border border-white/80 bg-meadow-50/95 p-3 shadow-card backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 flex max-w-[1180px] flex-col gap-1 rounded-[24px] border border-white/80 bg-meadow-50/95 p-3 shadow-card backdrop-blur-xl sm:grid sm:grid-cols-3"
           >
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-[14px] text-pine-700 hover:bg-white">
+              <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-[14px] text-pine-700 hover:bg-white">
                 {n.label}
-              </a>
+              </Link>
             ))}
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Link to="/auth?mode=login" className="rounded-full border border-pine-900/10 px-3 py-2.5 text-center text-[14px] text-pine-700">Log in</Link>

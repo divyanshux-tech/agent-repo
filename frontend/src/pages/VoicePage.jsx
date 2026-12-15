@@ -324,7 +324,9 @@ export default function VoicePage() {
 
   useEffect(() => {
     const place = params.get('place');
+    const q = params.get('q');
     if (place) setDraft(`Show me ${place} in 360 and guide me`);
+    else if (q) setDraft(q.slice(0, 300));
     return () => clientRef.current?.stop();
   }, [params]);
 

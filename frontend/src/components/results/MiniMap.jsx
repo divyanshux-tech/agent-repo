@@ -15,7 +15,7 @@ import { cn } from '../../utils/cn';
  */
 const VERSION = '1.9.4';
 let loader;
-function loadLeaflet() {
+export function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   if (!loader) {
     loader = new Promise((resolve, reject) => {

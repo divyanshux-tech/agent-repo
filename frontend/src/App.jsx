@@ -12,6 +12,16 @@ import DestinationPage from './pages/explore/DestinationPage';
 import AttractionPage from './pages/explore/AttractionPage';
 import StatePage from './pages/explore/StatePage';
 import { InterestPage, SavedPage } from './pages/explore/CollectionPages';
+import DestinationsPage from './pages/site/DestinationsPage';
+import GuidePage from './pages/site/GuidePage';
+import VoiceAgentPage from './pages/site/VoiceAgentPage';
+import FeaturesPage from './pages/site/FeaturesPage';
+import SafetyPage from './pages/site/SafetyPage';
+import SafarnamaPage from './pages/site/SafarnamaPage';
+import SafarnamaView from './pages/site/SafarnamaView';
+import HiddenGemsPage from './pages/gems/HiddenGemsPage';
+import ShareGemPage from './pages/gems/ShareGemPage';
+import GemPage from './pages/gems/GemPage';
 
 function App() {
   return (
@@ -32,6 +42,18 @@ function App() {
           <Route path="/things-to-do/state/:state" element={<StatePage />} />
           <Route path="/things-to-do/:dest" element={<DestinationPage />} />
           <Route path="/things-to-do/:dest/:attraction" element={<AttractionPage />} />
+          {/* explainer pages the site nav links to */}
+          <Route path="/destinations" element={<DestinationsPage />} />
+          <Route path="/360-guide" element={<GuidePage />} />
+          <Route path="/voice-agent" element={<VoiceAgentPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
+          {/* hidden gems shared by travellers (also read by the chat + voice agents) */}
+          <Route path="/hidden-gems" element={<HiddenGemsPage />} />
+          <Route path="/hidden-gems/share" element={<ShareGemPage />} />
+          <Route path="/hidden-gems/:slug" element={<GemPage />} />
+          <Route path="/safety" element={<SafetyPage />} />
+          <Route path="/safarnama" element={<SafarnamaPage />} />
+          <Route path="/safarnama/:id" element={<SafarnamaView />} />
         </Routes>
       </SmartAuthProvider>
     </BrowserRouter>

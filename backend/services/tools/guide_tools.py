@@ -12,6 +12,7 @@ import asyncio
 import math
 import re
 from typing import Optional
+from services import gems_service
 from services.providers import gems as gems_data
 from services.providers import geo, osm, panorama, routing, safety, weather, wikiplaces, wikivoyage
 from services.providers.base import ProviderUnavailable, ToolResult
@@ -297,15 +298,22 @@ async def hidden_gems(place: str) -> ToolResult:
         if item.get("description") and item["name"].lower() not in famous:
             gems.append({**item, "why": "From the Wikivoyage guide, beyond the top sights", "source": "wikivoyage"})
     curated = gems_data.near(loc.lat, loc.lon, state=loc.state, limit=4)
+    # places travellers shared on Safar (/hidden-gems) come first: first-hand, with safety and local insights
+    try:
+        shared = [gems_service.brief(g) for g in
+                  await gems_service.near(loc.lat, loc.lon, state=loc.state, radius_km=150, limit=4)]
+    except Exception:  # noqa: BLE001  never let the community list break the tool
+        shared = []
     seen, unique = set(), []
-    for g in curated + quiet[:4] + gems + quiet[4:]:  # hand-picked, then quiet notable places, then local maps
+    for g in shared + curated + quiet[:4] + gems + quiet[4:]:  # shared, hand-picked, quiet notable places, local maps
         if g["name"].lower() not in seen:
             seen.add(g["name"].lower())
             unique.append(g)
     unique = unique[:12]
     speak = (f"Some lesser-known spots around {loc.name}: {_names(unique, 4)}."
              if unique else f"I couldn't find off-the-beaten-path spots mapped around {loc.name}.")
-    attribution = (([gems_data.ATTRIBUTION] if curated else []) + ([wikiplaces.ATTRIBUTION] if quiet else [])
+    attribution = (["Hidden gems shared by Safar travellers"] if shared else []) + (
+        ([gems_data.ATTRIBUTION] if curated else []) + ([wikiplaces.ATTRIBUTION] if quiet else [])
                    + [osm.ATTRIBUTION] + ([wv_attr] if wv_attr else []))
     return ToolResult(data={"place": loc.to_dict(), "gems": unique}, speak=speak,
                       ui_event="SHOW_PLACES", attribution=attribution)
@@ -355,9 +363,21 @@ async def safety_check(place: str) -> ToolResult:
         speak += f" Nearest police: {police[0]['name']}."
     if hospitals:
         speak += f" Nearest hospital: {hospitals[0]['name']}."
+    try:  # what travellers who went there said (Safety & SOS page); never blocks the brief
+        community = await gems_service_safety_summary(place, loc.state)
+    except Exception:  # noqa: BLE001
+        community = None
+    if community and community.get("enough") and community.get("overall"):
+        speak += f" Travellers on Safar rate it {community['overall']} out of 5 for safety."
     attribution = brief.pop("attribution")
-    return ToolResult(data={"place": loc.to_dict(), **brief}, speak=speak, ui_event="SHOW_SAFETY",
+    return ToolResult(data={"place": loc.to_dict(), **brief, "community": community,
+                            "page": f"/safety?place={place}"}, speak=speak, ui_event="SHOW_SAFETY",
                       attribution=attribution)
+
+
+async def gems_service_safety_summary(place: str, state):
+    from services import safety_service  # local import: safety_service imports gems_service
+    return await safety_service.summary(place=place, state=state, limit=3)
 
 
 # ── immersive view ───────────────────────────────────────────────────────────

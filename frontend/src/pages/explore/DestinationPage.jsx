@@ -8,6 +8,7 @@ import {
   EmptyState, interestIcon, useTopOnChange,
 } from '../../components/explore/ui';
 import { LiveExperiences, LivePlace } from '../../components/explore/live';
+import NearbyGems from '../../components/gems/NearbyGems';
 import {
   getDestination, getState, galleryFor, experiencesFor, similarDestinations, linkTo, MONTHS, INTERESTS, REGIONS, inSeason,
 } from '../../data/india';
@@ -140,6 +141,7 @@ export default function DestinationPage() {
         </div>
       </div>
 
+      <NearbyGems place={dest.name} state={dest.state} />
       <LiveExperiences city={dest.name} state={dest.state} />
       <LivePlace name={dest.name} state={dest.state} wiki={dest.wiki} title={`${dest.name}: facts, photos & reviews`} />
 
@@ -191,7 +193,7 @@ export const Gallery = ({ dest, photos }) => {
             const p = rest[i];
             return (
               <button key={i} onClick={() => canOpen(p) && setOpen(i + 1)} className="relative h-full overflow-hidden" disabled={!p}>
-                <Photo item={p ? p.item : { ...dest, name: `${dest.name} ${i}` }} width={720} className="h-full w-full" />
+                <Photo item={p ? p.item : { name: `${dest.name} ${i}`, interests: dest.interests, noFetch: true }} width={720} className="h-full w-full" />
                 {p && <span className="absolute bottom-2 left-2 rounded-full bg-black/45 px-2 py-0.5 text-[11px] text-white backdrop-blur">{p.label}</span>}
                 {i === 3 && tiles.length > 5 && (
                   <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-pine-950/85 px-3 py-1.5 text-[13px] text-white"><Images size={14} /> {tiles.length}</span>

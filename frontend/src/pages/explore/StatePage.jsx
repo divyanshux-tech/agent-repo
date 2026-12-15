@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CalendarDays, Languages, Leaf, MapPin, MessageSquare, Palette, PartyPopper, UtensilsCrossed } from 'lucide-react';
+import NearbyGems from '../../components/gems/NearbyGems';
 import {
   PageShell, Section, Breadcrumbs, Photo, Rail, DestinationCard, AttractionCard, ExperienceCard, MonthStrip, Tag,
   EmptyState, useTopOnChange,
@@ -73,6 +74,8 @@ export default function StatePage() {
           <Rail itemWidth={280}>{topSights.map((a) => <AttractionCard key={`${a.destSlug}/${a.slug}`} att={a} />)}</Rail>
         </Section>
       )}
+
+      <NearbyGems state={state.name} title={`Hidden gems in ${state.name}`} />
 
       {exps.length > 0 && (
         <Section title="Experiences" sub="Typical starting prices per person">

@@ -85,3 +85,10 @@ desktop.ini
 !docs/*.md
 prompt*.txt
 full_schema*.sql
+
+# hidden gems saved locally when Supabase isn't configured (travellers' photos: never commit)
+/backend/data/community_gems.json
+/backend/data/gem_uploads/
+/backend/data/safety_reviews.json
+/backend/data/travel_diaries.json
+/backend/data/diary_uploads/

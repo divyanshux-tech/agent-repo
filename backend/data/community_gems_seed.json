@@ -1,0 +1,554 @@
+[
+  {
+    "slug": "ziro-valley",
+    "name": "Ziro Valley",
+    "state": "Arunachal Pradesh",
+    "district": "Lower Subansiri",
+    "nearest_town": "Hapoli",
+    "lat": 27.5449, "lon": 93.8197,
+    "category": "valley",
+    "wiki": "Ziro",
+    "tagline": "Pine hills and rice terraces of the Apatani people",
+    "description": "A wide, quiet valley ringed by pine-covered hills, home to the Apatani tribe and their paddy-cum-fish farming. Villages such as Hong and Hija still have bamboo stilt houses, and the valley fills with musicians for the Ziro Festival of Music each September.",
+    "how_to_reach": "Naharlagun railway station is about 100 km away (4 hours by shared Sumo). The nearest airport is Donyi Polo at Itanagar. Shared cabs run daily from Itanagar to Hapoli.",
+    "best_months": [3, 4, 5, 9, 10, 11],
+    "things_to_do": [
+      {"title": "Walk through Hong village", "note": "One of Asia's largest tribal villages; ask before photographing elders."},
+      {"title": "Paddy-cum-fish fields", "note": "Rice terraces that also raise fish, green from June, golden by September."},
+      {"title": "Ziro Festival of Music", "note": "Four days of indie music in the meadows, usually late September."},
+      {"title": "Hike to Dolo Mando", "note": "A short climb above Hapoli for a view across the whole valley."},
+      {"title": "Talley Valley Wildlife Sanctuary", "note": "Dense fir forest; go with a local guide and forest permission."}
+    ],
+    "local_insights": [
+      "Homestays in Hong and Siiro are warmer and cheaper than hotels in Hapoli, and the hosts cook Apatani meals.",
+      "Try pike pila (bamboo shoot pickle) and local rice beer, apong, at a homestay.",
+      "Shops close early; buy what you need in Hapoli before 6 pm."
+    ],
+    "review": {"rating": 5, "text": "Feels like nowhere else in India: wide fields, mist in the morning and incredibly kind hosts.", "visited": "October"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "patchy", "medical_km": 5, "road": "rough", "family": true, "permit": "Inner Line Permit (ILP) for Arunachal Pradesh, apply online before you go"},
+      "notes": "Very safe and welcoming. Roads from Assam are slow and landslide-prone in the monsoon; avoid night drives."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "gurez-valley",
+    "name": "Gurez Valley",
+    "state": "Jammu and Kashmir",
+    "district": "Bandipora",
+    "nearest_town": "Dawar",
+    "lat": 34.6333, "lon": 74.8333,
+    "category": "valley",
+    "wiki": "Gurez",
+    "tagline": "Log-house villages on the Kishanganga, beyond the Razdan Pass",
+    "description": "A remote Himalayan valley close to the Line of Control, where the turquoise Kishanganga river runs past wooden villages of the Dard-Shin people. The pyramid-shaped Habba Khatoon peak watches over Dawar, the main town.",
+    "how_to_reach": "About 125 km from Srinagar via Bandipora and the 3,300 m Razdan Pass, 5 to 6 hours by road. The road is usually open from May to early November.",
+    "best_months": [5, 6, 7, 8, 9, 10],
+    "things_to_do": [
+      {"title": "Habba Khatoon spring and peak", "note": "The spring at the foot of the peak is named after the 16th-century Kashmiri poet."},
+      {"title": "Kishanganga riverside", "note": "Walk the banks near Dawar; the water is clear and fast."},
+      {"title": "Drive to Tulail Valley", "note": "Further up the valley, even quieter villages and meadows."},
+      {"title": "Razdan Pass viewpoint", "note": "Stop on the pass for views back over the Kashmir valley."}
+    ],
+    "local_insights": [
+      "Carry cash: there are very few ATMs and they often run dry.",
+      "Homestays in Dawar and Chakwali serve fresh trout and Kashmiri rajma.",
+      "Leave Srinagar early so you cross Razdan Pass in daylight."
+    ],
+    "review": {"rating": 5, "text": "The most untouched valley I have seen in Kashmir. No crowds at all.", "visited": "September"},
+    "safety": {
+      "rating": 3,
+      "standards": {"solo_women": "ok_with_care", "after_dark": "stay_in", "network": "patchy", "medical_km": 2, "road": "rough", "family": true, "permit": "Carry government photo ID; you register at army checkpoints. Not open to foreign nationals."},
+      "notes": "Calm and friendly, but it is a border area: follow army instructions, don't photograph posts, and check road status before leaving Bandipora."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "tirthan-valley",
+    "name": "Tirthan Valley",
+    "state": "Himachal Pradesh",
+    "district": "Kullu",
+    "nearest_town": "Banjar",
+    "lat": 31.6233, "lon": 77.4405,
+    "category": "valley",
+    "wiki": "Tirthan Valley",
+    "tagline": "Trout streams at the gate of the Great Himalayan National Park",
+    "description": "A green river valley of apple orchards and wooden homestays, and the gateway to the Great Himalayan National Park, a UNESCO World Heritage Site. Far calmer than Manali, a couple of hours away.",
+    "how_to_reach": "Turn off the Chandigarh–Manali highway at Aut, then about 30 km to Banjar and Gushaini. Bhuntar airport is about 60 km away. Overnight Volvo buses from Delhi stop at Aut.",
+    "best_months": [3, 4, 5, 6, 9, 10, 11],
+    "things_to_do": [
+      {"title": "Great Himalayan National Park trails", "note": "Day hikes from Gushaini; longer treks need a park permit and guide."},
+      {"title": "Jalori Pass and Serolsar Lake", "note": "A 5 km forest walk from the pass to a small sacred lake."},
+      {"title": "Chehni Kothi", "note": "A tall stone-and-wood tower temple, a short hike above Bagi."},
+      {"title": "Trout fishing", "note": "Catch-and-release on the Tirthan, with a fishing licence from the fisheries office."},
+      {"title": "Jibhi waterfall", "note": "An easy walk with wooden bridges and small cafés nearby."}
+    ],
+    "local_insights": [
+      "Stay by the river near Gushaini to fall asleep to the water.",
+      "Siddu (steamed stuffed bread) with ghee is the local breakfast; ask your homestay.",
+      "Jalori Pass is often closed by snow from late December to March."
+    ],
+    "review": {"rating": 5, "text": "Everything Manali used to be. River, forest, and homemade food.", "visited": "May"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "fine", "network": "patchy", "medical_km": 10, "road": "paved", "family": true, "permit": "GHNP entry permit for treks inside the park"},
+      "notes": "Safe and family-friendly. Keep away from the river edge after rain: water levels rise fast."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "shnongpdeng",
+    "name": "Shnongpdeng",
+    "state": "Meghalaya",
+    "district": "West Jaintia Hills",
+    "nearest_town": "Dawki",
+    "lat": 25.1987, "lon": 92.0273,
+    "category": "river",
+    "wiki": "Umngot River",
+    "tagline": "Boats that seem to float in air on the clear Umngot",
+    "description": "A small Jaintia village on the Umngot river, whose water turns glass-clear in winter so that boats seem to hover over the stones below. Quieter than the boat point at Dawki, with riverside camping.",
+    "how_to_reach": "About 90 km from Shillong (3 hours) via Dawki, then 8 km on a smaller road. Shared taxis go to Dawki from Shillong's Bara Bazar; hire a cab for the last stretch.",
+    "best_months": [11, 12, 1, 2, 3, 4],
+    "things_to_do": [
+      {"title": "Boat on the Umngot", "note": "Early morning, when the water is clearest and the light is soft."},
+      {"title": "Snorkelling and kayaking", "note": "Run by village operators with life jackets; ask for the price before you start."},
+      {"title": "Cliff jumping", "note": "Only with the local team who knows the depth."},
+      {"title": "Camp by the river", "note": "Tents with meals are set up on the sandy bank in winter."},
+      {"title": "Walk the suspension bridge", "note": "Bamboo-and-wire bridge across the river near the village."}
+    ],
+    "local_insights": [
+      "Arrive before 9 am: day-trippers from Dawki reach by late morning.",
+      "From June to September the river turns muddy and fast; skip water activities then.",
+      "Combine with Krangsuri falls on the way back."
+    ],
+    "review": {"rating": 5, "text": "The water really is that clear. Camping here was the highlight of our Meghalaya trip.", "visited": "February"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "patchy", "medical_km": 10, "road": "paved", "family": true, "permit": null},
+      "notes": "Always wear a life jacket on the water; currents can be strong even when the surface looks calm."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "majuli",
+    "name": "Majuli",
+    "state": "Assam",
+    "district": "Majuli",
+    "nearest_town": "Garamur",
+    "lat": 26.9500, "lon": 94.1667,
+    "category": "island",
+    "wiki": "Majuli",
+    "tagline": "A river island of monasteries, masks and stilt houses",
+    "description": "A huge island in the Brahmaputra and the heart of Assam's neo-Vaishnavite culture, with centuries-old satras (monasteries) where monks keep alive dance, drama and mask-making. Mising villages stand on stilts above the wetlands.",
+    "how_to_reach": "Ferry from Nimati Ghat, about 13 km from Jorhat, to Kamalabari ghat (about an hour). Jorhat has an airport and a railway station.",
+    "best_months": [10, 11, 12, 1, 2, 3],
+    "things_to_do": [
+      {"title": "Samaguri Satra mask-makers", "note": "Watch masks for Bhaona plays being shaped from bamboo and clay."},
+      {"title": "Evening prayers at a satra", "note": "Auniati or Dakhinpat; dress modestly and sit at the back."},
+      {"title": "Cycle through Mising villages", "note": "Hire a bicycle in Garamur and ride past stilt houses and wetlands."},
+      {"title": "Raas Mahotsav", "note": "Three nights of Krishna plays in November across the island."},
+      {"title": "Sunset on the Brahmaputra", "note": "From the river bank near Kamalabari."}
+    ],
+    "local_insights": [
+      "Check the last ferry time back to Nimati: it is usually mid-afternoon.",
+      "Bamboo cottages run by Mising families are the nicest place to stay.",
+      "Try apong (rice beer) and fish cooked in bamboo at a Mising home."
+    ],
+    "review": {"rating": 5, "text": "Slow, peaceful and full of culture. The satra prayers gave me goosebumps.", "visited": "November"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "good", "medical_km": 5, "road": "paved", "family": true, "permit": null},
+      "notes": "Very safe. Ferries are crowded; keep bags close and wear the life jacket offered."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "gandikota",
+    "name": "Gandikota",
+    "state": "Andhra Pradesh",
+    "district": "YSR Kadapa",
+    "nearest_town": "Jammalamadugu",
+    "lat": 14.8151, "lon": 78.2868,
+    "category": "canyon",
+    "wiki": "Gandikota",
+    "tagline": "A fort on the edge of a red granite gorge",
+    "description": "The Pennar river cuts a deep red gorge through the Erramala hills here, and a medieval fort with temples, a mosque and granaries sits right on its rim. Sunrise over the gorge is the reason to come.",
+    "how_to_reach": "About 15 km from Jammalamadugu and 80 km from Kadapa. Muddanur is the nearest railway station (about 30 km). Bengaluru is a 5 to 6 hour drive.",
+    "best_months": [10, 11, 12, 1, 2],
+    "things_to_do": [
+      {"title": "Sunrise at the gorge rim", "note": "Walk out from the fort by 6 am; the canyon glows orange."},
+      {"title": "Madhavaraya and Ranganatha temples", "note": "Carved Vijayanagara-era temples inside the fort."},
+      {"title": "Jamia Masjid and granary", "note": "Elegant Qutb Shahi mosque with a huge old granary next to it."},
+      {"title": "Camp near the gorge", "note": "Tents are set up by tour operators near the fort."},
+      {"title": "Kayak on the Pennar", "note": "Offered seasonally by adventure operators below the gorge."}
+    ],
+    "local_insights": [
+      "The APTDC Haritha resort is the only proper hotel; book ahead on weekends.",
+      "Carry water and a torch for sunrise; there are no lights near the edge.",
+      "Combine with Belum Caves, about 60 km away."
+    ],
+    "review": {"rating": 4, "text": "Unreal views for so few people. Go for sunrise and stay for the fort.", "visited": "December"},
+    "safety": {
+      "rating": 3,
+      "standards": {"solo_women": "ok_with_care", "after_dark": "stay_in", "network": "patchy", "medical_km": 15, "road": "paved", "family": true, "permit": null},
+      "notes": "The gorge edges have no railings: keep children close and never step back for a photo. Very hot from March to June."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "agumbe",
+    "name": "Agumbe",
+    "state": "Karnataka",
+    "district": "Shivamogga",
+    "nearest_town": "Thirthahalli",
+    "lat": 13.5027, "lon": 75.0950,
+    "category": "forest",
+    "wiki": "Agumbe",
+    "tagline": "Rainforest village of king cobras and Malgudi Days",
+    "description": "A tiny village in the Western Ghats rainforest, one of the wettest places in South India and home to king cobras and a famous rainforest research station. The old houses here were the set for the TV series Malgudi Days.",
+    "how_to_reach": "About 55 km from Udupi up the Agumbe ghat (14 hairpin bends) and about 90 km from Shivamogga. Mangaluru airport is about 100 km away.",
+    "best_months": [10, 11, 12, 1, 2, 6, 7, 8, 9],
+    "things_to_do": [
+      {"title": "Sunset viewpoint", "note": "On the ghat road, looking down to the Arabian Sea on clear evenings."},
+      {"title": "Jogigundi and Barkana falls", "note": "Forest walks to waterfalls; Barkana is one of India's tallest."},
+      {"title": "Doddamane", "note": "The old house where Malgudi Days was filmed; the family takes guests."},
+      {"title": "Night walk with a naturalist", "note": "Frogs, snakes and glowing fungi in the rainforest."}
+    ],
+    "local_insights": [
+      "Carry leech socks from June to September.",
+      "Don't go into the forest alone; hire a local guide from the village.",
+      "Homestays serve Malnad food: akki rotti, pathrode and kashaya."
+    ],
+    "review": {"rating": 5, "text": "Rain, mist and frogs everywhere. A naturalist walk here is unforgettable.", "visited": "August"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "patchy", "medical_km": 30, "road": "paved", "family": true, "permit": "Forest department permission for treks inside protected areas"},
+      "notes": "Ghat roads are slippery in the monsoon; drive slowly and in daylight. Wildlife is real: never handle snakes."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "kanadukathan",
+    "name": "Kanadukathan, Chettinad",
+    "state": "Tamil Nadu",
+    "district": "Sivaganga",
+    "nearest_town": "Karaikudi",
+    "lat": 10.1717, "lon": 78.7766,
+    "category": "heritage",
+    "wiki": "Kanadukathan",
+    "tagline": "Palatial merchant mansions and India's most famous spice cuisine",
+    "description": "A sleepy town of enormous Chettiar mansions built by trading families in the 19th and early 20th centuries, with Burma teak pillars, Italian marble and courtyards. It is also the home of fiery Chettinad cooking.",
+    "how_to_reach": "About 12 km from Karaikudi Junction, which has trains from Chennai. Madurai and Tiruchirappalli airports are each about 90 km away.",
+    "best_months": [11, 12, 1, 2],
+    "things_to_do": [
+      {"title": "Chettinad Palace and mansion tours", "note": "Several mansions open to visitors; some are heritage hotels."},
+      {"title": "Athangudi tile workshops", "note": "See the hand-made patterned floor tiles being cast."},
+      {"title": "Karaikudi antique street", "note": "Old brass, wood and glassware from the mansions."},
+      {"title": "A Chettinad meal on a banana leaf", "note": "Pepper chicken, paniyaram and kavuni arisi."}
+    ],
+    "local_insights": [
+      "Many mansions are private homes: ask before walking in, and leave a tip for the caretaker.",
+      "Afternoons are hot; do the mansion walks before 11 am.",
+      "Kandangi cotton saris are woven nearby and cost far less here."
+    ],
+    "review": {"rating": 4, "text": "Grand, crumbling and beautiful. The food alone is worth the trip.", "visited": "January"},
+    "safety": {
+      "rating": 5,
+      "standards": {"solo_women": "good", "after_dark": "fine", "network": "good", "medical_km": 12, "road": "paved", "family": true, "permit": null},
+      "notes": "Quiet and safe. Some old buildings are crumbling: don't climb on balconies or terraces."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "divar-island",
+    "name": "Divar Island",
+    "state": "Goa",
+    "district": "North Goa",
+    "nearest_town": "Old Goa",
+    "lat": 15.5200, "lon": 73.8800,
+    "category": "island",
+    "wiki": "Divar",
+    "tagline": "Goa's slow island of chapels and paddy fields",
+    "description": "A river island a short ferry ride from Old Goa, with Portuguese-era houses, paddy fields and a hilltop church looking over the Mandovi. No beaches and no parties: just the quiet village Goa of decades ago.",
+    "how_to_reach": "Free car-and-passenger ferries run from Old Goa and Ribandar, about 10 minutes across. Panaji is 10 km away.",
+    "best_months": [11, 12, 1, 2, 8],
+    "things_to_do": [
+      {"title": "Church of Our Lady of Compassion", "note": "Hilltop church at Piedade with views of the river and Old Goa."},
+      {"title": "Cycle the island", "note": "Flat roads through paddy fields, villages and mangroves."},
+      {"title": "Bonderam festival", "note": "Colourful flag parade and floats in August."},
+      {"title": "Birding along the mangroves", "note": "Kingfishers, herons and egrets in the early morning."}
+    ],
+    "local_insights": [
+      "There are only a few small eateries; carry snacks and water.",
+      "Rent a bicycle or scooter in Panaji and take it on the ferry.",
+      "Ferries are free for passengers on foot."
+    ],
+    "review": {"rating": 4, "text": "Twenty minutes from Panaji and it feels like another century.", "visited": "December"},
+    "safety": {
+      "rating": 5,
+      "standards": {"solo_women": "good", "after_dark": "fine", "network": "good", "medical_km": 10, "road": "paved", "family": true, "permit": null},
+      "notes": "Very safe. Check the last ferry back in the evening."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "mandu",
+    "name": "Mandu",
+    "state": "Madhya Pradesh",
+    "district": "Dhar",
+    "nearest_town": "Dhar",
+    "lat": 22.3667, "lon": 75.3833,
+    "category": "heritage",
+    "wiki": "Mandu, Madhya Pradesh",
+    "tagline": "Afghan palaces and a love story on a plateau",
+    "description": "A fortified plateau of Afghan-era palaces, mosques and tombs, linked to the romance of Sultan Baz Bahadur and the singer Rani Roopmati. It is at its best in the monsoon, when the ruins are surrounded by green and the tanks fill up.",
+    "how_to_reach": "About 95 km from Indore (2.5 hours by road). Indore has the nearest airport and a major railway station.",
+    "best_months": [7, 8, 9, 10, 11, 12, 1, 2],
+    "things_to_do": [
+      {"title": "Jahaz Mahal", "note": "The 'ship palace' between two lakes, most beautiful at sunset."},
+      {"title": "Rani Roopmati's Pavilion", "note": "On the plateau's edge, looking over the Narmada plains."},
+      {"title": "Hoshang Shah's Tomb", "note": "India's oldest marble tomb, said to have inspired the Taj Mahal's builders."},
+      {"title": "Baobab trees", "note": "Rare African baobabs; try the tangy local fruit, khorasani imli."},
+      {"title": "Hindola Mahal", "note": "The 'swinging palace' with its sloping walls."}
+    ],
+    "local_insights": [
+      "Hire a bicycle: the monuments are spread out over a few kilometres.",
+      "Stay overnight for the sound-and-light show and a quiet morning.",
+      "Try dal bafla at the small dhabas near the bus stand."
+    ],
+    "review": {"rating": 5, "text": "Like Hampi without the crowds. The monsoon clouds over Roopmati's pavilion were magical.", "visited": "August"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "good", "medical_km": 35, "road": "paved", "family": true, "permit": null},
+      "notes": "Safe and calm. Some ruins have steep stairs and open edges; take care in the rain."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "dholavira",
+    "name": "Dholavira",
+    "state": "Gujarat",
+    "district": "Kutch",
+    "nearest_town": "Rapar",
+    "lat": 23.8870, "lon": 70.2140,
+    "category": "heritage",
+    "wiki": "Dholavira",
+    "tagline": "A 4,500-year-old Harappan city in the middle of the Rann",
+    "description": "One of the largest cities of the Indus Valley Civilisation, on Khadir island in the Great Rann of Kutch and a UNESCO World Heritage Site since 2021. You can walk its stone reservoirs, citadel and streets with almost nobody else around.",
+    "how_to_reach": "About 250 km from Bhuj, or about 90 km from Rapar. The last stretch crosses the white Rann on the 'road to heaven'.",
+    "best_months": [11, 12, 1, 2],
+    "things_to_do": [
+      {"title": "The excavated city", "note": "Citadel, water reservoirs and the site of the famous Dholavira signboard."},
+      {"title": "ASI site museum", "note": "Seals, pottery and beads found on the site."},
+      {"title": "Wood fossil park", "note": "Fossilised tree trunks millions of years old, a short drive away."},
+      {"title": "Road to Heaven drive", "note": "The causeway across the white Rann, best at sunrise or sunset."}
+    ],
+    "local_insights": [
+      "Fill up fuel and carry water; there is very little on the way.",
+      "The Gujarat Tourism resort and a few homestays are the only places to stay.",
+      "Combine with the Rann Utsav at Dhordo if you are travelling in winter."
+    ],
+    "review": {"rating": 5, "text": "Standing in a 4,500-year-old city with nobody around was surreal.", "visited": "January"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "ok_with_care", "after_dark": "stay_in", "network": "patchy", "medical_km": 90, "road": "paved", "family": true, "permit": null},
+      "notes": "Remote: carry water, snacks and a first-aid kit. The Rann is extremely hot from April to June; avoid driving it at night."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "munsiyari",
+    "name": "Munsiyari",
+    "state": "Uttarakhand",
+    "district": "Pithoragarh",
+    "nearest_town": "Munsiyari",
+    "lat": 30.0676, "lon": 80.2385,
+    "category": "mountain",
+    "wiki": "Munsiyari",
+    "tagline": "Face to face with the five Panchachuli peaks",
+    "description": "A mountain town in the Johar valley with one of the closest views of the snowy Panchachuli peaks in Kumaon. It is the start of high treks to Milam glacier and Khaliya Top, and a centre of Bhotia weaving.",
+    "how_to_reach": "Kathgodam is the nearest railway station (about 275 km, 10 to 11 hours). Shared jeeps run from Haldwani and Pithoragarh. The road crosses Birthi Falls and Kalamuni pass.",
+    "best_months": [3, 4, 5, 6, 10, 11],
+    "things_to_do": [
+      {"title": "Khaliya Top trek", "note": "A day or overnight hike to meadows with a 180° Himalayan view."},
+      {"title": "Tribal Heritage Museum", "note": "A private museum of Johar valley life and trade with Tibet."},
+      {"title": "Birthi Falls", "note": "A tall waterfall right on the road in."},
+      {"title": "Darkot village", "note": "Hand-woven woollen shawls and carpets, straight from the weavers."},
+      {"title": "Sunrise on Panchachuli", "note": "From any terrace in town, the peaks turn gold."}
+    ],
+    "local_insights": [
+      "Book a homestay in Sarmoli village, a community tourism project.",
+      "Kalamuni pass can be icy in winter; start early.",
+      "Try kafal fruit in May and local rajma with bhatt dal."
+    ],
+    "review": {"rating": 5, "text": "Best mountain view I've had from a bed. Khaliya Top is a must.", "visited": "October"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "patchy", "medical_km": 2, "road": "rough", "family": true, "permit": "Permits needed beyond Munsiyari for Milam glacier (inner line); not for Khaliya Top"},
+      "notes": "Long mountain drives with landslides in July and August. Take altitude seriously above 3,000 m on treks."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "dzukou-valley",
+    "name": "Dzükou Valley",
+    "state": "Nagaland",
+    "district": "Kohima",
+    "nearest_town": "Viswema",
+    "lat": 25.5580, "lon": 94.0760,
+    "category": "trek",
+    "wiki": "Dzükou Valley",
+    "tagline": "Rolling green hills and a lily that grows nowhere else",
+    "description": "A high valley on the Nagaland–Manipur border, covered in bamboo grass that looks like velvet from above. In June and July it blooms with the rare Dzükou lily, found only here.",
+    "how_to_reach": "Drive from Kohima to Viswema (about 25 km), then trek 3 to 5 hours up to the valley rim and the rest house. Dimapur has the nearest railway station and airport.",
+    "best_months": [6, 7, 8, 9, 10, 11],
+    "things_to_do": [
+      {"title": "Trek from Viswema", "note": "Steep first climb, then easy walking along the ridge."},
+      {"title": "Overnight at the rest house", "note": "Basic dormitory and camping on the valley edge."},
+      {"title": "Dzükou lily bloom", "note": "June to July, on the slopes around the valley."},
+      {"title": "Sunrise over the valley", "note": "Mist pouring through the hills below you."}
+    ],
+    "local_insights": [
+      "Carry warm layers: nights are cold even in summer.",
+      "Take all your rubbish back down; the community maintains the trail.",
+      "Hire a local guide in Viswema for the first visit."
+    ],
+    "review": {"rating": 5, "text": "Hardest climb of my life for the most beautiful sunrise of my life.", "visited": "October"},
+    "safety": {
+      "rating": 3,
+      "standards": {"solo_women": "ok_with_care", "after_dark": "stay_in", "network": "none", "medical_km": 25, "road": "trek", "family": false, "permit": "Inner Line Permit (ILP) for Nagaland, apply online"},
+      "notes": "No mobile network in the valley. Trek with a guide or group, tell someone your plan, and turn back if the weather closes in."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "chandipur",
+    "name": "Chandipur",
+    "state": "Odisha",
+    "district": "Balasore",
+    "nearest_town": "Balasore",
+    "lat": 21.4706, "lon": 87.0167,
+    "category": "beach",
+    "wiki": "Chandipur, Odisha",
+    "tagline": "The beach where the sea walks away",
+    "description": "A quiet beach where the sea pulls back up to several kilometres at low tide, so you can walk out across the wet sand and then watch the water return. Red crabs and horseshoe crabs live on the shore.",
+    "how_to_reach": "About 16 km from Balasore railway station, on the Howrah–Chennai main line. Bhubaneswar is about 200 km away.",
+    "best_months": [10, 11, 12, 1, 2, 3],
+    "things_to_do": [
+      {"title": "Walk out at low tide", "note": "Check the tide table; come back as soon as the water turns."},
+      {"title": "Budhabalanga estuary", "note": "Where the river meets the sea, with fishing boats and birds."},
+      {"title": "Crab spotting", "note": "Red crabs scuttle across the sand early in the morning."},
+      {"title": "Panchalingeswar temple", "note": "A hill temple with five Shiva lingas under a stream, about an hour away."}
+    ],
+    "local_insights": [
+      "Low tide times change daily; ask your hotel for the day's timings.",
+      "Fresh fish thalis at the beachside shacks are cheap and excellent.",
+      "Avoid weekends if you want the beach to yourself."
+    ],
+    "review": {"rating": 4, "text": "Watching the sea disappear and come back is something everyone should see once.", "visited": "December"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "good", "medical_km": 16, "road": "paved", "family": true, "permit": null},
+      "notes": "Never stay out on the flats when the tide turns; it comes back quickly. Parts of the coast near the missile test range are closed on test days."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "lepchajagat",
+    "name": "Lepchajagat",
+    "state": "West Bengal",
+    "district": "Darjeeling",
+    "nearest_town": "Ghum",
+    "lat": 27.0170, "lon": 88.1980,
+    "category": "village",
+    "wiki": "Lepchajagat",
+    "tagline": "A forest hamlet with Kanchenjunga at the window",
+    "description": "A tiny hamlet in pine and rhododendron forest, about 19 km from Darjeeling, with clear views of Kanchenjunga on winter mornings and none of the town's traffic.",
+    "how_to_reach": "About 19 km from Darjeeling via Ghum (40 minutes). New Jalpaiguri (NJP) station and Bagdogra airport are about 80 km away.",
+    "best_months": [10, 11, 12, 1, 2, 3, 4],
+    "things_to_do": [
+      {"title": "Kanchenjunga sunrise", "note": "From the forest viewpoint a short walk above the hamlet."},
+      {"title": "Forest walks", "note": "Quiet trails through pine, oak and rhododendron."},
+      {"title": "Ghum monastery", "note": "One of the oldest monasteries in the Darjeeling hills, nearby."},
+      {"title": "Day trip to Mirik or Sukhiapokhri", "note": "Lake and tea gardens down the road."}
+    ],
+    "local_insights": [
+      "Stay in a family homestay; evenings around the bukhari stove are the best part.",
+      "Clouds usually roll in by 9 am, so get up early for the mountain view.",
+      "Ask for thukpa and local Darjeeling tea."
+    ],
+    "review": {"rating": 4, "text": "We woke up to Kanchenjunga with only birds for company.", "visited": "November"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "good", "medical_km": 19, "road": "paved", "family": true, "permit": null},
+      "notes": "Safe and quiet. Forest roads are dark at night and fog is common; avoid late drives."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  },
+  {
+    "slug": "vagamon",
+    "name": "Vagamon",
+    "state": "Kerala",
+    "district": "Idukki",
+    "nearest_town": "Erattupetta",
+    "lat": 9.6862, "lon": 76.9054,
+    "category": "mountain",
+    "wiki": "Vagamon",
+    "tagline": "Rolling meadows, pine forest and paragliders",
+    "description": "A cool hill station of grassy meadows, tea gardens and a pine forest, much quieter than Munnar. Paragliders launch from its hills, and Kurisumala hill has a monastery and a pilgrim trail.",
+    "how_to_reach": "About 65 km from Kottayam railway station and about 100 km from Kochi airport. KSRTC buses run from Kottayam and Erattupetta.",
+    "best_months": [9, 10, 11, 12, 1, 2, 3, 4, 5],
+    "things_to_do": [
+      {"title": "Vagamon meadows", "note": "Rolling green hills for picnics and sunsets."},
+      {"title": "Pine forest walk", "note": "A planted pine forest that is cool and shady."},
+      {"title": "Paragliding", "note": "Tandem flights with certified operators in the dry season."},
+      {"title": "Kurisumala", "note": "A hilltop pilgrim trail and a Cistercian ashram with a dairy farm."},
+      {"title": "Thangal Para", "note": "A rock with a dargah and wide valley views."}
+    ],
+    "local_insights": [
+      "Weekdays are far quieter; Kottayam crowds come up on Sundays.",
+      "Buy fresh cardamom and tea from small estates on the way.",
+      "Fog sets in by late afternoon in the monsoon; plan drives early."
+    ],
+    "review": {"rating": 4, "text": "Munnar's views without Munnar's traffic. The meadows at sunset were lovely.", "visited": "January"},
+    "safety": {
+      "rating": 4,
+      "standards": {"solo_women": "good", "after_dark": "stay_in", "network": "good", "medical_km": 25, "road": "paved", "family": true, "permit": null},
+      "notes": "Safe. Edges of the meadows drop steeply in places, and fog can be thick; keep to marked paths."
+    },
+    "photos": [],
+    "submitted_by": "Safar team",
+    "source": "curated"
+  }
+]

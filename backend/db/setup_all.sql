@@ -18,6 +18,11 @@
 --   bookings                            booking service (Razorpay)
 --   trip_checklists, trip_documents,    post-booking companion, document upload + RAG
 --   trip_document_chunks
+--   hidden_gems (+ storage bucket     /api/v2/gems: traveller-shared hidden gems, read by the agents too
+--     'hidden-gems')                    (services/gems_service.py)
+--   safety_reviews                      /api/v2/safety: travellers' safety ratings (services/safety_service.py)
+--   travel_diaries (+ bucket            /api/v2/diary: Safarnama photo diaries / reels
+--     'travel-diaries')                 (services/diary_service.py)
 
 create extension if not exists pgcrypto with schema extensions;   -- gen_random_uuid()
 create extension if not exists vector   with schema extensions;   -- RAG embeddings
@@ -250,6 +255,83 @@ create table if not exists public.agent_messages (
 create index if not exists agent_messages_thread_idx on public.agent_messages (thread_id, id);
 create index if not exists agent_messages_owner_idx on public.agent_messages (owner);
 
+-- ── hidden gems shared by travellers (/api/v2/gems, services/gems_service.py) ─
+-- Shown on /hidden-gems, on destination pages near them, and to the chat + voice agents.
+create table if not exists public.hidden_gems (
+  id              uuid primary key default gen_random_uuid(),
+  slug            text        not null unique,
+  name            text        not null,
+  state           text        not null,
+  district        text,
+  nearest_town    text,
+  lat             double precision not null,
+  lon             double precision not null,
+  category        text        not null default 'other',
+  tagline         text,
+  description     text        not null,
+  how_to_reach    text,
+  best_months     int[]       not null default '{}',
+  things_to_do    jsonb       not null default '[]',   -- [{title, note}]
+  local_insights  jsonb       not null default '[]',   -- [text]
+  review          jsonb       not null default '{}',   -- {rating 1-5, text, visited}
+  safety          jsonb       not null default '{}',   -- {rating 1-5, standards{...}, notes}
+  photos          jsonb       not null default '[]',   -- [{url, credit}]
+  submitted_by    text,                                -- display name the traveller chose
+  owner           text,                                -- Clerk user id or 'guest:<device id>'
+  status          text        not null default 'published' check (status in ('published', 'pending', 'hidden')),
+  helpful_count   int         not null default 0,
+  report_count    int         not null default 0,
+  created_at      timestamptz not null default now()
+);
+create index if not exists hidden_gems_state_idx on public.hidden_gems (lower(state)) where status = 'published';
+create index if not exists hidden_gems_created_idx on public.hidden_gems (created_at desc);
+
+-- public bucket for gem photos (uploads go through the backend with the service key)
+insert into storage.buckets (id, name, public)
+values ('hidden-gems', 'hidden-gems', true)
+on conflict (id) do nothing;
+
+-- ── safety reviews (Safety & SOS page, community_safety / share_safety_review tools) ──
+create table if not exists public.safety_reviews (
+  id            uuid primary key default gen_random_uuid(),
+  place         text not null,
+  state         text not null default '',
+  lat           double precision,
+  lon           double precision,
+  rating        smallint not null check (rating between 1 and 5),
+  women_safety  smallint check (women_safety between 1 and 5),
+  scams         text not null default 'none' check (scams in ('none','minor','yes')),
+  after_dark    text not null default 'careful' check (after_dark in ('fine','careful','avoid')),
+  tips          text not null,
+  author        text not null default '',
+  owner         text,
+  status        text not null default 'published' check (status in ('published','pending','hidden')),
+  report_count  int not null default 0,
+  created_at    timestamptz not null default now()
+);
+create index if not exists safety_reviews_state_idx on public.safety_reviews (lower(state)) where status = 'published';
+create index if not exists safety_reviews_created_idx on public.safety_reviews (created_at desc);
+
+-- ── Safarnama: photo diaries shared as reels (/safarnama, travel_diary tool) ──
+create table if not exists public.travel_diaries (
+  id          text primary key,                 -- 10-char share id
+  title       text not null,
+  travellers  text not null default '',
+  story       text not null default '',
+  style       text not null default 'reel',
+  ratio       text not null default '9:16',
+  track       text not null default 'raga',
+  shots       jsonb not null default '[]'::jsonb, -- [{url, caption, place}]
+  owner       text,
+  views       int not null default 0,
+  created_at  timestamptz not null default now()
+);
+create index if not exists travel_diaries_owner_idx on public.travel_diaries (owner, created_at desc);
+
+insert into storage.buckets (id, name, public)
+values ('travel-diaries', 'travel-diaries', true)
+on conflict (id) do nothing;
+
 -- ── remove what no code uses any more (older layouts) ───────────────────────
 drop table if exists public.destination_shortlists;
 alter table public.users             drop column if exists preference_profile;
@@ -283,7 +365,7 @@ declare t text;
 begin
   foreach t in array array['users','trips','trip_requirements','trip_candidates','trip_cost_estimates','trip_plans',
     'selected_plans','trip_itineraries','bookings','user_trip_memory','conversations',
-    'trip_checklists','trip_documents','trip_document_chunks','agent_threads','agent_messages']
+    'trip_checklists','trip_documents','trip_document_chunks','agent_threads','agent_messages','hidden_gems','safety_reviews','travel_diaries']
   loop
     execute format('alter table public.%I enable row level security', t);
   end loop;

@@ -43,6 +43,8 @@ async def safety_brief(lat: float, lon: float, place: str) -> dict:
             return []
 
     async def notes():
+        if not place:  # a bare GPS point (SOS panel): no town to look up
+            return "", "", None
         try:
             guide = await wikivoyage.city_guide(place)
             return guide.get("stay_safe") or "", guide.get("stay_healthy") or "", wikivoyage.attribution(guide)

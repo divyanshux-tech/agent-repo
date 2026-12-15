@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Landmark, Flame, MountainSnow, Waves, PawPrint, Droplets, Trees, Tent, UtensilsCrossed, Palette, MapPin,
-  Search, ChevronLeft, ChevronRight, Bookmark, BookmarkCheck, ArrowUpRight, Award, Clock, MessageSquare, X,
+  Search, ChevronLeft, ChevronRight, Bookmark, BookmarkCheck, ArrowUpRight, Award, Clock, MessageSquare, X, Menu,
 } from 'lucide-react';
 import { Logo } from '../brand/Logo';
 import {
   MONTHS, linkTo, photoFor, searchAll, loadSaved, toggleSaved, savedKeyOf, INTERESTS, inSeason,
 } from '../../data/india';
 import { useWikiPhoto } from '../../data/india/wikiPhotos';
+import { FloatingSOS } from '../safety/SosModal';
 
 /* Things-to-do pages share the public "sage & lime" look: meadow paper, pine ink, zest accents,
    photos in soft 24–28 px frames. Content is static; the only network call is the free Wikipedia
@@ -144,24 +145,57 @@ export const SearchBox = ({ big = false, autoFocus = false, placeholder = 'Searc
   );
 };
 
+/* every public page shares these links (the homepage nav points here too) */
+export const SITE_NAV = [
+  { to: '/things-to-do', label: 'Things to do' },
+  { to: '/destinations', label: 'Destinations' },
+  { to: '/hidden-gems', label: 'Hidden gems' },
+  { to: '/safety', label: 'Safety & SOS' },
+  { to: '/safarnama', label: 'Safarnama' },
+  { to: '/360-guide', label: '360° guide' },
+  { to: '/voice-agent', label: 'Voice' },
+  { to: '/features', label: 'Features' },
+];
+
 export const ExploreHeader = ({ search = true }) => {
   const saved = useSaved();
+  const [menu, setMenu] = useState(false);
+  const { pathname } = useLocation();
+  const isOn = (to) => pathname === to || pathname.startsWith(`${to}/`);
   return (
     <header className="sticky top-0 z-30 border-b border-pine-900/10 bg-meadow-50/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 sm:px-8">
         <Link to="/" aria-label="Safar home" className="shrink-0"><Logo size={30} /></Link>
-        <div className="hidden flex-1 md:block md:max-w-[520px]">{search && <SearchBox />}</div>
-        <nav className="ml-auto flex items-center gap-1 text-[13.5px]">
-          <Link to={linkTo.home()} className="hidden rounded-full px-3 py-2 text-pine-700 hover:bg-white sm:block">Things to do</Link>
-          <Link to={linkTo.saved()} className="flex items-center gap-1.5 rounded-full px-3 py-2 text-pine-700 hover:bg-white">
-            <Bookmark size={15} /> <span className="hidden sm:inline">Saved</span>
+        <div className={`hidden flex-1 md:block ${search ? 'md:max-w-[340px] xl:max-w-[300px]' : ''}`}>{search && <SearchBox />}</div>
+        <nav className="ml-auto flex items-center gap-0.5 text-[13.5px]">
+          {SITE_NAV.map((n) => (
+            <Link key={n.to} to={n.to}
+              className={`hidden whitespace-nowrap rounded-full px-2.5 py-2 transition-colors 2xl:block ${isOn(n.to) ? 'bg-white text-pine-950' : 'text-pine-600 hover:bg-white hover:text-pine-900'}`}>
+              {n.label}
+            </Link>
+          ))}
+          <Link to={linkTo.saved()} aria-label="Saved places" className="flex items-center gap-1.5 rounded-full px-3 py-2 text-pine-700 hover:bg-white">
+            <Bookmark size={15} />
             {saved.length > 0 && <span className="rounded-full bg-zest-400 px-1.5 text-[11px] font-semibold text-pine-950">{saved.length}</span>}
           </Link>
-          <Link to="/chat" className="group btn-zest py-1.5 pl-4 pr-1.5 text-[13.5px] font-medium">
+          <Link to="/chat" className="group btn-zest hidden py-1.5 pl-4 pr-1.5 text-[13.5px] font-medium sm:inline-flex">
             Plan with Safar <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
           </Link>
+          <button onClick={() => setMenu((v) => !v)} aria-label="Menu" aria-expanded={menu}
+            className="grid h-10 w-10 place-items-center rounded-full text-pine-900 hover:bg-white 2xl:hidden">
+            {menu ? <X size={19} /> : <Menu size={19} />}
+          </button>
         </nav>
       </div>
+      {menu && (
+        <nav className="mx-auto grid max-w-[1240px] grid-cols-2 gap-1 px-5 pb-4 sm:grid-cols-3 sm:px-8 2xl:hidden">
+          {SITE_NAV.map((n) => (
+            <Link key={n.to} to={n.to} onClick={() => setMenu(false)}
+              className={`rounded-2xl px-4 py-3 text-[14px] ${isOn(n.to) ? 'bg-white text-pine-950' : 'text-pine-700 hover:bg-white'}`}>{n.label}</Link>
+          ))}
+          <Link to="/chat" onClick={() => setMenu(false)} className="btn-zest justify-center rounded-2xl px-4 py-3 text-[14px] font-medium sm:hidden">Plan with Safar</Link>
+        </nav>
+      )}
       {search && <div className="px-5 pb-3 md:hidden"><SearchBox /></div>}
     </header>
   );
@@ -169,6 +203,12 @@ export const ExploreHeader = ({ search = true }) => {
 
 export const ExploreFooter = () => (
   <footer className="mt-24 border-t border-pine-900/10 px-5 py-10 sm:px-8">
+    <nav className="mx-auto mb-8 flex max-w-[1240px] flex-wrap gap-x-6 gap-y-2 text-[13.5px] font-light text-pine-600">
+      {SITE_NAV.map((n) => <Link key={n.to} to={n.to} className="hover:text-pine-950">{n.label}</Link>)}
+      <Link to="/hidden-gems/share" className="hover:text-pine-950">Share a hidden gem</Link>
+      <Link to="/chat" className="hover:text-pine-950">Chat planner</Link>
+      <Link to="/voice" className="hover:text-pine-950">Talk live</Link>
+    </nav>
     <div className="mx-auto flex max-w-[1240px] flex-col gap-4 text-[12.5px] text-pine-500 md:flex-row md:items-center md:justify-between">
       <Logo size={26} />
       <p className="max-w-2xl leading-relaxed">
@@ -179,11 +219,12 @@ export const ExploreFooter = () => (
   </footer>
 );
 
-export const PageShell = ({ children, search = true }) => (
+export const PageShell = ({ children, search = true, sos = true }) => (
   <div className="min-h-screen bg-meadow-50 font-sans text-pine-900 selection:bg-zest-300/70">
     <ExploreHeader search={search} />
     <main>{children}</main>
     <ExploreFooter />
+    {sos && <FloatingSOS />}
   </div>
 );
 
