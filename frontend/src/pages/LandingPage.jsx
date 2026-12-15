@@ -1,16 +1,17 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import { FloatingSOS } from '../components/safety/SosModal';
 import { useSmartAuth } from '../components/auth/AuthProvider';
 import {
   Train, Building2, Mic, MapPin, Wallet, CloudSun, ArrowUpRight, ArrowRight, Rotate3d, Route, Menu, X, ChevronDown,
-  ScanEye, ShieldCheck, MessageSquare, Search, Lock, Landmark, Car, Languages, CalendarDays,
+  ScanEye, ShieldCheck, MessageSquare, Search, Lock, Landmark, Car, Languages, CalendarDays, Volume2, VolumeX,
 } from 'lucide-react';
 import { Logo } from '../components/brand/Logo';
 import { InlineLinks, MENU_FLAT, MoreMenu } from '../components/site/SiteMenu';
 import { IMG, DESTINATIONS, CREDITS } from '../components/brand/media';
 import { Reveal } from '../components/fx/Motion';
+import { whoosh, startAmbient, stopAmbient } from '../lib/heroSound';
 
 /* Public homepage — "sage & lime".
    Sage paper, deep pine ink, one zesty lime accent. Every photo sits in a frame with soft 28–36 px corners
@@ -20,7 +21,6 @@ import { Reveal } from '../components/fx/Motion';
 
 const EASE = [0.2, 0.8, 0.2, 1];
 
-const SUGGESTIONS = ['Mujhe Kalpa dekhna hai', '5 days in Kerala under ₹30k', 'Best time to visit Spiti?'];
 
 // each link opens its own page (the homepage sections are previews of them)
 const NAV = MENU_FLAT.map((m) => ({ href: m.to, label: m.label }));
@@ -76,7 +76,7 @@ export const LandingPage = () => {
   return (
     <div className="relative min-h-screen bg-meadow-100 font-sans text-pine-900 selection:bg-zest-300/70">
       <NavBar onStart={() => toChat()} />
-      <Hero onAsk={toChat} onVoice={() => toVoice()} onPick={toVoice} />
+      <Hero onAsk={toChat} onVoice={() => toVoice()} />
       <Statement />
       <GuideShowcase onStart={() => toVoice('Varanasi')} />
       <DestinationsRail onPick={toVoice} />
@@ -132,136 +132,201 @@ const NavBar = ({ onStart }) => {
   );
 };
 
-/* ─── Hero: one framed photograph, a see-through wordmark, the ask box ───────── */
-const Hero = ({ onAsk, onVoice, onPick }) => {
-  const ref = useRef(null);
-  const [q, setQ] = useState('');
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
-  const markY = useTransform(scrollYProgress, [0, 1], ['0%', '70%']);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
-  const fade = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+/* ─── Hero: a cinematic reel of six places (4K footage, one 4K still), each with its own line ─────
+   Footage: Pexels (free licence). Switching places plays a soft whoosh; the speaker toggles a quiet
+   tanpura drone. Both are synthesised in the browser (lib/heroSound.js). */
+const SLIDE_MS = 10000;
+const SLIDES = [
+  { id: 'agra', ghost: 'आगरा', coords: '27.17° N · 78.04° E', place: 'Taj Mahal · Agra',
+    title: 'See India before', accent: 'you even go.',
+    body: 'Sunrise on white marble. Stand inside it in 360°, then let Safar plan the cheapest way there.',
+    video: 'https://videos.pexels.com/video-files/19717370/19717370-uhd_3840_2160_30fps.mp4',
+    poster: IMG.tajClassic, tour: '/360?tour=taj-mahal', ask: 'Plan a weekend in Agra' },
+  { id: 'varanasi', ghost: 'काशी', coords: '25.31° N · 83.01° E', place: 'The ghats · Varanasi',
+    title: 'Hear the aarti', accent: 'on the Ganga.',
+    body: 'Evening lamps over the oldest living city. Walk the ghats in 360° and ask Safar when to take the boat.',
+    video: 'https://videos.pexels.com/video-files/31033220/13263912_3840_2160_60fps.mp4',
+    poster: IMG.varanasiGhats, tour: '/360?tour=varanasi', ask: '3 days in Varanasi by train' },
+  { id: 'kerala', ghost: 'केरल', coords: '9.50° N · 76.34° E', place: 'Backwaters · Kerala',
+    title: 'Slow down on', accent: 'the backwaters.',
+    body: 'Houseboats, palm-lined canals and still water. Compare stays by season before you book a single night.',
+    video: 'https://videos.pexels.com/video-files/38298494/16262226_3840_2160_60fps.mp4',
+    poster: IMG.keralaHouseboat, tour: '/360?tour=kerala', ask: '5 days in Kerala under ₹30k' },
+  { id: 'himalaya', ghost: 'हिमालय', coords: '34.15° N · 77.58° E', place: 'The high passes · Ladakh',
+    title: 'Go higher than', accent: 'the clouds.',
+    body: 'Check altitude, weather and the road before you commit to the climb, and know exactly what to pack.',
+    video: 'https://videos.pexels.com/video-files/30152886/12929644_3840_2160_30fps.mp4',
+    poster: IMG.himalayaSnow, tour: '/360?tour=ladakh', ask: 'Best time to visit Ladakh?' },
+  { id: 'jaipur', ghost: 'जयपुर', coords: '26.92° N · 75.82° E', place: 'The Pink City · Jaipur',
+    title: 'Get lost in', accent: 'the bazaars.',
+    body: 'Forts above, markets below. Local tips, safe routes and what things should really cost.',
+    video: 'https://videos.pexels.com/video-files/37056813/15698517_1920_1080_50fps.mp4',
+    poster: IMG.hawaMahalNight, tour: '/360?tour=jaipur', ask: 'Jaipur food walk for 2 days' },
+  { id: 'amritsar', ghost: 'अमृतसर', coords: '31.62° N · 74.88° E', place: 'Golden Temple · Amritsar',
+    title: 'Share a meal', accent: 'at the langar.',
+    body: 'Gold on still water and a kitchen that never closes. Say where you want to go; Safar finds the train.',
+    image: IMG.goldenTemple, poster: IMG.goldenTemple, tour: '/360?mode=street&q=Golden%20Temple%20Amritsar', ask: 'Delhi to Amritsar by train' },
+];
 
-  const submit = (e) => { e.preventDefault(); onAsk(q.trim()); };
+const wordIn = {
+  hidden: { opacity: 0, y: '0.5em', filter: 'blur(8px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+
+const Hero = ({ onAsk, onVoice }) => {
+  const ref = useRef(null);
+  const navigate = useNavigate();
+  const [q, setQ] = useState('');
+  const [active, setActive] = useState(0);
+  const [sound, setSound] = useState(false);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const mediaY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const slide = SLIDES[active];
+
+  useEffect(() => {
+    const t = setTimeout(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [active]);
+  useEffect(() => () => stopAmbient(), []);
+  // warm the next clip so the switch is instant
+  useEffect(() => {
+    const n = SLIDES[(active + 1) % SLIDES.length];
+    if (!n.video) return undefined;
+    const v = document.createElement('video');
+    v.preload = 'auto'; v.muted = true; v.src = n.video;
+    return () => { v.removeAttribute('src'); v.load(); };
+  }, [active]);
+
+  const go = (i) => { if (i === active) return; whoosh(); setActive(i); };
+  const toggleSound = () => {
+    if (sound) { stopAmbient(); setSound(false); } else { startAmbient(); whoosh(0.12); setSound(true); }
+  };
+  const submit = (e) => { e.preventDefault(); onAsk(q.trim() || slide.ask); };
 
   return (
-    <section ref={ref} className="px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className="relative h-[calc(100svh-24px)] min-h-[660px] overflow-hidden rounded-[28px] bg-pine-900 sm:h-[calc(100svh-32px)] sm:rounded-[36px]">
-        <motion.img
-          src={IMG.himalaya(2400)} alt="Snow peaks of the Indian Himalaya above a green valley"
-          style={{ y: imgY, scale: imgScale }}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.4 }}
-          className="absolute inset-0 h-full w-full object-cover"
-          fetchpriority="high"
-        />
-        {/* light and readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/45 via-transparent to-pine-950/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_0%_70%,rgba(11,22,16,0.55),transparent_70%)]" />
-
-        {/* see-through wordmark behind everything */}
-        <motion.div style={{ y: markY }} aria-hidden="true"
-          className="wordmark-ghost pointer-events-none absolute inset-x-0 top-[78px] select-none text-center font-heading text-[25vw] font-semibold leading-[0.8] tracking-[-0.07em] sm:top-[92px] lg:text-[19vw]">
-          SAFAR
+    <section ref={ref} className="px-3 pt-3 sm:px-4 sm:pt-4" aria-label="Featured places across India">
+      <div className="relative h-[calc(100svh-24px)] min-h-[680px] overflow-hidden rounded-[28px] bg-pine-950 sm:h-[calc(100svh-32px)] sm:rounded-[36px]">
+        {/* footage: wipe in from the right, then a slow push-in */}
+        <motion.div style={{ y: mediaY }} className="absolute inset-0">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div key={slide.id} className="absolute inset-0"
+              initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }}
+              exit={{ opacity: 0, transition: { duration: 0.9 } }} transition={{ duration: 1.25, ease: [0.76, 0, 0.24, 1] }}>
+              <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }}
+                transition={{ duration: SLIDE_MS / 1000 + 2, ease: 'linear' }}>
+                {slide.video && !reduce ? (
+                  <video key={slide.video} src={slide.video} poster={slide.poster(1920)} autoPlay muted loop playsInline preload="auto"
+                    className="h-full w-full object-cover [filter:saturate(1.2)_contrast(1.08)]" />
+                ) : (
+                  <img src={(slide.image || slide.poster)(3840)} alt="" className="h-full w-full object-cover" fetchpriority="high" />
+                )}
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
 
-        <motion.div style={{ y: contentY, opacity: fade }} className="relative z-10 flex h-full flex-col justify-end p-6 pb-8 sm:p-10 lg:p-14">
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            className="max-w-[620px] font-heading text-[46px] font-light leading-[0.98] tracking-[-0.045em] text-white sm:text-[64px] lg:text-[80px]"
-          >
-            See India
-            <br />
-            before you
-            <br />
-            <span className="text-zest-300">even go.</span>
-          </motion.h1>
+        {/* legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-pine-950/90 via-pine-950/25 to-pine-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pine-950/70 via-pine-950/10 to-transparent" />
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.35, ease: EASE }}
-            className="mt-5 max-w-[440px] text-[15px] leading-[1.6] text-white/80"
-          >
-            A travel guide you can talk to. She opens the place around you, then plans the cheapest way there.
-          </motion.p>
+        {/* the place's name in Devanagari, outlined, behind everything */}
+        <AnimatePresence mode="wait">
+          <motion.span key={`g-${slide.id}`} aria-hidden="true"
+            initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute right-[-2%] top-[14%] select-none text-[clamp(6rem,20vw,19rem)] font-semibold leading-none text-transparent"
+            style={{ WebkitTextStroke: '1.5px rgba(215,238,78,0.30)' }}>
+            {slide.ghost}
+          </motion.span>
+        </AnimatePresence>
 
-          <motion.form
-            onSubmit={submit}
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-            className="frost mt-7 flex w-full max-w-[520px] items-center gap-1.5 rounded-full p-1.5"
-          >
+        {/* sound */}
+        <button onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Turn the ambient sound off' : 'Turn the ambient sound on'}
+          title={sound ? 'Sound on' : 'Sound off'}
+          className={`absolute right-5 top-[104px] z-20 grid h-11 w-11 place-items-center rounded-full border backdrop-blur-xl transition sm:right-8 sm:top-[118px] ${
+            sound ? 'border-zest-400/60 bg-zest-400 text-pine-950' : 'border-white/20 bg-pine-950/50 text-white/80 hover:text-white'}`}>
+          {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          {sound && <span className="absolute inset-0 animate-ping rounded-full border border-zest-300/60" />}
+        </button>
+
+        {/* editorial stack */}
+        <motion.div style={{ y: contentY, opacity: fade }} className="relative z-10 flex h-full flex-col justify-end p-6 pb-28 sm:p-10 sm:pb-32 lg:p-14 lg:pb-14">
+          <AnimatePresence mode="wait">
+            <motion.div key={slide.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }}
+              className="max-w-[720px]">
+              <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
+                className="mb-5 flex flex-wrap items-center gap-3 text-[12px] font-medium text-white/70">
+                <span className="h-1.5 w-1.5 rounded-full bg-zest-400" />
+                <span className="font-mono tracking-[0.12em] text-zest-300">{slide.coords}</span>
+                <span className="hidden h-px w-10 bg-white/30 sm:block" />
+                <span>{slide.place}</span>
+              </motion.p>
+              <motion.h1 initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } } }}
+                className="font-heading text-[44px] font-light leading-[1] tracking-[-0.045em] text-white sm:text-[64px] lg:text-[82px]">
+                {slide.title.split(' ').map((w, i) => <motion.span key={i} variants={wordIn} className="mr-[0.24em] inline-block">{w}</motion.span>)}
+                <br />
+                {slide.accent.split(' ').map((w, i) => <motion.span key={`a${i}`} variants={wordIn} className="mr-[0.24em] inline-block font-normal text-zest-300">{w}</motion.span>)}
+              </motion.h1>
+              <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.6 }}
+                className="mt-5 max-w-[500px] text-[15.5px] leading-[1.6] text-white/80">
+                {slide.body}
+              </motion.p>
+            </motion.div>
+          </AnimatePresence>
+
+          <motion.form onSubmit={submit} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
+            className="frost mt-7 flex w-full max-w-[540px] items-center gap-1.5 rounded-full p-1.5">
             <Search size={16} className="ml-3 shrink-0 text-white/70" />
-            <input
-              value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where do you want to go?" aria-label="Ask Safar"
-              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14.5px] text-white outline-none placeholder:text-white/60"
-            />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Try “${slide.ask}”`} aria-label="Ask Safar"
+              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14.5px] text-white outline-none placeholder:text-white/60" />
             <button type="button" onClick={onVoice} title="Talk instead" aria-label="Talk instead"
               className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15">
               <Mic size={16} strokeWidth={1.75} />
             </button>
             <button type="submit" className="group btn-zest shrink-0 py-1 pl-4 pr-1 text-[13.5px] font-medium">
-              Ask <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
+              Plan it <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
             </button>
           </motion.form>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button onClick={() => navigate(slide.tour)}
+              className="flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-4 py-2 text-[13px] text-white/90 backdrop-blur-md transition-colors hover:border-white/50 hover:text-white">
+              <Rotate3d size={14} /> Preview in 360°
+            </button>
+            <button onClick={() => navigate('/plan-trip')}
+              className="hidden items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-4 py-2 text-[13px] text-white/90 backdrop-blur-md transition-colors hover:border-white/50 hover:text-white sm:flex">
+              <CalendarDays size={14} /> Plan a trip step by step
+            </button>
+          </div>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-3 hidden max-w-[560px] flex-wrap gap-2 sm:flex"
-          >
-            {SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => onAsk(s)}
-                className="rounded-full border border-white/25 bg-white/[0.06] px-3 py-1.5 text-[12.5px] text-white/80 backdrop-blur-md transition-colors hover:border-white/50 hover:text-white">
-                {s}
+        {/* chapter rail */}
+        <div className="absolute bottom-6 right-5 z-20 sm:bottom-8 sm:right-8 lg:bottom-14 lg:right-14">
+          <div className="hidden items-end gap-2.5 md:flex">
+            {SLIDES.map((s, i) => (
+              <button key={s.id} onClick={() => go(i)} aria-label={`Show ${s.place}`} aria-current={i === active ? 'true' : undefined}
+                className={`relative overflow-hidden rounded-xl border transition-all duration-500 ${
+                  i === active ? 'h-16 w-24 border-zest-400/80 shadow-[0_0_24px_-4px_rgba(215,238,78,0.55)]' : 'h-12 w-16 border-white/20 opacity-60 hover:opacity-95'}`}>
+                <img src={s.poster(240)} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                <span className="absolute inset-0 bg-gradient-to-t from-pine-950/80 to-transparent" />
+                <span className={`absolute bottom-1 left-1.5 font-mono text-[9px] ${i === active ? 'text-zest-300' : 'text-white/75'}`}>{String(i + 1).padStart(2, '0')}</span>
+                {i === active && (
+                  <motion.span key={`bar${active}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: 'linear' }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-zest-400" />
+                )}
               </button>
             ))}
-          </motion.div>
-        </motion.div>
-
-        {/* the featured place: a white-framed card, like a postcard held up to the view */}
-        <motion.button
-          onClick={() => onPick('Leh')}
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5, ease: EASE }}
-          className="group absolute left-[58%] top-1/2 z-10 hidden w-[272px] -translate-x-1/2 -translate-y-[42%] text-left xl:block"
-          aria-label="Open a live guide to Leh"
-        >
-          <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            className="overflow-hidden rounded-[30px] border-[5px] border-white bg-white shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
-            <div className="relative h-[250px] overflow-hidden rounded-[25px]">
-              <img src={IMG.ladakhRoad(800)} alt="The road to Leh, Ladakh" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent" />
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between text-[11.5px] text-white">
-                <span className="flex items-center gap-1"><CalendarDays size={12} /> Jun – Sep</span>
-                <span className="flex items-center gap-1"><MapPin size={12} /> Leh, Ladakh</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between px-4 py-3.5">
-              <div className="font-heading text-[17px] font-normal leading-[1.15] tracking-[-0.02em] text-pine-900">
-                Road to<br />Khardung La
-              </div>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-zest-400 text-pine-900 transition-transform duration-300 group-hover:translate-x-0.5">
-                <ArrowRight size={16} strokeWidth={1.75} />
-              </span>
-            </div>
-          </motion.div>
-          <p className="mx-auto mt-4 max-w-[240px] text-center text-[12px] leading-[1.55] text-white/80">
-            Tap to stand on the road at 5,359 m — and hear when to go and what to pack.
-          </p>
-        </motion.button>
-
-        {/* honest proof, not invented reviews */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-          className="frost-dark absolute bottom-8 right-8 z-10 hidden w-[290px] rounded-[24px] p-5 text-white md:block lg:bottom-14 lg:right-14"
-        >
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10">
-              <Rotate3d size={18} strokeWidth={1.5} />
-            </span>
-            <span className="font-heading text-[38px] font-light leading-none tracking-[-0.04em]">360°</span>
           </div>
-          <p className="mt-3 text-[12.5px] leading-[1.55] text-white/75">
-            Free immersive views of places across all 36 states and UTs, narrated live in Hindi, Hinglish or English.
-          </p>
-        </motion.div>
+          <div className="flex items-center gap-2 md:hidden">
+            {SLIDES.map((s, i) => (
+              <button key={s.id} onClick={() => go(i)} aria-label={`Show ${s.place}`} className="relative h-[3px] w-7 overflow-hidden rounded-full bg-white/25">
+                {i === active && <motion.span key={`m${active}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: 'linear' }} className="absolute inset-0 origin-left bg-zest-400" />}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
