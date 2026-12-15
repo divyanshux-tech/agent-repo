@@ -205,25 +205,160 @@ Every adapter in `backend/services/providers/`:
 
 ## 4. Build plan
 
-| Phase | Scope | Done when |
+| Phase | Scope | Status |
 |---|---|---|
-| **0 ✅** | UI redesign; dead-code removal; this document | Merged |
-| **1 ✅ (started)** | `services/providers/` for the keyless providers (Open-Meteo, Nominatim, Overpass, OSRM, Wikivoyage, Wikimedia Commons 360°) + `ToolResult` + guide endpoints under `/api/v2/guide` + tests | Endpoints answer for any Indian city; tests pass offline with mocked HTTP |
-| 2 | Tool registry; route chat **and** both voice gateways through it; delete duplicated dispatch | One dispatcher; chat and voice show identical cards |
-| 3 | Full-duplex voice: AudioWorklet mic streaming, browser VAD, early-audio buffer, transcription, session cap, origin check, barge-in | Talk-and-interrupt works; captions for both sides |
-| 4 | Keyed providers: RailRadar, IRCTC/PNR, Aviationstack, RapidAPI stays — with caches and fallbacks | Each tool degrades gracefully when its quota is gone |
-| 5 | Panorama for any city (resolver chain + equirectangular check), voice-driven view switching; Supabase JWT auth; booking drafts | "Show me Hampi in 360" works by voice |
-| 6 | Frontend panels for new tools (weather, places, routes, safety, budget split), companion features | Every tool has a card in chat and voice |
+| **0** | UI redesign; dead-code removal; this document | ✅ |
+| **1** | Keyless provider layer (`services/providers/`): Open-Meteo, Nominatim, Overpass, OSRM, Wikivoyage, Wikimedia Commons, safety brief | ✅ |
+| **2** | One `ToolRegistry` (`services/tools/`) for chat **and** voice; Gemini function-calling chat agent at `/api/v2/agent/chat` with a model fallback chain | ✅ |
+| **3** | Full-duplex voice at `/api/v2/agent/live`: AudioWorklet mic → PCM16 → server → Gemini Live; transcripts both ways; barge-in; tools answered server-side; language + voice choice; 10-min cap; origin check | ✅ |
+| **4** | Keyed providers. Current keys fail: Aviationstack free plan rejects the endpoint, RapidAPI rail returns nothing. Tools now say so and show estimate bands + official booking links instead of sample data | ⚠️ needs working keys |
+| **5** | Immersive view for any place (verified 360 → Mapillary → Commons 360 → Commons wide panorama → photo); voice view control; India knowledge graph + city explorer | ✅ |
+| 6 | Auth (Supabase JWT on the backend), saved trips, PDF export in the new chat, live train status/PNR | Next |
+
+### 4.1 Immersive views — honest by design
+
+The old `data/panorama_scenes.json` (113 "curated" scenes) pointed at Commons files that do not exist:
+**only 2 of 113 resolve, and neither is a real 360°.** It is no longer used for imagery.
+`providers/panorama.find_view()` returns a `kind` so nobody calls a flat photo a 360°:
+
+| kind | Source | Shown as |
+|---|---|---|
+| `360` | `data/panoramas_verified.json` (built by `scripts/build_panorama_index.py`), Mapillary (with `MAPILLARY_TOKEN`), Commons search with a strict 2:1 + "360" check | full sphere |
+| `panorama` | Commons geotagged wide photos (ratio ≥ 2.1) near the place | pannable partial panorama, never wrapped past 300° |
+| `photo` | Wikipedia landmark lead photos; Commons geotagged landscape photos | pannable photo (zooms in a little when asked to turn and the photo already fits) |
+
+**One merged list, not one source.** `find_view` merges every source into up to 12 viewpoints, true 360s
+first: tour stops → verified 360 → Mapillary → Commons 360s (geotagged ≤ 12 km or named after the place,
+off-topic titles such as dance, college, Unsplash dropped) → **a real photo of each named sight** from
+Wikipedia (`wikiplaces.search_landmarks` / `landmarks_near`: lead image at 2048 px, free licence, with the
+page's description and first sentences) → Commons wide/landscape photos only to fill a short list.
+- Places the geocoder doesn't know ("Rohtas Sasaram") are placed by the Wikipedia page that names them, and
+  a geocoder namesake more than 40 km from that page is corrected.
+- A whole state ("Kerala") is never text-searched on Commons: it gets its curated tours and its best-known
+  destinations (hill stations, backwaters, forts…) by page views.
+- Every viewpoint carries `subject` and `about`. The viewer returns them in switch_view / control_view /
+  look_around answers, so the guide can answer "is building ke baare mein batao" about the view on screen.
+  Tool results carry `view_guide` (view, kind, about) for the model.
+
+**Curated tours come first.** `data/vr_tours.json` (built by `scripts/import_vr_tours.py` from the SafarX
+reference data) holds hand-verified equirectangular Commons images, several labelled viewpoints per site
+("On the great plinth", "The charbagh, looking back at the great gate"), each with its licence credit, and a
+short story (intro, history, visiting facts, things to look for). `providers/tours.py` matches a request by
+name, region or a 2 km radius. Every scene, curated or not, carries `vantages[]`; Mapillary returns several
+captures spread ≥60 m apart, labelled by distance and direction ("120 m north-east").
+
+### 4.1a Voice ⇄ viewer round trip (learned from SafarX)
+
+Moving the view is a request with a reply, not an event:
+
+```
+Gemini Live ── switch_view / control_view ──▶ live_gateway (BrowserLink)
+     ▲                                              │ {"type":"view_command","id",...}
+     │ tool response = what really happened         ▼
+     └──────────── {"type":"view_result","id","result"} ◀── lib/viewControl ◀── Immersive360
+```
+
+Only the open viewer knows which viewpoint is showing, what others exist and whether a flat photo can turn
+further, so its answer (`{switched, now, position, available}`, `{not_found, available}`, `{at_edge, note}`)
+is what Nura speaks from; a 4 s timeout returns `unavailable`. `lib/viewControl.resolveView` matches the
+request against view labels, then bare numbers, then next/previous/ordinals in English and Hinglish
+("agla", "pichla", "teesra"). The model gets view names and the story, never image URLs (`compact` skips them).
+
+### 4.2 India knowledge graph
+
+`scripts/build_knowledge_graph.py` pulls from Wikidata (CC0) into `data/knowledge_graph.json`:
+UNESCO sites, monuments, forts, palaces, temples, mosques, gurdwaras, churches, Buddhist sites, stepwells,
+museums, beaches, islands, hill stations, mountains, passes, glaciers, treks, rivers, lakes, dams, waterfalls,
+national parks, sanctuaries, gardens, caves, and railway stations with station codes. Each node has state,
+district, coordinates, Hindi name, image and a popularity score (number of Wikipedia editions).
+Edges (in-district, near, served-by-station) are computed at query time by `providers/knowledge.py`.
+
+Tools on top: `discover_places` ("treks in Uttarakhand", "lakes near Udaipur") and `city_explorer`
+(start at the main station or a landmark → top sights → cheapest way to each leg → visiting order → day cost).
+Local fares are labelled estimates.
+
+### 4.3 Voice tour flow
+
+"Mujhe Kalpa dekhna hai" → `explore_place` (view + guide + weather + season + packing in one call) → Nura narrates
+what is in view (from the tour story when there is one) and offers other viewpoints by name → "chalo, gardens
+dikhao" → `switch_view`; "thoda left dikhao" → `control_view`; both confirmed by the browser → she weaves in season, packing, food,
+hidden gems, asks "akele ya group mein?", "kahan se nikloge?" → `plan_route` / `search_trains` / booking links.
+
+### 4.4 Street walk and the guide's eyes
+
+- **Street level (free Street View).** `street_view(place)` returns Mapillary captures (CC BY-SA). With
+  `VITE_MAPILLARY_TOKEN` set, `Immersive360` swaps Pannellum for `StreetViewer` (mapillary-js from CDN), so the
+  user can drag and click along the road, and "aage chalo" / "peeche" → `control_view forward|back` walks
+  (`moveDir(StepForward/Next)`), confirmed by the browser like every other view move.
+- **Nura sees what is on screen.** On every new view or street position the page sends
+  `{"type":"view_context", image_url | mapillary_id, label, lat, lon, heading}`. The gateway fetches the image
+  itself (https only, hosts `upload.wikimedia.org`, `*.fbcdn.net`, `*.mapillary.com`; ≤3 MB; no redirects;
+  at most one every 2.5 s; same view never twice) and streams it to Gemini Live as a JPEG frame. The persona
+  only lets her describe what is visible in that frame.
+- **look_around.** The browser answers with position + heading; the gateway adds `surroundings()` (OSM within
+  500 m) so she can say "the ghat is 120 m ahead, a lassi shop on your left".
+
+### 4.5 Trip planner, PDF, interpreter, SOS
+
+- `plan_itinerary(destination, days, budget_inr, travellers, group_type, start_date, pace, interests)` adds a
+  `trip` summary (dates, solo/couple/friends/family, per-person) and a `budget` split. `SHOW_ITINERARY` opens
+  `ItineraryPlan` full screen (voice and chat); "Download PDF" prints a print-styled copy through the browser,
+  so every Indian script renders. The model can press it (`export_itinerary_pdf`, answered by the page).
+- `phrasebook(language, situation)` → tap-to-hear card (`speechSynthesis`, BCP-47 tag from the tool).
+- Interpreter mode: the voice page reconnects with `?interpret=<code>`; `voice_system_prompt` adds
+  two-way interpreting between the traveller's language and the local's.
+- `emergency_sos` opens the SOS sheet at once (112, share live location, helplines).
+- Voice layout: the orb sits in the bottom-right corner whenever a session or view is open; captions in one
+  bar; one column of cards holding only the latest question's results (max two).
+
+### 4.6 On-the-ground tools (`services/tools/trip_tools.py`)
+
+| Tool | What it does | Card / page |
+|---|---|---|
+| `walk_to(place, from_place?, city?)` | Mapillary captures sampled every ~150 m on the line to a landmark (≤3 km, `panorama.walk_path`). In live voice the gateway starts from the open street view (`look_around`), then sends a `walk_to` view command; the street viewer steps through the captures and Nura sees each frame. | stage |
+| `guided_tour(place)` | Ordered stops (viewpoints + story notes + nearby places). Chat autoplays every 18 s; in voice Nura narrates and calls `switch_view("next")`. | stage |
+| `visit_timing(place, city?, date?)` | Time-of-day advice by kind of place, sunrise/sunset + elevation (Open-Meteo), OSM opening hours, best/hot/wet months, festival crowds. | `SHOW_TIMING` |
+| `book_cab(pickup, drop, city?)` | Place-level geocoding (`geo.geocode_poi`: Photon, then Nominatim, kept within 60 km of the city), OSRM road route, fare bands per ride type, Uber/Ola deep links with pickup and drop prefilled, Rapido/Namma Yatri app links, Google Maps directions. Nothing is booked. | `SHOW_CAB` |
+| `bus_routes(place, to?, city?)` | OSM route relations near A (and B for direct buses), nearest stops, simplified route lines. Not live. | `SHOW_BUS_ROUTES` (map) |
+| `show_map(place, layers)` | OSM pins for sights, food, stays, temples, ATMs, hospitals, police, bus stops, metro. | `SHOW_MAP` |
+| `local_culture(place, month?, focus?)` | `data/culture.json` (36 states/UTs: festivals with months, dishes veg/non-veg, dance/music/crafts) + Wikivoyage "Do". | `SHOW_CULTURE` |
+| `trip_checklist(destination, …)` | Rules: permits (ILP states, Char Dham, Amarnath, Rohtang…), altitude from elevation, packing from monthly climate, money, apps, before-you-leave. Ticks saved in `localStorage`. | `SHOW_CHECKLIST` |
+| `trip_alerts(place?, date?, train_number?, flight_number?)` | Severe weather on the trip days (16-day forecast), train live status (irctc1 `liveTrainStatus`), flight status (aviationstack), festival crowds. | `SHOW_ALERTS` |
+| `open_document(query)` | Answered by the page: finds a file in the vault by name/category and opens `/vault?open=<id>`. | `/vault` |
+
+**Trains** (`services/irctc.py` + `services/tools/rail_tools.py`, RapidAPI "IRCTC" by IRCTCAPI, Basic plan):
+`train_live_status`, `pnr_status`, `train_schedule` (V2 → V1), `seat_availability` (V2 → V1), `train_fare`
+(V2 → V1), `station_trains` (live station for the next hours, or trains by station), `find_train`, `find_station`.
+Each tool makes as few calls as possible and answers are cached (static data for days, live data for 2–10
+minutes) because the plan has a quota. Station names resolve through `data/stations.json` first (no call).
+The PNR is never logged or spoken back. Cards: `SHOW_TRAIN_STATUS`, `SHOW_PNR`, `SHOW_SCHEDULE`, `SHOW_SEATS`,
+`SHOW_FARE`, `SHOW_STATION_BOARD`, `SHOW_RAIL_LOOKUP`.
+
+The live map (`components/results/MiniMap.jsx`) loads Leaflet from the CDN and uses OSM tiles; "My location"
+uses `watchPosition` in the browser only.
+
+**Document vault** (`/vault`, `lib/vault.js`): files are encrypted in the browser with AES-GCM-256 under a key
+derived from the user's passcode (PBKDF2-SHA256, 250k iterations) and stored in IndexedDB. Nothing is
+uploaded; names and categories stay readable so the voice guide can find "my train ticket"; a forgotten
+passcode means wiping the vault. Cross-device sync (Supabase Storage with client-side encryption) is a
+possible next step.
 
 ### Environment variables
 
 | Variable | Used by | Required |
 |---|---|---|
 | `GEMINI_API_KEY` | Chat + Live voice | Yes |
-| `GROQ_API_KEY` | Text fallback | Optional |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Persistence | Yes |
-| `RAILRADAR_API_KEY` | Live train status, seats | Phase 4 |
-| `RAPIDAPI_KEY` | IRCTC, PNR, stays prices | Phase 4 |
-| `AVIATIONSTACK_API_KEY` | Flight status | Phase 4 |
-| `MAPILLARY_TOKEN` | 360° fallback | Phase 5 |
+| `GEMINI_CHAT_MODEL` | Chat agent (default `gemini-3-flash-preview`, falls back to lite models) | Optional |
+| `GEMINI_LIVE_MODEL` | Live voice (default `gemini-3.1-flash-live-preview`) | Optional |
+| `GEMINI_LIVE_VOICE` | Default voice (`Aoede`) | Optional |
+| `GEMINI_TEXT_MODEL` | Older services (itinerary, RAG) — default `gemini-flash-lite-latest` | Optional |
+| `LIVE_SESSION_LIMIT_S` | Voice session cap (600) | Optional |
+| `ALLOWED_ORIGINS` | CORS + voice socket origin check | Yes in production |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Persistence | Yes |
+| `MAPILLARY_TOKEN` | Street-level 360° for any road in India (free account) | Recommended |
+| `VITE_MAPILLARY_TOKEN` (frontend) | Walkable street viewer in the browser (Mapillary *client* token) | Recommended |
+| `RAPIDAPI_KEY` | Trains and live running status (subscribe to the "IRCTC" API, irctc1, free Basic plan) | For live trains |
+| `RAPIDAPI_RAIL_PROVIDERS` | Order of train providers (default `irctc1,indian-railway1`) | Optional |
+| `AVIATIONSTACK_API_KEY` | Flight schedules (free plan does not cover this endpoint) | For live flights |
+| `GROQ_API_KEY` | Text fallback — current key is rejected (401) | Optional |
 | `NOMINATIM_USER_AGENT` | Geocoding etiquette | Recommended |

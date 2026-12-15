@@ -13,6 +13,8 @@ def test_every_tool_has_a_valid_gemini_declaration():
     assert len(decls) >= 15
     for d in decls:
         assert d["name"] and d["description"]
+        if "parameters" not in d:  # tools without arguments send no schema (Gemini rejects an empty OBJECT)
+            continue
         assert d["parameters"]["type"] == "OBJECT"
         for spec in d["parameters"]["properties"].values():
             assert spec["type"] in {"STRING", "INTEGER", "NUMBER", "BOOLEAN"}

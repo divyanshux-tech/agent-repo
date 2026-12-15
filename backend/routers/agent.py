@@ -50,7 +50,9 @@ async def live(ws: WebSocket):
         return
     await ws.accept()
     try:
-        await run_live_session(ws)
+        await run_live_session(ws, language=ws.query_params.get("lang", "auto")[:12],
+                               voice=ws.query_params.get("voice"),
+                               interpret_to=(ws.query_params.get("interpret") or "")[:24] or None)
     except Exception:
         logger.exception("live socket failed")
         try:

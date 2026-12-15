@@ -9,6 +9,7 @@ parameter spec. From that one definition we produce:
 """
 from __future__ import annotations
 
+import asyncio
 import inspect
 import logging
 from dataclasses import dataclass, field
@@ -17,6 +18,8 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional
 from services.providers.base import ProviderUnavailable, ToolResult
 
 logger = logging.getLogger(__name__)
+
+TOOL_TIMEOUT_S = 25
 
 _TYPES = {"string": "STRING", "integer": "INTEGER", "number": "NUMBER", "boolean": "BOOLEAN"}
 
@@ -45,8 +48,10 @@ class Tool:
             if p.enum:
                 spec["enum"] = p.enum
             props[name] = spec
-        decl = {"name": self.name, "description": self.description,
-                "parameters": {"type": "OBJECT", "properties": props}}
+        decl = {"name": self.name, "description": self.description}
+        if not props:  # Gemini rejects an OBJECT schema with no properties
+            return decl
+        decl["parameters"] = {"type": "OBJECT", "properties": props}
         required = [n for n, p in self.params.items() if p.required]
         if required:
             decl["parameters"]["required"] = required
@@ -111,7 +116,10 @@ class ToolRegistry:
         except ValueError as exc:
             return ToolResult(data={"error": "bad_arguments", "detail": str(exc)}, speak=f"I need more detail: {exc}.")
         try:
-            return await tool.fn(**kwargs)
+            return await asyncio.wait_for(tool.fn(**kwargs), TOOL_TIMEOUT_S)
+        except asyncio.TimeoutError:
+            logger.warning("tool %s timed out", name)
+            return ToolResult(data={"error": "timeout"}, speak="That source is taking too long to answer right now.")
         except ProviderUnavailable as exc:
             logger.warning("tool %s: provider unavailable: %s", name, exc)
             return ToolResult(

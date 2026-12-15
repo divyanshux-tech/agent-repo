@@ -67,6 +67,25 @@ export default {
           500: '#E0AA3E',
           600: '#C08C28',
         },
+        // ── Homepage: daylight palette — deep lagoon teal + terracotta clay ──
+        lagoon: {
+          50:  '#EEF6F5',
+          100: '#D7EBE8',
+          200: '#A9D3CD',
+          400: '#3E8F86',
+          600: '#126B63',
+          700: '#0D554F',
+          800: '#0B4440',
+          900: '#0A2E2B',
+        },
+        clay: {
+          50:  '#FDF3EE',
+          100: '#FAE2D6',
+          400: '#E58A62',
+          500: '#D9693F',
+          600: '#BF5530',
+        },
+        paper: '#FAFAF7',
         // Legacy tokens (kept so older class names keep working)
         nura: {
           orange: '#FF8A3D',
@@ -80,7 +99,8 @@ export default {
       fontFamily: {
         display: ['"Instrument Serif"', 'Georgia', 'serif'],
         serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans:    ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        heading: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        sans:    ['Inter','system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono:    ['"JetBrains Mono"', 'Fira Code', 'monospace'],
       },
       backgroundImage: {

@@ -297,6 +297,7 @@ def _fallback_itinerary(
             "Local guides cost ₹500–800/day and make a huge difference.",
         ],
         "days": fallback_days,
+        "is_template": True,  # not written by the model; the UI says so
     }
 
 

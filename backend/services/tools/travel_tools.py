@@ -32,7 +32,22 @@ def _parse_date(value: Optional[str]) -> datetime:
 
 async def _search(origin: str, destination: str, when: datetime, travellers: int):
     from agents.travel import run_travel_agent
-    return await run_travel_agent(from_code=origin, to_code=destination, date=when, travellers=travellers)
+    return await run_travel_agent(from_code=origin, to_code=destination, date=when, travellers=travellers,
+                                  allow_sample=False)
+
+
+def _fare_estimate(origin: str, destination: str) -> Optional[tuple[int, int]]:
+    """Typical one-way economy band for a route, from our price-band table."""
+    try:
+        from agents.travel import get_flight_price
+        from services.stations import find_by_city
+        a, b = find_by_city(origin), find_by_city(destination)
+        if not (a and b and a.iata and b.iata):
+            return None
+        base = get_flight_price(a.iata, b.iata)
+        return int(round(base * 0.8, -2)), int(round(base * 1.5, -2))
+    except Exception:
+        return None
 
 
 def _fmt_dur(minutes: int) -> str:
@@ -61,16 +76,24 @@ async def search_flights(origin: str, destination: str, date: Optional[str] = No
     for f in flights:
         f["fare_estimated"] = True
     links = booking_links("flight", origin, destination, when.date().isoformat(), travellers)
+    live_down = "live_flights_unavailable" in res.warnings
+    estimate = None
+    if not flights and live_down:
+        estimate = _fare_estimate(origin, destination)
     if flights:
         cheap = flights[0]
         fast = min(flights, key=lambda f: f["duration_minutes"])
         speak = (f"I found {len(flights)} flights. Cheapest is {cheap.get('flight_number') or cheap.get('carrier')} "
                  f"at around ₹{cheap['price_inr']:,}; fastest takes {_fmt_dur(fast['duration_minutes'])}.")
+    elif estimate:
+        speak = (f"I can't see live flight schedules right now. One-way economy on this route usually costs around "
+                 f"₹{estimate[0]:,}–{estimate[1]:,}; the booking links show today's real fares.")
     else:
         speak = f"I couldn't find scheduled flights from {origin} to {destination} for that date."
     return ToolResult(
         data={"origin": origin, "destination": destination, "date": when.date().isoformat(),
-              "travellers": travellers, "flights": flights, "warnings": res.warnings, "book": links},
+              "travellers": travellers, "flights": flights, "live": not live_down,
+              "fare_estimate_inr": list(estimate) if estimate else None, "book": links},
         speak=speak, ui_event="SHOW_FLIGHTS", attribution=["Schedules: Aviationstack"],
     )
 
@@ -97,38 +120,96 @@ async def search_trains(origin: str, destination: str, date: Optional[str] = Non
         t = trains[0]
         cheapest = min(trains, key=lambda x: x["price_inr"])
         speak = (f"There are {len(trains)} trains. Fastest is {t.get('train_name')} ({t.get('train_number')}), "
-                 f"{_fmt_dur(t['duration_minutes'])}; cheapest fare starts near ₹{cheapest['price_inr']:,}.")
+                 f"{_fmt_dur(t['duration_minutes'])}; fares start around ₹{cheapest['price_inr']:,} "
+                 f"(an estimate — IRCTC shows the exact fare and seats).")
+    elif "live_trains_unavailable" in res.warnings:
+        speak = ("I can't reach live train data right now, so I won't guess train numbers. "
+                 "IRCTC will show every train and seat availability for this route.")
     else:
         speak = f"I couldn't find direct trains from {origin} to {destination} on that date."
     return ToolResult(
         data={"origin": origin, "destination": destination, "date": when.date().isoformat(),
-              "trains": trains, "warnings": res.warnings, "book": links},
-        speak=speak, ui_event="SHOW_TRAINS", attribution=["Train data: Indian Rail API via RapidAPI"],
+              "trains": trains, "live": "live_trains_unavailable" not in res.warnings, "book": links,
+              "unavailable_reason": indian_rail.LAST_ERROR if not trains else None},
+        speak=speak, ui_event="SHOW_TRAINS", attribution=["Train data: IRCTC API via RapidAPI; fares are estimates"],
     )
+
+
+from services import indian_rail  # noqa: E402  (LAST_ERROR: why live trains failed)
+
+GROUP_TYPES = ["solo", "couple", "friends", "family"]
+PACES = ["relaxed", "moderate", "packed"]
+
+
+def _trip_dates(start_date: Optional[str], days: int) -> list[str]:
+    try:
+        start = datetime.strptime(start_date, "%Y-%m-%d") if start_date else None
+    except ValueError:
+        start = None
+    start = start or (datetime.now() + timedelta(days=7))
+    return [(start + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days)]
+
+
+def _style_for(budget_inr: int, travellers: int, days: int) -> str:
+    per_day = budget_inr / max(1, travellers) / max(1, days)
+    return "backpacker" if per_day < 2500 else "luxury" if per_day > 9000 else "standard"
 
 
 @registry.tool(
     "plan_itinerary",
-    "Day-by-day itinerary for a trip: what to do each morning, afternoon and evening, food and stay tips.",
+    "Full day-by-day trip plan shown on screen (with a Download PDF button): timings for each day, where to stay, "
+    "food, hidden gems, how to reach, budget split, for solo / couple / friends / family. Use for any itinerary request, "
+    "e.g. 'Varanasi ki 5 din ki itinerary, 20 hazar budget'.",
     tags=["chat", "voice"],
     destination=Param("string", "Where the trip is", required=True),
     days=Param("integer", "Trip length in days", default=3),
-    budget_inr=Param("integer", "Total budget in rupees", default=30000),
+    budget_inr=Param("integer", "Total budget in rupees for everyone", default=20000),
     origin=Param("string", "Starting city", default="Delhi"),
     travellers=Param("integer", "Number of people", default=1),
-    interests=Param("string", "Comma-separated interests, e.g. food, history, trekking"),
+    group_type=Param("string", "Who is travelling", enum=GROUP_TYPES, default="solo"),
+    start_date=Param("string", "First day as YYYY-MM-DD, exactly the date they said; omit if not said"),
+    pace=Param("string", "How full the days should be", enum=PACES, default="moderate"),
+    interests=Param("string", "Comma-separated interests, e.g. food, heritage, spiritual, nature, adventure"),
     language=Param("string", "Reply language", enum=["en", "hi", "hinglish"], default="hinglish"),
 )
-async def plan_itinerary(destination: str, days: int = 3, budget_inr: int = 30000, origin: str = "Delhi",
-                         travellers: int = 1, interests: Optional[str] = None, language: str = "hinglish") -> ToolResult:
+async def plan_itinerary(destination: str, days: int = 3, budget_inr: int = 20000, origin: str = "Delhi",
+                         travellers: int = 1, group_type: str = "solo", start_date: Optional[str] = None,
+                         pace: str = "moderate", interests: Optional[str] = None,
+                         language: str = "hinglish") -> ToolResult:
     from services.itinerary_service import generate_itinerary
+    from services.tools.guide_tools import split_budget_plan
+
+    days = max(1, min(int(days or 3), 15))
+    travellers = max(1, int(travellers or 1))
+    if group_type == "solo":
+        travellers = 1
+    dates = _trip_dates(start_date, days)
+    wants = [i.strip() for i in (interests or "").split(",") if i.strip()]
+    wants += [f"{pace} pace", f"travelling as {group_type} ({travellers} people)"]
     itinerary = await generate_itinerary(
-        destination=destination, days=max(1, min(days, 15)), budget_inr=budget_inr, origin=origin,
-        travellers=travellers, month=datetime.now().month,
-        interests=[i.strip() for i in (interests or "").split(",") if i.strip()], language=language,
+        destination=destination, days=days, budget_inr=budget_inr, origin=origin, travellers=travellers,
+        month=int(dates[0][5:7]), interests=wants, language=language,
     )
-    return ToolResult(data=itinerary, speak=f"Your {days}-day {destination} plan is ready on screen.",
-                      ui_event="SHOW_ITINERARY")
+    for i, day in enumerate(itinerary.get("days") or []):
+        if i < len(dates):
+            day["date"] = dates[i]
+    style = _style_for(budget_inr, travellers, days)
+    itinerary.update({
+        "trip": {
+            "destination": destination, "origin": origin, "days": days, "start_date": dates[0], "end_date": dates[-1],
+            "travellers": travellers, "group_type": group_type, "pace": pace, "budget_inr": budget_inr,
+            "per_person_inr": round(budget_inr / travellers), "style": style,
+            "interests": [i.strip() for i in (interests or "").split(",") if i.strip()],
+        },
+        "budget": split_budget_plan(budget_inr, travellers, days, style),
+    })
+    who = {"solo": "solo", "couple": "for two", "friends": f"for {travellers} friends", "family": "for the family"}[group_type]
+    speak = (f"Ho gaya! Your {days}-day {destination} plan {who}, {dates[0]} to {dates[-1]}, is ready. "
+             f"Tap 'Review itinerary' on screen to see every day with the budget, or 'Download PDF' to keep it.")
+    if itinerary.get("is_template"):
+        speak = (f"I couldn't reach the planner just now, so this {days}-day {destination} plan is a basic template — "
+                 f"treat timings as a starting point.")
+    return ToolResult(data=itinerary, speak=speak, ui_event="SHOW_ITINERARY")
 
 
 # ── booking drafts ───────────────────────────────────────────────────────────

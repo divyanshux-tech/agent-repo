@@ -36,6 +36,7 @@ async def run_travel_agent(
     travellers: int = 1,
     max_flight_results: int = 5,
     max_train_results: int = 5,
+    allow_sample: bool = True,
 ) -> TravelSearchResult:
 
     st_from = find_by_city(from_code)
@@ -68,6 +69,15 @@ async def run_travel_agent(
         warnings.append(f"Trains: {str(results[1])}")
     else:
         raw_trains = results[1] or []
+
+    if not allow_sample:
+        # drop placeholder rows the providers return when the live API fails
+        if any(f.get("_sample") for f in raw_flights):
+            warnings.append("live_flights_unavailable")
+        if any(t.get("_sample") for t in raw_trains):
+            warnings.append("live_trains_unavailable")
+        raw_flights = [f for f in raw_flights if not f.get("_sample")]
+        raw_trains = [t for t in raw_trains if not t.get("_sample")]
 
     if not raw_flights and not raw_trains and not warnings:
         warnings.append("No flights or trains found for this route.")

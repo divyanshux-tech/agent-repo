@@ -31,6 +31,39 @@ async def _make_api_call(client: httpx.AsyncClient, url: str) -> httpx.Response:
     res.raise_for_status()
     return res
 
+async def flight_status(flight_iata: str) -> Dict[str, Any]:
+    """Today's status of one flight (e.g. 6E2134): scheduled/active/landed/cancelled, delay, terminal, gate."""
+    key = os.environ.get("AVIATIONSTACK_ACCESS_KEY") or os.environ.get("AVIATIONSTACK_API_KEY", "")
+    code = "".join(c for c in str(flight_iata or "").upper() if c.isalnum())[:8]
+    if not key:
+        return {"error": "AVIATIONSTACK_API_KEY is not set"}
+    if len(code) < 3:
+        return {"error": "give the flight number, e.g. 6E2134"}
+    base_url = os.environ.get("AVIATIONSTACK_BASE_URL", "https://api.aviationstack.com/v1")
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            res = await client.get(f"{base_url}/flights", params={"access_key": key, "flight_iata": code, "limit": 1})
+    except httpx.HTTPError as exc:
+        return {"error": f"aviationstack: {exc.__class__.__name__}"}
+    if res.status_code != 200:
+        return {"error": f"aviationstack {res.status_code}"}
+    rows = (res.json() or {}).get("data") or []
+    if not rows:
+        return {"error": f"no flight {code} found today"}
+    f = rows[0]
+    dep, arr = f.get("departure") or {}, f.get("arrival") or {}
+    return {
+        "flight": code,
+        "airline": (f.get("airline") or {}).get("name"),
+        "status": f.get("flight_status"),
+        "from": dep.get("iata"), "to": arr.get("iata"),
+        "scheduled": dep.get("scheduled"), "estimated": dep.get("estimated"),
+        "delay_min": dep.get("delay"),
+        "terminal": dep.get("terminal"), "gate": dep.get("gate"),
+        "source": "aviationstack",
+    }
+
+
 async def search_flights(
     *,
     from_iata: str,
@@ -115,6 +148,7 @@ async def search_flights(
 
         raw_rows = [
             {
+                "_sample": True,
                 "flight_iata": "6E" + str(uuid.uuid4().int)[:4],
                 "airline_iata": "6E",
                 "dep_iata": from_iata,
@@ -126,6 +160,7 @@ async def search_flights(
                 "price_inr": base_price,
             },
             {
+                "_sample": True,
                 "flight_iata": "AI" + str(uuid.uuid4().int)[:4],
                 "airline_iata": "AI",
                 "dep_iata": from_iata,
@@ -137,6 +172,7 @@ async def search_flights(
                 "price_inr": base_price + 800,
             },
             {
+                "_sample": True,
                 "flight_iata": "UK" + str(uuid.uuid4().int)[:4],
                 "airline_iata": "UK",
                 "dep_iata": from_iata,

@@ -131,7 +131,7 @@ async def bus_routes(lat: float, lon: float, radius_m: int = 1500, limit: int = 
         f'[out:json][timeout:25];'
         f'node(around:{radius_m},{lat},{lon})["highway"="bus_stop"]->.stops;'
         f'rel(bn.stops)["type"="route"]["route"="bus"];'
-        f'out tags {limit * 2};'
+        f'out tags 80;'  # fixed size: the cache is shared by callers with different limits
     )
 
     async def load():
@@ -155,3 +155,61 @@ async def bus_routes(lat: float, lon: float, radius_m: int = 1500, limit: int = 
 
     routes = await cached(f"osm:bus:{round(lat, 3)}:{round(lon, 3)}:{radius_m}", PLACES_TTL, load)
     return routes[:limit]
+
+
+async def bus_stops(lat: float, lon: float, radius_m: int = 800, limit: int = 12) -> List[dict]:
+    """Bus stops near a point, nearest first, for the map."""
+    radius_m = max(200, min(int(radius_m), 3000))
+    query = (f'[out:json][timeout:20];(node(around:{radius_m},{lat},{lon})["highway"="bus_stop"];'
+             f'node(around:{radius_m},{lat},{lon})["amenity"="bus_station"];);out {limit * 3};')
+
+    async def load():
+        data = await overpass(query)
+        out, seen = [], set()
+        for el in data.get("elements", []):
+            t = el.get("tags") or {}
+            name = t.get("name:en") or t.get("name") or "Bus stop"
+            key = (name, round(el["lat"], 4), round(el["lon"], 4))
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append({"name": name, "lat": el["lat"], "lon": el["lon"],
+                        "metres": round(_haversine_km(lat, lon, el["lat"], el["lon"]) * 1000)})
+        out.sort(key=lambda s: s["metres"])
+        return out
+
+    stops = await cached(f"osm:stops:{round(lat, 3)}:{round(lon, 3)}:{radius_m}", PLACES_TTL, load)
+    return stops[:limit]
+
+
+async def bus_routes_between(a_lat: float, a_lon: float, b_lat: float, b_lon: float,
+                             radius_m: int = 900, limit: int = 8) -> List[dict]:
+    """Direct bus routes that stop near both A and B (same route relation serves both ends)."""
+    import asyncio
+    a, b = await asyncio.gather(bus_routes(a_lat, a_lon, radius_m, 40), bus_routes(b_lat, b_lon, radius_m, 40))
+    b_urls = {r["osm_url"] for r in b}
+    return [r for r in a if r["osm_url"] in b_urls][:limit]
+
+
+async def route_lines(osm_urls: List[str], max_points: int = 120) -> dict:
+    """Simplified line geometry of a few bus route relations: {osm_url: [[lat, lon], ...]} for drawing."""
+    ids = [u.rsplit("/", 1)[-1] for u in osm_urls if u and u.rsplit("/", 1)[-1].isdigit()][:4]
+    if not ids:
+        return {}
+    query = f'[out:json][timeout:25];rel(id:{",".join(ids)});out geom;'
+
+    async def load():
+        data = await overpass(query)
+        lines = {}
+        for el in data.get("elements", []):
+            pts = []
+            for m in el.get("members") or []:
+                if m.get("type") == "way" and m.get("geometry") and m.get("role") in ("", "forward", "backward", None):
+                    pts.extend([g["lat"], g["lon"]] for g in m["geometry"])
+            if pts:
+                step = max(1, len(pts) // max_points)
+                lines[f"https://www.openstreetmap.org/relation/{el['id']}"] = [
+                    [round(p[0], 5), round(p[1], 5)] for p in pts[::step]]
+        return lines
+
+    return await cached(f"osm:lines:{','.join(sorted(ids))}", PLACES_TTL, load)

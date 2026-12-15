@@ -1,8 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* homepage call-to-action buttons: plain CSS so they can never render white-on-white */
+.cta-primary { background-color: #0B4440; color: #fff; }
+.cta-primary:hover { background-color: #0D554F; }
+.cta-clay { background-color: #D9693F; color: #fff; }
+.cta-clay:hover { background-color: #BF5530; }
+
+/* captions over a live 360°/street view: readable without a box */
+.caption-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 0, 0, 0.45);
+}
 
 /* ════════════════════════════════════════════════════════════════════════
    NuraTravel — "Midnight Monsoon" design system
@@ -197,3 +208,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── 360° viewer ──────────────────────────────────────────────────────────── */
+@keyframes loadbar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.pnlm-container { background: transparent !important; font-family: 'Inter', system-ui, sans-serif !important; }
+.pnlm-load-box, .pnlm-about-msg, .pnlm-ui .pnlm-orientation-button { display: none !important; }
+.pnlm-hotspot-base.nura-hotspot {
+  width: 14px; height: 14px; border-radius: 999px;
+  background: #EBC05F; box-shadow: 0 0 0 6px rgba(235, 192, 95, 0.22), 0 0 24px rgba(235, 192, 95, 0.5);
+  cursor: pointer; transition: box-shadow 300ms ease;
+}
+.pnlm-hotspot-base.nura-hotspot:hover { box-shadow: 0 0 0 10px rgba(235, 192, 95, 0.28), 0 0 30px rgba(235, 192, 95, 0.7); }
+.pnlm-tooltip span {
+  background: rgba(7, 17, 14, 0.85) !important; color: #fff !important; border-radius: 10px !important;
+  font-size: 12px !important; padding: 6px 10px !important; backdrop-filter: blur(12px);
+}
+.pnlm-tooltip span:after { border-color: rgba(7, 17, 14, 0.85) transparent transparent transparent !important; }

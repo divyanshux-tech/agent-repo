@@ -45,6 +45,33 @@ TOOL_LABELS = {
     "search_trains": "Searching trains",
     "plan_itinerary": "Planning your days",
     "prepare_booking": "Preparing the booking",
+    "explore_place": "Opening the place",
+    "control_view": "Turning the view",
+    "switch_view": "Walking to another viewpoint",
+    "street_view": "Opening street-level view",
+    "look_around": "Looking around this spot",
+    "emergency_sos": "Opening emergency help",
+    "export_itinerary_pdf": "Preparing your PDF",
+    "phrasebook": "Building a phrasebook",
+    "discover_places": "Searching the India map",
+    "city_explorer": "Mapping the city",
+    "walk_to": "Finding the way on foot",
+    "guided_tour": "Preparing the tour",
+    "visit_timing": "Checking the best time",
+    "book_cab": "Getting cab options",
+    "show_map": "Building the map",
+    "local_culture": "Looking up local culture",
+    "trip_checklist": "Making your checklist",
+    "trip_alerts": "Checking for alerts",
+    "open_document": "Opening your vault",
+    "train_live_status": "Tracking the train",
+    "pnr_status": "Checking your PNR",
+    "train_schedule": "Getting the timetable",
+    "seat_availability": "Checking seats",
+    "train_fare": "Getting train fares",
+    "station_trains": "Checking the station",
+    "find_train": "Finding the train",
+    "find_station": "Finding the station",
 }
 
 _client = None
@@ -61,11 +88,28 @@ def _get_client():
     return _client
 
 
+# Keys that only the browser needs (image URLs, geometry); dropping them keeps tool replies small.
+# "scene" is the viewer's payload; tools that open one also return a model-facing summary
+# (showing / views / story), so the scene itself never reaches the model.
+_MODEL_SKIP = {"geometry", "osm_url", "panorama_url", "preview_url", "file_page", "alternatives", "related",
+               "hotspots", "scene"}
+
+
 def compact(value: Any, max_list: int = 8, max_chars: int = 7000) -> Any:
     """Shrink a tool payload for the model: drop geometry, trim long lists and strings."""
     def walk(v, depth=0):
         if isinstance(v, dict):
-            return {k: walk(x, depth + 1) for k, x in v.items() if k not in ("geometry", "osm_url") and x not in (None, "", [])}
+            out = {}
+            for k, x in v.items():
+                if k in _MODEL_SKIP or x in (None, "", []):
+                    continue
+                if k == "vantages" and isinstance(x, list):  # the model needs view names, not image URLs
+                    out["views"] = [s.get("label") for s in x if isinstance(s, dict)][:12]
+                elif k == "views" and isinstance(x, list):
+                    out[k] = x[:12]
+                else:
+                    out[k] = walk(x, depth + 1)
+            return out
         if isinstance(v, list):
             return [walk(x, depth + 1) for x in v[:max_list]]
         if isinstance(v, str) and len(v) > 600:
