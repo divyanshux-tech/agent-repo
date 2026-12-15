@@ -4,11 +4,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FloatingSOS } from '../components/safety/SosModal';
 import { useSmartAuth } from '../components/auth/AuthProvider';
 import {
-  Train, Building2, Mic, MapPin, Wallet, CloudSun, ArrowUpRight, ArrowRight, Rotate3d, Route, Menu, X,
+  Train, Building2, Mic, MapPin, Wallet, CloudSun, ArrowUpRight, ArrowRight, Rotate3d, Route, Menu, X, ChevronDown,
   ScanEye, ShieldCheck, MessageSquare, Search, Lock, Landmark, Car, Languages, CalendarDays,
 } from 'lucide-react';
 import { Logo } from '../components/brand/Logo';
-import { MENU_FLAT, PRIMARY, SiteMenu } from '../components/site/SiteMenu';
+import { InlineLinks, MENU_FLAT, MoreMenu } from '../components/site/SiteMenu';
 import { IMG, DESTINATIONS, CREDITS } from '../components/brand/media';
 import { Reveal } from '../components/fx/Motion';
 
@@ -96,6 +96,7 @@ const NavBar = ({ onStart }) => {
   const [overHero, setOverHero] = useState(true);
   const [open, setOpen] = useState(false);
   const closeMenu = useCallback(() => setOpen(false), []);
+  const moreRef = useRef(null);
   useMotionValueEvent(scrollY, 'change', (v) => setOverHero(v < window.innerHeight - 110));
 
   const light = overHero;
@@ -106,31 +107,27 @@ const NavBar = ({ onStart }) => {
       }`}>
         <Link to="/" aria-label="Safar home"><Logo dark={light} size={30} /></Link>
 
-        <nav className="hidden items-center gap-5 xl:flex">
-          {NAV.filter((n) => PRIMARY.includes(n.href)).map((n) => (
-            <Link key={n.href} to={n.href}
-              className={`text-[13.5px] transition-colors ${light ? 'text-white/85 hover:text-white' : 'text-pine-600 hover:text-pine-900'}`}>
-              {n.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-0.5 lg:flex">
+          <InlineLinks light={light} />
         </nav>
 
         <div className="hidden items-center gap-1 md:flex">
           <Link to="/auth?mode=login"
-            className={`rounded-full px-4 py-2 text-[13.5px] transition-colors ${light ? 'text-white/85 hover:text-white' : 'text-pine-600 hover:text-pine-900'}`}>
+            className={`hidden rounded-full px-4 py-2 xl:inline-block text-[13.5px] transition-colors ${light ? 'text-white/85 hover:text-white' : 'text-pine-600 hover:text-pine-900'}`}>
             Log in
           </Link>
           <ZestButton onClick={onStart} className="text-[13.5px]">Start planning</ZestButton>
         </div>
 
-        <button onClick={() => setOpen((v) => !v)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
-          className={`ml-1 flex h-10 items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${
+        <button ref={moreRef} onClick={() => setOpen((v) => !v)} aria-label="More pages" aria-expanded={open} aria-haspopup="dialog"
+          className={`ml-1 flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${
             open ? 'border-pine-900 bg-pine-900 text-white' : light ? 'border-white/30 text-white hover:bg-white/10' : 'border-pine-900/15 text-pine-900 hover:bg-white'}`}>
-          {open ? <X size={17} /> : <Menu size={17} />}<span className="hidden sm:inline">{open ? 'Close' : 'Menu'}</span>
+          <Menu size={16} className="lg:hidden" /><span className="hidden sm:inline">More</span>
+          <ChevronDown size={15} className={`hidden transition-transform sm:block ${open ? 'rotate-180' : ''}`} />
         </button>
       </div>
 
-      <SiteMenu open={open} onClose={closeMenu} top={96} />
+      <MoreMenu open={open} onClose={closeMenu} anchorRef={moreRef} />
     </header>
   );
 };

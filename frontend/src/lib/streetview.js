@@ -76,34 +76,47 @@ export async function geocode(q) {
 
 const strip = (html) => String(html || '').replace(/<[^>]+>/g, '').trim();
 
-/* A Commons file near the point that is very likely a true equirectangular 360. */
+/* Score a Commons file as a true equirectangular 360 (a full sphere is exactly 2:1). */
+function score360(p) {
+  const ii = p.imageinfo?.[0];
+  if (!ii || !/jpe?g/i.test(ii.mime || '') || !ii.width) return null;
+  const ratio = ii.width / ii.height;
+  if (ratio < 1.95 || ratio > 2.05 || ii.width < 3000) return null;
+  const cats = (p.categories || []).map((c) => c.title.toLowerCase()).join(' ');
+  const text = `${p.title} ${strip(ii.extmetadata?.ImageDescription?.value)}`.toLowerCase();
+  let score = 50;
+  if (/equirectangular|360°? panoram|spherical|photosphere|mapillary/.test(cats)) score += 40;
+  if (/360|equirect|photosphere|spherical|mapillary/.test(text)) score += 25;
+  if (ii.width >= 6000) score += 10;
+  const artist = strip(ii.extmetadata?.Artist?.value) || 'Wikimedia Commons';
+  const lic = strip(ii.extmetadata?.LicenseShortName?.value);
+  // the 4096px rendition: big enough to look sharp, small enough for every phone's WebGL texture limit
+  return { score, url: ii.thumburl || ii.url, preview: ii.thumburl, title: p.title.replace(/^File:|\.\w+$/g, ''),
+    credit: `${artist}${lic ? ` — ${lic}` : ''} · Wikimedia Commons` };
+}
+
+const COMMONS = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*'
+  + '&prop=imageinfo|categories&iiprop=url|size|mime|extmetadata&iiurlwidth=4096&cllimit=max';
+
+const best360 = (pages, min) => pages.map(score360).filter((x) => x && x.score >= min).sort((a, b) => b.score - a.score)[0] || null;
+
+/* A 2:1 sphere photographed near the point. */
 async function commons360(lat, lng) {
-  const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch'
-    + `&ggscoord=${lat}|${lng}&ggsradius=10000&ggslimit=40&ggsnamespace=6`
-    + '&prop=imageinfo|categories&iiprop=url|size|mime|extmetadata&iiurlwidth=4096&cllimit=30';
-  const res = await fetch(url);
+  const res = await fetch(`${COMMONS}&generator=geosearch&ggscoord=${lat}|${lng}&ggsradius=10000&ggslimit=100&ggsnamespace=6`);
   if (!res.ok) return null;
-  const pages = Object.values((await res.json()).query?.pages || {});
-  let best = null;
-  for (const p of pages) {
-    const ii = p.imageinfo?.[0];
-    if (!ii || !/jpe?g/i.test(ii.mime || '') || !ii.width) continue;
-    const ratio = ii.width / ii.height;
-    const cats = (p.categories || []).map((c) => c.title.toLowerCase()).join(' ');
-    const text = `${p.title} ${strip(ii.extmetadata?.ImageDescription?.value)}`.toLowerCase();
-    let score = 0;
-    if (ratio >= 1.95 && ratio <= 2.05) score += 50; else continue; // a 360 sphere is exactly 2:1
-    if (/equirectangular|360°? panoram|spherical|photosphere/.test(cats)) score += 40;
-    if (/360|equirect|photosphere|spherical/.test(text)) score += 25;
-    if (ii.width >= 6000) score += 10; else if (ii.width < 3000) score -= 20;
-    if (score >= 70 && (!best || score > best.score)) {
-      const artist = strip(ii.extmetadata?.Artist?.value) || 'Wikimedia Commons';
-      const lic = strip(ii.extmetadata?.LicenseShortName?.value);
-      best = { score, url: ii.url, preview: ii.thumburl, title: p.title.replace(/^File:|\.\w+$/g, ''),
-        credit: `${artist}${lic ? ` — ${lic}` : ''} · Wikimedia Commons` };
-    }
+  return best360(Object.values((await res.json()).query?.pages || {}), 50);
+}
+
+/* A 2:1 sphere whose title or description names the place ("Chandni Chowk 360", Mapillary captures…). */
+async function commons360ByName(name) {
+  if (!name) return null;
+  for (const q of [`"${name}" 360`, `"${name}" equirectangular`, `"${name}" panorama`]) {
+    const res = await fetch(`${COMMONS}&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch=${encodeURIComponent(q)}`).catch(() => null);
+    if (!res?.ok) continue;
+    const hit = best360(Object.values((await res.json()).query?.pages || {}), 50);
+    if (hit) return hit;
   }
-  return best;
+  return null;
 }
 
 /* The lead photo of the nearest Wikipedia article (usually a flat photo). */
@@ -123,28 +136,36 @@ async function wikipediaPhoto(lat, lng) {
 }
 
 /**
- * The best immersive view near a point, as a scene the 360 viewer understands.
- * Order: a curated tour nearby (hand-verified 360s), a 360 on Commons, then the Wikipedia photo.
+ * The best draggable 360 near a point, as a scene the 360 viewer understands. Order:
+ * a curated tour right there → a Commons sphere nearby → a Commons sphere named after the place →
+ * the nearest curated tour within 60 km → only then the (flat) lead photo of the nearest Wikipedia article.
  */
 export async function panoramaNear(place, tours = [], loadTour) {
   const here = { lat: place.lat, lng: place.lng };
-  const near = tours
+  const ranked = tours
     .filter((t) => t.lat != null && t.lon != null)
     .map((t) => ({ t, d: km(here, { lat: t.lat, lng: t.lon }) }))
-    .sort((a, b) => a.d - b.d)[0];
-  if (near && near.d <= 4 && loadTour) {
-    const scene = await loadTour(near.t.id).catch(() => null);
-    if (scene) return { scene: { ...scene, autoplay: 16 }, source: 'Curated 360° tour' };
-  }
+    .sort((a, b) => a.d - b.d);
+  const tour = async (n, note) => {
+    const scene = n && loadTour ? await loadTour(n.t.id).catch(() => null) : null;
+    return scene ? { scene: { ...scene, autoplay: 16 }, source: note } : null;
+  };
+  if (ranked[0]?.d <= 4) { const hit = await tour(ranked[0], 'Curated 360° tour'); if (hit) return hit; }
+
   const base = { id: `near:${place.lat},${place.lng}`, name: place.name, state: place.region, lat: place.lat, lng: place.lng };
-  const pano = await commons360(place.lat, place.lng).catch(() => null);
-  if (pano) {
-    return { source: 'Wikimedia Commons 360°', scene: { ...base, vantages: [{ label: pano.title, panorama_url: pano.url,
-      preview_url: pano.preview, attribution: pano.credit, kind: '360' }] } };
+  const sphere = (pano) => ({ source: 'Wikimedia Commons 360°', scene: { ...base, vantages: [{ label: pano.title,
+    panorama_url: pano.url, preview_url: pano.preview, attribution: pano.credit, kind: '360' }] } });
+  const pano = (await commons360(place.lat, place.lng).catch(() => null))
+    || (await commons360ByName(place.name).catch(() => null));
+  if (pano) return sphere(pano);
+
+  if (ranked[0]?.d <= 60) {
+    const hit = await tour(ranked[0], `Nearest 360° tour · ${ranked[0].t.name}, ${Math.round(ranked[0].d)} km away`);
+    if (hit) return hit;
   }
   const photo = await wikipediaPhoto(place.lat, place.lng).catch(() => null);
   if (photo) {
-    return { source: 'Wikipedia', scene: { ...base, vantages: [{ label: photo.title, panorama_url: photo.url,
+    return { source: 'Wikipedia photo (no 360° here yet)', scene: { ...base, vantages: [{ label: photo.title, panorama_url: photo.url,
       preview_url: photo.preview, attribution: photo.credit, kind: photo.pano ? 'panorama' : 'photo' }] } };
   }
   return null;

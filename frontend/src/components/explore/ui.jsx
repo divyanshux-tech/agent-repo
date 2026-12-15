@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Landmark, Flame, MountainSnow, Waves, PawPrint, Droplets, Trees, Tent, UtensilsCrossed, Palette, MapPin,
-  Search, ChevronLeft, ChevronRight, Bookmark, BookmarkCheck, ArrowUpRight, Award, Clock, MessageSquare, X, Menu,
+  Search, ChevronLeft, ChevronRight, ChevronDown, Bookmark, BookmarkCheck, ArrowUpRight, Award, Clock, MessageSquare, X, Menu,
 } from 'lucide-react';
 import { Logo } from '../brand/Logo';
 import {
@@ -10,7 +10,7 @@ import {
 } from '../../data/india';
 import { useWikiPhoto } from '../../data/india/wikiPhotos';
 import { FloatingSOS } from '../safety/SosModal';
-import { MENU_FLAT, PRIMARY, SiteMenu } from '../site/SiteMenu';
+import { InlineLinks, MENU_FLAT, MoreMenu } from '../site/SiteMenu';
 
 /* Things-to-do pages share the public "sage & lime" look: meadow paper, pine ink, zest accents,
    photos in soft 24–28 px frames. Content is static; the only network call is the free Wikipedia
@@ -154,20 +154,14 @@ export const ExploreHeader = ({ search = true }) => {
   const saved = useSaved();
   const [menu, setMenu] = useState(false);
   const closeMenu = useCallback(() => setMenu(false), []);
-  const { pathname } = useLocation();
-  const isOn = (to) => pathname === to || pathname.startsWith(`${to}/`);
+  const moreRef = useRef(null);
   return (
     <header className="sticky top-0 z-30 border-b border-pine-900/10 bg-meadow-50/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 sm:px-8">
         <Link to="/" aria-label="Safar home" className="shrink-0"><Logo size={30} /></Link>
         <div className={`hidden flex-1 md:block ${search ? 'md:max-w-[340px] xl:max-w-[300px]' : ''}`}>{search && <SearchBox />}</div>
         <nav className="ml-auto flex items-center gap-0.5 text-[13.5px]">
-          {PRIMARY.map((to) => MENU_FLAT.find((m) => m.to === to)).map((n) => (
-            <Link key={n.to} to={n.to}
-              className={`hidden whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:block ${isOn(n.to) ? 'bg-white text-pine-950 shadow-sm' : 'text-pine-600 hover:bg-white hover:text-pine-900'}`}>
-              {n.label}
-            </Link>
-          ))}
+          <InlineLinks />
           <Link to={linkTo.saved()} aria-label="Saved places" className="flex items-center gap-1.5 rounded-full px-3 py-2 text-pine-700 hover:bg-white">
             <Bookmark size={15} />
             {saved.length > 0 && <span className="rounded-full bg-zest-400 px-1.5 text-[11px] font-semibold text-pine-950">{saved.length}</span>}
@@ -175,13 +169,14 @@ export const ExploreHeader = ({ search = true }) => {
           <Link to="/chat" className="group btn-zest hidden py-1.5 pl-4 pr-1.5 text-[13.5px] font-medium sm:inline-flex">
             Plan with Safar <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
           </Link>
-          <button onClick={() => setMenu((v) => !v)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}
-            className={`ml-1 flex h-10 items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${menu ? 'border-pine-900 bg-pine-900 text-white' : 'border-pine-900/15 text-pine-900 hover:bg-white'}`}>
-            {menu ? <X size={17} /> : <Menu size={17} />}<span className="hidden sm:inline">{menu ? 'Close' : 'Menu'}</span>
+          <button ref={moreRef} onClick={() => setMenu((v) => !v)} aria-label="More pages" aria-expanded={menu} aria-haspopup="dialog"
+            className={`ml-1 flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${menu ? 'border-pine-900 bg-pine-900 text-white' : 'border-pine-900/15 text-pine-900 hover:bg-white'}`}>
+            <Menu size={16} className="lg:hidden" /><span className="hidden sm:inline">More</span>
+            <ChevronDown size={15} className={`hidden transition-transform sm:block ${menu ? 'rotate-180' : ''}`} />
           </button>
         </nav>
       </div>
-      <SiteMenu open={menu} onClose={closeMenu} top={76} />
+      <MoreMenu open={menu} onClose={closeMenu} anchorRef={moreRef} />
       {search && <div className="px-5 pb-3 md:hidden"><SearchBox /></div>}
     </header>
   );

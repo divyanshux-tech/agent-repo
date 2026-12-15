@@ -26,7 +26,7 @@ export default function CompassLoader({ label = 'Unrolling the panorama', detail
         </svg>
         <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_rgba(215,238,78,0.9)]" />
       </div>
-      <p className="mt-6 font-display text-[22px] italic leading-tight text-white">{label}</p>
+      <p className="mt-6 font-heading text-[19px] font-semibold leading-tight tracking-tight text-white">{label}</p>
       {detail && <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-white/55">{detail}</p>}
       {known ? (
         <div className="mt-5 w-56">

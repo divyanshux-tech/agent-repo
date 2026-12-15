@@ -8,7 +8,6 @@ import { PageShell } from '../../components/explore/ui';
 import Immersive360 from '../../components/panorama/Immersive360';
 import CompassLoader from '../../components/panorama/CompassLoader';
 import { commandView } from '../../lib/viewControl';
-import { API_URL } from '../../lib/api';
 import {
   QUICK_PLACES, ORBIT_PLACES, streetViewUrl, satelliteUrl, earthUrl, fmtCoords, suggest, geocode, panoramaNear,
 } from '../../lib/streetview';
@@ -25,12 +24,82 @@ const MODES = [
 ];
 const STOP_S = 16; // seconds on each viewpoint before the tour moves on
 
-const getJSON = async (path) => {
-  const r = await fetch(`${API_URL}${path}`);
-  if (!r.ok) throw new Error(`Request failed (${r.status})`);
-  return r.json();
+/* the 31 hand-verified tours ship with the site (no server round trip, works even when the API sleeps) */
+let toursData = null;
+const loadTours = () => (toursData ||= import('../../data/vrTours.json').then((m) => m.default || m));
+const loadTour = async (id) => {
+  const t = (await loadTours()).find((x) => x.id === id);
+  if (!t) throw new Error('Unknown tour');
+  return { ...t.scene, autoplay: undefined };
 };
-const loadTour = (id) => getJSON(`/api/v2/guide/tours/${encodeURIComponent(id)}`).then((j) => j.scene);
+const EARTH = 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=1800';
+
+/* the planet, slowly turning behind every hero */
+function EarthBackdrop({ faint }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute left-1/2 top-[58%] aspect-square w-[min(1500px,170vw)] -translate-x-1/2 rounded-full"
+        style={{ opacity: faint ? 0.35 : 0.6, boxShadow: '0 0 160px 40px rgba(120,180,255,0.12)' }}>
+        <img src={EARTH} alt="" className="h-full w-full rounded-full object-cover mix-blend-screen"
+          style={{ animation: 'spin-slow 420s linear infinite', transform: 'scale(1.12)' }} />
+      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20%_30%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_70%_20%,rgba(255,255,255,0.4),transparent),radial-gradient(1.5px_1.5px_at_85%_45%,rgba(255,255,255,0.35),transparent),radial-gradient(1px_1px_at_35%_12%,rgba(255,255,255,0.45),transparent),radial-gradient(1px_1px_at_10%_55%,rgba(255,255,255,0.3),transparent)]" />
+    </div>
+  );
+}
+
+/* search the tours by place, region or alias; no match → walk that street instead */
+function TourSearch({ tours, onOpen, onStreet }) {
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
+  const norm = (x) => String(x || '').toLowerCase();
+  const hits = useMemo(() => {
+    const n = norm(q.trim());
+    if (n.length < 2) return [];
+    return tours.filter((t) => [t.name, t.region, t.category, t.tagline, ...(t.aliases || []), ...(t.highlights || [])]
+      .some((f) => norm(f).includes(n))).slice(0, 6);
+  }, [q, tours]);
+  const submit = (e) => {
+    e.preventDefault();
+    if (!q.trim()) return;
+    if (hits[0]) onOpen(hits[0]); else onStreet(q.trim());
+  };
+  return (
+    <form onSubmit={submit} className="relative mx-auto mt-9 w-full max-w-[640px] text-left">
+      <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] p-1.5 pl-5 backdrop-blur-xl focus-within:border-zest-400/60">
+        <Search className="h-4 w-4 shrink-0 text-white/50" />
+        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 150)} placeholder="Search a tour: Taj Mahal, Ajanta, Varanasi…" aria-label="Search the VR tours"
+          className="min-w-0 flex-1 bg-transparent py-2 text-[14.5px] text-white outline-none placeholder:text-white/40" />
+        <button type="submit" className="flex items-center gap-1.5 rounded-full bg-zest-400 px-5 py-2.5 text-[13.5px] font-medium text-pine-950 hover:bg-zest-300">
+          Enter VR <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+      {open && q.trim().length >= 2 && (
+        <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-pine-900/95 py-1.5 shadow-lift backdrop-blur-xl">
+          {hits.map((t) => (
+            <li key={t.id}>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setOpen(false); onOpen(t); }}
+                className="flex w-full items-center gap-3 px-3 py-2 hover:bg-white/[0.06]">
+                {t.cover ? <img src={t.cover} alt="" className="h-10 w-14 shrink-0 rounded-lg object-cover" /> : <Glasses className="h-4 w-4 text-zest-400" />}
+                <span className="min-w-0 flex-1"><span className="block truncate text-[13.5px] text-white">{t.name}</span>
+                  <span className="block truncate text-[11.5px] text-white/50">{t.region} · {t.views} view{t.views === 1 ? '' : 's'}</span></span>
+                <span className="text-[11.5px] text-zest-300">VR 360°</span>
+              </button>
+            </li>
+          ))}
+          <li>
+            <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setOpen(false); onStreet(q.trim()); }}
+              className="flex w-full items-center gap-3 border-t border-white/[0.06] px-4 py-2.5 text-left hover:bg-white/[0.06]">
+              <Footprints className="h-4 w-4 shrink-0 text-zest-400" />
+              <span className="text-[13px] text-white/80">Walk the streets of <span className="text-white">{q.trim()}</span> in street view</span>
+            </button>
+          </li>
+        </ul>
+      )}
+    </form>
+  );
+}
 
 /* real download progress for the first panorama; the viewer then reads it from the browser cache */
 function usePreload(url) {
@@ -111,7 +180,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
         <button onClick={onClose} className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] text-white/80 hover:bg-white/[0.06] hover:text-white">
           <ArrowLeft className="h-4 w-4" /> {onStreet ? 'Back' : 'All tours'}
         </button>
-        <p className="hidden min-w-0 truncate text-[11px] font-medium uppercase tracking-[0.22em] text-white/60 sm:block">
+        <p className="hidden min-w-0 truncate text-[13px] font-medium text-white/75 sm:block">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-zest-400 align-middle" />360° · {place}
         </p>
         <button onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-full text-white/70 hover:bg-white/[0.06] hover:text-white"><X className="h-4 w-4" /></button>
@@ -131,7 +200,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
         {failed && (
           <div className="absolute inset-0 z-20 grid place-items-center p-6 text-center">
             <div>
-              <p className="font-display text-[22px] italic">This view wouldn’t open.</p>
+              <p className="font-heading text-[20px] font-semibold">This view wouldn’t open.</p>
               <p className="mt-2 text-[13px] text-white/60">Try another viewpoint{onStreet ? ', or go back to the street view' : ''}.</p>
             </div>
           </div>
@@ -147,8 +216,9 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
               </div>
               <p className="text-[17px] font-medium leading-tight">{scene?.name}</p>
               <p className="mt-1 font-mono text-[10.5px] text-white/50">{fmtCoords(scene?.lat, scene?.lng)}</p>
+              {source && <p className="mt-1.5 text-[11px] text-zest-300/90">{source}</p>}
               <p className="mt-2 line-clamp-2 text-[12px] font-light text-white/75">{current?.label}</p>
-              <p className="mt-1 flex items-center gap-1 text-[10.5px] text-white/45"><Rotate3d className="h-3 w-3" /> drag to look around</p>
+              <p className="mt-1 flex items-center gap-1 text-[10.5px] text-white/45"><Rotate3d className="h-3 w-3" /> {(current?.kind || '360') === '360' ? 'drag to look all around' : 'a flat photo: no 360° exists here yet'}</p>
             </div>
 
             {(onStreet || onSearch) && (
@@ -172,7 +242,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
             )}
 
             {/* credit */}
-            <p className="absolute bottom-5 left-4 z-10 max-w-[45%] truncate rounded-full bg-pine-950/55 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-white/55 backdrop-blur-xl sm:left-6">
+            <p className="absolute bottom-5 left-4 z-10 max-w-[45%] truncate rounded-full bg-pine-950/55 px-3 py-1.5 text-[11px] text-white/60 backdrop-blur-xl sm:left-6">
               {current?.attribution}
             </p>
 
@@ -198,7 +268,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
         <div className="mx-auto max-w-[1100px] px-5 py-14 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
-              {story.tagline && <p className="font-display text-[28px] italic leading-snug text-zest-300">{story.tagline}</p>}
+              {story.tagline && <p className="font-heading text-[24px] font-semibold leading-snug tracking-tight text-zest-300">{story.tagline}</p>}
               <p className="mt-5 text-[15px] font-light leading-relaxed text-white/80">{story.intro || scene?.description}</p>
               {story.history && <p className="mt-4 text-[15px] font-light leading-relaxed text-white/65">{story.history}</p>}
               {story.see_this?.length > 0 && (
@@ -218,7 +288,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
                 .filter(([, , v]) => v).map(([Icon, k, v]) => (
                   <div key={k} className="flex gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
                     <Icon className="mt-0.5 h-4 w-4 shrink-0 text-zest-400" />
-                    <div><p className="text-[10.5px] uppercase tracking-[0.18em] text-white/45">{k}</p><p className="mt-1 text-[13px] font-light text-white/80">{v}</p></div>
+                    <div><p className="text-[12px] text-white/50">{k}</p><p className="mt-1 text-[13px] font-light text-white/80">{v}</p></div>
                   </div>
                 ))}
               <div className="flex flex-wrap gap-2 pt-2">
@@ -295,11 +365,11 @@ function TourCard({ t, onOpen }) {
     <button onClick={() => onOpen(t)} className="group relative h-[300px] overflow-hidden rounded-[26px] bg-pine-900 text-left shadow-card">
       {t.cover && <img src={t.cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110" />}
       <div className="absolute inset-0 bg-gradient-to-t from-pine-950/95 via-pine-950/30 to-transparent" />
-      {t.views > 1 && <span className="absolute left-4 top-4 rounded-full bg-pine-950/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">{t.views} views</span>}
+      {t.views > 1 && <span className="absolute left-4 top-4 rounded-full bg-pine-950/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">{t.views} views</span>}
       <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition group-hover:bg-zest-400 group-hover:text-pine-950"><Play className="h-4 w-4 translate-x-px" /></span>
       <div className="absolute inset-x-0 bottom-0 p-5">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-zest-300">{t.category}</p>
-        <p className="mt-1 text-[21px] font-medium leading-tight text-white">{t.name}</p>
+        <p className="text-[12px] font-medium text-zest-300">{t.category}</p>
+        <p className="mt-1 font-heading text-[21px] font-semibold leading-tight text-white">{t.name}</p>
         <p className="mt-1 text-[12.5px] font-light text-white/65">{t.region}</p>
         <div className="mt-3 flex items-center justify-between">
           <span className="line-clamp-1 text-[11.5px] font-light text-white/50">{t.tagline || t.highlights?.join(' · ')}</span>
@@ -319,8 +389,8 @@ function ToursMode({ tours, error, onOpen, setMode }) {
       <div className="mx-auto max-w-[1240px]">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-pine-500">Guided 360° tours</p>
-            <h2 className="mt-2 text-[30px] font-medium tracking-tight text-pine-900">Stand inside the place.</h2>
+            <p className="text-[13px] font-medium text-pine-500">Guided 360° tours</p>
+            <h2 className="mt-2 font-heading text-[30px] font-bold tracking-tight text-pine-900">Stand inside the place.</h2>
             <p className="mt-2 max-w-[560px] text-[14px] font-light text-pine-600">Each tour turns slowly by itself and moves on to the next viewpoint. Drag to look around, or just watch.</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -339,8 +409,8 @@ function ToursMode({ tours, error, onOpen, setMode }) {
         </div>
 
         <div className="mt-16">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-pine-500">Free roam</p>
-          <h2 className="mt-2 text-[26px] font-medium tracking-tight text-pine-900">Go anywhere else.</h2>
+          <p className="text-[13px] font-medium text-pine-500">Free roam</p>
+          <h2 className="mt-2 font-heading text-[26px] font-bold tracking-tight text-pine-900">Go anywhere else.</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {[
               { icon: Footprints, title: 'Street view', body: 'Search any place in India and stand on the street there, then step into VR.', go: () => setMode('street') },
@@ -367,35 +437,46 @@ function ToursMode({ tours, error, onOpen, setMode }) {
 }
 
 /* ── Street view ───────────────────────────────────────────────────────────────────────────── */
-function StreetStage({ place, onBack, onVR, finding }) {
+function StreetStage({ place, onBack, onVR, finding, note }) {
   const shellRef = useRef(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => { setLoading(true); const t = setTimeout(() => setLoading(false), 8000); return () => clearTimeout(t); }, [place]);
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape' && !document.fullscreenElement) onBack(); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [onBack]);
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen?.() : shellRef.current?.requestFullscreen?.());
   return (
-    <div ref={shellRef} className="relative h-[78vh] min-h-[520px] overflow-hidden rounded-[28px] border border-white/10 bg-pine-950 shadow-lift">
-      <iframe key={`${place.lat},${place.lng}`} title={`Street view of ${place.name}`} src={streetViewUrl(place.lat, place.lng)}
-        className="absolute inset-0 h-full w-full" allowFullScreen referrerPolicy="no-referrer" allow="accelerometer; gyroscope; fullscreen"
-        onLoad={() => setTimeout(() => setLoading(false), 600)} />
-      {loading && (
-        <div className="absolute inset-0 z-10 grid place-items-center bg-pine-950">
-          <CompassLoader label="Finding your footing on the street" detail={`${place.name}${place.region ? ` · ${place.region}` : ''}`} />
-        </div>
-      )}
-      <button onClick={onBack} className="absolute left-4 top-4 z-20 flex items-center gap-1.5 rounded-full bg-pine-950/75 px-3.5 py-2 text-[12.5px] text-white backdrop-blur-xl hover:bg-pine-900">
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to search
-      </button>
-      <div className="pointer-events-none absolute right-4 top-4 z-20 rounded-2xl bg-pine-950/75 px-4 py-3 text-right text-white backdrop-blur-xl">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zest-300"><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-zest-400 align-middle" />Live · 360°</p>
-        <p className="mt-1 text-[15px] font-medium">{place.name}</p>
-        {place.region && <p className="text-[11.5px] font-light text-white/60">{place.region}</p>}
-      </div>
-      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-pine-950/80 p-1 text-[12.5px] text-white backdrop-blur-xl">
-        <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2"><Footprints className="h-3.5 w-3.5" /> Street</span>
-        <button onClick={onVR} disabled={finding} className="flex items-center gap-1.5 rounded-full bg-zest-400 px-4 py-2 font-medium text-pine-950 hover:bg-zest-300 disabled:opacity-70">
-          <Glasses className="h-3.5 w-3.5" /> {finding ? 'Finding a 360°…' : 'Enter VR'}
+    <div ref={shellRef} className="fixed inset-0 z-[85] flex flex-col bg-pine-950 text-white" role="dialog" aria-modal="true" aria-label={`Street view of ${place.name}`}>
+      {/* our bar sits above the map, so nothing covers Google's own controls */}
+      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.06] bg-pine-950 px-3 sm:px-5">
+        <button onClick={onBack} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] text-white/80 hover:bg-white/[0.06] hover:text-white">
+          <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Back to search</span>
         </button>
-        <button onClick={() => (document.fullscreenElement ? document.exitFullscreen?.() : shellRef.current?.requestFullscreen?.())} aria-label="Full screen" className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10"><Expand className="h-4 w-4" /></button>
+        <div className="min-w-0 flex-1 text-center">
+          <p className="truncate text-[14px] font-semibold"><span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-zest-400 align-middle" />{place.name}</p>
+          <p className="truncate text-[11px] text-white/50">Live street view · 360° · {place.region || fmtCoords(place.lat, place.lng)}</p>
+        </div>
+        <button onClick={onVR} disabled={finding} className="flex items-center gap-1.5 rounded-full bg-zest-400 px-4 py-2 text-[13px] font-medium text-pine-950 hover:bg-zest-300 disabled:opacity-70">
+          <Glasses className="h-4 w-4" /> {finding ? 'Finding…' : 'Enter VR'}
+        </button>
+        <button onClick={fullscreen} aria-label="Full screen" className="grid h-9 w-9 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"><Expand className="h-4 w-4" /></button>
       </div>
+      <div className="relative min-h-0 flex-1">
+        <iframe key={`${place.lat},${place.lng}`} title={`Street view of ${place.name}`} src={streetViewUrl(place.lat, place.lng)}
+          className="absolute inset-0 h-full w-full" allowFullScreen referrerPolicy="no-referrer" allow="accelerometer; gyroscope; fullscreen"
+          onLoad={() => setTimeout(() => setLoading(false), 600)} />
+        {loading && (
+          <div className="absolute inset-0 z-10 grid place-items-center bg-pine-950">
+            <CompassLoader label="Finding your footing on the street" detail={`${place.name}${place.region ? ` · ${place.region}` : ''}`} />
+          </div>
+        )}
+        {note && <p className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-pine-950/85 px-4 py-2 text-[12.5px] text-clay-400 backdrop-blur-xl">{note}</p>}
+      </div>
+      <p className="shrink-0 bg-pine-950 py-1.5 text-center text-[10.5px] text-white/35">Street imagery © Google, through its public embed. Drag to look around; where there is no street imagery, the nearest photo opens.</p>
     </div>
   );
 }
@@ -406,7 +487,7 @@ function OrbitStage({ q }) {
     <div className="relative h-[72vh] min-h-[480px] overflow-hidden rounded-[28px] border border-white/10 bg-pine-950 shadow-lift">
       <iframe key={q} title={`Satellite view of ${q}`} src={satelliteUrl(q)} className="absolute inset-0 h-full w-full" referrerPolicy="no-referrer" allowFullScreen />
       <div className="pointer-events-none absolute left-4 top-4 rounded-2xl bg-pine-950/75 px-4 py-3 text-white backdrop-blur-xl">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zest-300"><Globe2 className="mr-1 inline h-3 w-3" /> Live satellite</p>
+        <p className="text-[12px] font-medium text-zest-300"><Globe2 className="mr-1 inline h-3 w-3" /> Live satellite</p>
         <p className="mt-1 text-[15px] font-medium">{q}</p>
       </div>
       <a href={earthUrl(q)} target="_blank" rel="noreferrer" className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-zest-400 px-4 py-2 text-[12.5px] font-medium text-pine-950 hover:bg-zest-300">
@@ -430,10 +511,9 @@ export default function Tours360Page() {
   const [finding, setFinding] = useState(false);
   const [vrNote, setVrNote] = useState('');
   const [orbitQ, setOrbitQ] = useState(ORBIT_PLACES[0]);
-  const stageRef = useRef(null);
 
   useEffect(() => {
-    getJSON('/api/v2/guide/tours').then((j) => setTours(j.tours || [])).catch(() => setToursError(true));
+    loadTours().then((list) => setTours(list.map(({ scene, ...t }) => t))).catch(() => setToursError(true));
   }, []);
 
   const openTour = useCallback(async (t) => {
@@ -466,10 +546,9 @@ export default function Tours360Page() {
     setParams((p) => { const n = new URLSearchParams(p); n.delete('tour'); return n; }, { replace: true });
   }, [setParams]);
 
-  const standThere = (p) => {
-    setPlace(p); setVrNote('');
-    setTimeout(() => stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-  };
+  const standThere = (p) => { setPlace(p); setVrNote(''); };
+  const leaveStreet = useCallback(() => { setPlace(null); setVrNote(''); }, []);
+  const walkStreet = (q) => setParams({ mode: 'street', q }, { replace: true });
   const enterVR = async () => {
     if (!place) return;
     setFinding(true); setVrNote('');
@@ -484,19 +563,18 @@ export default function Tours360Page() {
     views: tours.reduce((n, t) => n + (t.views || 0), 0),
     states: new Set(tours.map((t) => (t.region || '').split(',').pop().trim()).filter(Boolean)).size,
   }), [tours]);
-  const heroImg = tours.find((t) => t.id === 'varanasi')?.cover || tours[0]?.cover;
 
   return (
     <PageShell search={false}>
       <section className="relative overflow-hidden bg-pine-950 px-5 pb-16 pt-10 text-white sm:px-8">
-        {heroImg && mode === 'tours' && <div aria-hidden="true" className="absolute inset-0 animate-pano-pan opacity-40" style={{ backgroundImage: `url(${heroImg})`, backgroundSize: 'auto 135%' }} />}
-        {mode !== 'tours' && <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(215,238,78,0.12),transparent)]" />}
-        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/40 via-pine-950/60 to-pine-950" />
+        <EarthBackdrop faint={mode === 'orbit'} />
+        <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(215,238,78,0.10),transparent)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/30 via-pine-950/45 to-pine-950" />
         <div className="relative mx-auto max-w-[1240px]">
           <div className="mx-auto flex w-fit gap-1 rounded-full border border-white/10 bg-white/[0.06] p-1 backdrop-blur-xl">
             {MODES.map((m) => (
               <button key={m.id} onClick={() => setMode(m.id)}
-                className={cn('flex items-center gap-1.5 rounded-full px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.14em] transition sm:px-5',
+                className={cn('flex items-center gap-1.5 rounded-full px-4 py-2 text-[13.5px] font-medium transition sm:px-5',
                   mode === m.id ? 'bg-zest-400 text-pine-950' : 'text-white/65 hover:text-white')}>
                 <m.icon className="h-3.5 w-3.5" /> {m.label}
               </button>
@@ -505,30 +583,31 @@ export default function Tours360Page() {
 
           {mode === 'tours' && (
             <div className="py-16 text-center sm:py-20">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zest-300">360° · Virtual reality</p>
-              <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-medium leading-[1.05] tracking-tight sm:text-[60px]">
-                VR tours of <span className="font-display font-normal italic text-zest-300">incredible India</span>
+              <p className="text-[13px] font-medium text-zest-300">360° · Virtual reality</p>
+              <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-heading font-bold leading-[1.05] tracking-[-0.02em] sm:text-[60px]">
+                VR tours of <span className="text-zest-300">incredible India</span>
               </h1>
               <p className="mx-auto mt-5 max-w-[600px] text-[15.5px] font-light text-white/70">Real 360° captures from forts, ghats, caves and temples. The view keeps turning and walks you from one vantage point to the next.</p>
+              <TourSearch tours={tours} onOpen={openTour} onStreet={walkStreet} />
               <div className="mt-10 flex justify-center gap-10 sm:gap-16">
                 {[[stats.tours, 'guided tours'], [stats.views, 'verified vantage points'], [stats.states, 'states']].map(([n, l]) => (
-                  <div key={l}><p className="text-[34px] font-medium tracking-tight">{n || '—'}</p><p className="text-[11px] uppercase tracking-[0.18em] text-white/50">{l}</p></div>
+                  <div key={l}><p className="font-heading text-[34px] font-bold tracking-tight">{n || '—'}</p><p className="text-[12.5px] text-white/55">{l}</p></div>
                 ))}
               </div>
             </div>
           )}
 
           {mode === 'street' && (
-            <div className="pt-14 text-center">
-              {!place && (
+            <div className="py-14 text-center sm:py-20">
+              {(
                 <>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zest-300">Street view · free roam</p>
-                  <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-medium leading-[1.05] tracking-tight sm:text-[56px]">
-                    Walk the streets <span className="font-display font-normal italic text-zest-300">before you land</span>
+                  <p className="text-[13px] font-medium text-zest-300">Street view · free roam</p>
+                  <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-heading font-bold leading-[1.05] tracking-[-0.02em] sm:text-[56px]">
+                    Walk the streets <span className="text-zest-300">before you land</span>
                   </h1>
                   <p className="mx-auto mt-5 max-w-[560px] text-[15px] font-light text-white/65">Search any place in India and stand right there at street level. Then step into VR for a 360° that turns by itself.</p>
                   <div className="mt-10"><PlaceSearch placeholder="Try the Taj Mahal, Hampi, or Chandni Chowk" cta="Stand there" onPick={standThere} /></div>
-                  <p className="mt-8 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/40">Or start here</p>
+                  <p className="mt-8 text-[12.5px] text-white/45">Or start here</p>
                   <div className="mt-3 flex flex-wrap justify-center gap-2">
                     {QUICK_PLACES.map((p) => (
                       <button key={p.name} onClick={() => standThere(p)} className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-[13px] text-white/85 hover:border-zest-400/60 hover:text-white">{p.name}</button>
@@ -536,21 +615,15 @@ export default function Tours360Page() {
                   </div>
                 </>
               )}
-              {place && (
-                <div ref={stageRef} className="scroll-mt-24 text-left">
-                  <StreetStage place={place} onBack={() => setPlace(null)} onVR={enterVR} finding={finding} />
-                  {vrNote && <p className="mt-3 text-center text-[13px] text-clay-400">{vrNote}</p>}
-                  <p className="mt-3 text-center text-[11.5px] font-light text-white/40">Street imagery © Google, shown through its public embed. Where no street imagery exists, the map opens instead.</p>
-                </div>
-              )}
+              {place && <StreetStage place={place} onBack={leaveStreet} onVR={enterVR} finding={finding} note={vrNote} />}
             </div>
           )}
 
           {mode === 'orbit' && (
             <div className="pt-14 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zest-300">Orbital view</p>
-              <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-medium leading-[1.05] tracking-tight sm:text-[56px]">
-                See it <span className="font-display font-normal italic text-zest-300">from above</span>
+              <p className="text-[13px] font-medium text-zest-300">Orbital view</p>
+              <h1 className="mx-auto mt-4 max-w-[820px] text-[40px] font-heading font-bold leading-[1.05] tracking-[-0.02em] sm:text-[56px]">
+                See it <span className="text-zest-300">from above</span>
               </h1>
               <div className="mt-9"><PlaceSearch placeholder="A fort, a ghat, a valley…" cta="Fly there" onPick={(p) => setOrbitQ([p.name, p.region].filter(Boolean).join(', '))} /></div>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -580,7 +653,7 @@ export default function Tours360Page() {
       {player && (
         <Player key={player.scene?.id} scene={player.scene} source={player.source} onClose={closePlayer}
           onStreet={player.fromStreet ? closePlayer : undefined}
-          onSearch={player.fromStreet ? () => { closePlayer(); setPlace(null); } : undefined} />
+          onSearch={player.fromStreet ? () => { closePlayer(); leaveStreet(); } : undefined} />
       )}
     </PageShell>
   );
