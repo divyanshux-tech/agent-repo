@@ -3,7 +3,7 @@ Conversation history, cross-session memory and the free trial, for chat and live
 
 Every conversation is a thread (kind "chat" or "voice") owned by a Clerk user id, or by
 "guest:<device>" before sign-in. Threads and messages live in Supabase (tables agent_threads and
-agent_messages, see db/setup_all.sql (or db/migrations/012_agent_history.sql)). Without Supabase, or before the migration
+agent_messages, see db/setup_all.sql). Without Supabase, or before that script
 has run, an in-memory store keeps the app working (history then lasts until the server restarts).
 
 Free trial: a guest may start FREE_CHAT_SESSIONS chat threads and FREE_VOICE_SESSIONS voice
@@ -192,7 +192,7 @@ async def _run(op: str, *args, **kwargs):
         if store is _memory:
             raise
         _degraded = True
-        logger.error("History: Supabase call %s failed (%s). Run db/setup_all.sql (or db/migrations/012_agent_history.sql). "
+        logger.error("History: Supabase call %s failed (%s). Run db/setup_all.sql. "
                      "Using in-memory history until restart.", op, str(exc)[:200])
         return await asyncio.to_thread(getattr(_memory, op), *args, **kwargs)
 

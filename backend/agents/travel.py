@@ -193,11 +193,12 @@ async def run_travel_agent(
 
             if final_cands:
                 inserts = [{
+                    "id": c.id,
                     "trip_id": trip_id,
                     "type": c.type,
                     "provider": c.provider,
                     "provider_reference": c.provider_reference,
-                    "data_json": c.model_dump_json(),
+                    "data_json": c.model_dump(mode="json"),
                     "price_inr": c.price_inr,
                     "expires_at": c.expires_at.isoformat(),
                     "superseded_at": None,

@@ -31,13 +31,13 @@ async def revalidate_plan(user_id: str, trip_id: str) -> BookingRevalidationResu
     # 2. Fetch locked candidates
     travel_data = None
     if travel_cand_id:
-        tc_res = client.table("trip_candidates").select("*").eq("id", travel_cand_id).eq("trip_id", trip_id).execute()
+        tc_res = client.table("trip_candidates").select("*").eq("id", travel_cand_id).eq("trip_id", trip_id).order("created_at", desc=True).limit(1).execute()
         if tc_res.data:
             travel_data = tc_res.data[0]
             
     hotel_data = None
     if hotel_cand_id:
-        hc_res = client.table("trip_candidates").select("*").eq("id", hotel_cand_id).eq("trip_id", trip_id).execute()
+        hc_res = client.table("trip_candidates").select("*").eq("id", hotel_cand_id).eq("trip_id", trip_id).order("created_at", desc=True).limit(1).execute()
         if hc_res.data:
             hotel_data = hc_res.data[0]
             
@@ -74,8 +74,11 @@ async def revalidate_plan(user_id: str, trip_id: str) -> BookingRevalidationResu
     # Assume activities are kept same price
     act_cand_ids = plan.get("activity_candidate_ids", [])
     if act_cand_ids:
-        act_res = client.table("trip_candidates").select("price_inr").in_("id", act_cand_ids).eq("trip_id", trip_id).execute()
-        new_total_inr += sum([a["price_inr"] for a in act_res.data])
+        act_res = client.table("trip_candidates").select("id, price_inr").in_("id", act_cand_ids).eq("trip_id", trip_id).order("created_at", desc=True).execute()
+        latest = {}
+        for a in act_res.data:  # superseded rows keep the same id: count only the newest of each
+            latest.setdefault(a["id"], a.get("price_inr") or 0)
+        new_total_inr += sum(latest.values())
     
     diff = new_total_inr - old_total_inr
     status = "VALID"

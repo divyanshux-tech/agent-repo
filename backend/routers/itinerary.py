@@ -13,7 +13,7 @@ async def api_generate_itinerary(trip_id: str):
         raise HTTPException(status_code=404, detail="Trip not found")
         
     # Check for locked plan
-    plan = supabase.table("selected_plans").select("id").eq("trip_id", trip_id).execute()
+    plan = supabase.table("selected_plans").select("trip_id").eq("trip_id", trip_id).execute()
     if not plan.data:
         raise HTTPException(status_code=409, detail="No locked plan exists for this trip. Select a plan before generating an itinerary.")
         

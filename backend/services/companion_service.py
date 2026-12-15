@@ -193,7 +193,7 @@ async def get_flight_status(trip_id: str) -> Optional[FlightStatusData]:
     if not travel_cand_id:
         return None
         
-    tc_res = client.table("trip_candidates").select("*").eq("id", travel_cand_id).execute()
+    tc_res = client.table("trip_candidates").select("*").eq("id", travel_cand_id).eq("trip_id", trip_id).order("created_at", desc=True).limit(1).execute()
     if not tc_res.data:
         return None
         

@@ -55,9 +55,10 @@ class ReplanService:
                 inserts = []
                 for h in hotels:
                     inserts.append({
+                        "id": h.id,
                         "trip_id": trip_id,
                         "type": "hotel",
-                        "provider": "mock_hotel",
+                        "provider": "hotel_agent",
                         "provider_reference": h.source_reference,
                         "data_json": h.model_dump(mode="json"),
                         "price_inr": h.price_total_inr,
@@ -117,7 +118,7 @@ class ReplanService:
                 inserts = []
                 for h in hotels:
                     inserts.append({
-                        "trip_id": trip_id, "type": "hotel", "provider": "mock",
+                        "id": h.id, "trip_id": trip_id, "type": "hotel", "provider": "hotel_agent",
                         "provider_reference": h.source_reference, "data_json": h.model_dump(mode="json"),
                         "price_inr": h.price_total_inr, "created_at": now
                     })
