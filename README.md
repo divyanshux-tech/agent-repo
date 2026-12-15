@@ -1,677 +1,608 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=42&pause=1000&color=6366F1&center=true&vCenter=true&width=700&lines=Plan+Through+Us+%E2%9C%88%EF%B8%8F;Safar+AI+%E2%80%94+Your+Travel+Co-Pilot+%F0%9F%8C%8D;Voice-First.+India-Focused.+Agent-Native." alt="Plan Through Us" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=40&pause=1000&color=1F3D2B&center=true&vCenter=true&width=760&lines=Safar+%E2%80%94+Plan+Through+Us;Your+voice-first+travel+co-pilot+for+India;Hindi+%C2%B7+Hinglish+%C2%B7+English" alt="Safar — Plan Through Us" />
 
-<br/>
-
-<p align="center">
-  <strong>An AI travel agent that understands you in Hindi, Hinglish, or English —<br/>
-  searches real flights, trains & hotels, builds a budget-optimised itinerary,<br/>
-  and books everything in one conversation.</strong>
+<p>
+  <strong>An AI travel agent that understands you in Hindi, Hinglish or English, talks back in real time,<br/>
+  searches real flights, trains and stays, builds a budget-optimised day-by-day plan,<br/>
+  and keeps helping on the road: 360° tours, local maps, checklists, safety and a travel diary.</strong>
 </p>
 
-<br/>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=FFD62E" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38BDF8" />
-  <img src="https://img.shields.io/badge/Python-1E293B?style=for-the-badge&logo=python&logoColor=3B82F6" />
+<p>
+  <img src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
+  <img src="https://img.shields.io/badge/Vite_5-646CFF?style=for-the-badge&logo=vite&logoColor=FFD62E" />
+  <img src="https://img.shields.io/badge/Tailwind-0F172A?style=for-the-badge&logo=tailwind-css&logoColor=38BDF8" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Supabase-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E" />
-  <img src="https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python_3.11-1E293B?style=for-the-badge&logo=python&logoColor=3B82F6" />
+  <img src="https://img.shields.io/badge/Gemini_+_Live-4285F4?style=for-the-badge&logo=google&logoColor=white" />
   <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge&logo=groq&logoColor=white" />
-  <img src="https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white" />
+  <img src="https://img.shields.io/badge/Supabase-1C1C1C?style=for-the-badge&logo=supabase&logoColor=3ECF8E" />
   <img src="https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white" />
   <img src="https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" />
   <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
 </p>
 
-<br/>
-
-<p align="center">
-  <a href="#-architecture">Architecture</a> ·
+<p>
+  <a href="#-what-is-safar">Overview</a> ·
+  <a href="#-system-architecture">Architecture</a> ·
+  <a href="#-how-a-request-flows">Workflows</a> ·
   <a href="#-features">Features</a> ·
-  <a href="#-free-api-stack">API Stack</a> ·
-  <a href="#-database-schema">Database</a> ·
-  <a href="#-getting-started">Getting Started</a> ·
-  <a href="#-build-order">Build Order</a>
+  <a href="#-data--storage">Data</a> ·
+  <a href="#-api-reference">API</a> ·
+  <a href="#-getting-started">Setup</a> ·
+  <a href="#-deployment">Deploy</a>
 </p>
 
 </div>
 
 ---
 
-## 🧭 What Is This?
+## Contents
 
-**Plan Through Us** (powered by **Safar AI**) is not a search engine. Not a chatbot. It is a **production-grade, voice-first AI travel co-pilot** — a swarm of specialised agents that collaborates in real time to plan, optimise, and book an end-to-end trip for Indian travelers, in their language.
+1. [What is Safar](#-what-is-safar)
+2. [Feature map](#-feature-map)
+3. [System architecture](#-system-architecture)
+4. [How a request flows](#-how-a-request-flows)
+   - [Safar agent: chat and live voice (tool calling)](#a-safar-agent--chat-and-live-voice)
+   - [Live voice, frame by frame](#b-live-voice-frame-by-frame)
+   - [Trip planning pipeline (specialist agents)](#c-trip-planning-pipeline--specialist-agents)
+   - [Trip state machine](#d-trip-state-machine)
+   - [Incremental replanning](#e-incremental-replanning)
+5. [The tool registry](#-the-tool-registry)
+6. [Frontend: site map and pages](#-frontend-site-map-and-pages)
+7. [Features in depth](#-features)
+8. [Data & storage](#-data--storage)
+9. [API reference](#-api-reference)
+10. [External services](#-external-services)
+11. [Getting started](#-getting-started)
+12. [Testing](#-testing)
+13. [Deployment](#-deployment)
+14. [Repository structure](#-repository-structure)
+15. [Security & privacy](#-security--privacy)
+
+---
+
+## 🧭 What is Safar
+
+**Plan Through Us** is the product; **Safar** is the agent inside it. Safar is not a search box and not a scripted chatbot. It is a voice-first co-pilot that:
+
+- **Listens and speaks in real time** (Gemini Live, full duplex, barge-in supported), in Hindi, Hinglish or English.
+- **Calls 50 real tools** on its own: weather, trains, PNR, flights, stays, routes, places, 360° views, safety, checklists, the document vault and more.
+- **Plans whole trips** through a pipeline of specialist agents (travel, hotels, activities, expenses, budget optimiser, itinerary) sharing a single wallet.
+- **Stays useful after booking**: a packing checklist, a document vault, live train and flight status, safety & SOS, and a travel diary (Safarnama).
 
 > **"मुझे अक्टूबर में पाँच दिन केरल जाना है ₹30,000 में"**
-> → Real day-by-day itinerary, train + hotel + activities, spoken back in Hindi. ✅
+> → Safar asks only what's missing, finds trains and stays, ranks 3 plans inside the budget, writes a day-by-day itinerary and reads it back in Hindi.
 
-**Three non-negotiable principles:**
+**Design principles**
 
-| Principle | What it means |
+| Principle | What it means in the code |
 |---|---|
-| **One shared wallet** | Live APIs → specialist agents → planner → user chooses → only then booking. No hidden category locks. |
-| **Durable state** | Live trip session is temporary working state. Users, trips, bookings, history live in Supabase — never lost. |
-| **Six clean responsibilities** | Each agent has exactly one job. They never cross into each other's domain. |
+| **Real data only** | Every answer comes from a live API or a curated, cited dataset. No mock data in production flows. |
+| **One shared wallet** | Agents return candidates; the optimiser splits one budget across them; nothing is booked until the user picks a plan. |
+| **Clean responsibilities** | Each agent and tool has one job and never does another's. |
+| **Durable state** | Trips, threads, bookings, gems, diaries and memory live in Supabase and resume across sessions and devices. |
+| **Incremental replanning** | "Change the hotel" reruns the hotel agent and optimiser only, never the flight search. |
+| **Keys stay on the server** | The browser talks only to our backend; third-party keys never reach the client bundle. |
 
 ---
 
-## 🏗️ Architecture
-
-### System Overview
+## 🗺 Feature map
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#6366F1', 'primaryTextColor': '#fff', 'primaryBorderColor': '#4F46E5', 'lineColor': '#94A3B8', 'secondaryColor': '#0F172A', 'tertiaryColor': '#1E293B', 'background': '#0F172A', 'mainBkg': '#1E293B', 'nodeBorder': '#6366F1', 'clusterBkg': '#1E293B', 'titleColor': '#F1F5F9', 'edgeLabelBackground': '#1E293B', 'fontFamily': 'Space Grotesk, sans-serif'}}}%%
-graph TD
-    A["🎙️ Voice Input\nBhashini ASR | Web Speech API"] --> C
-    B["⌨️ Text Input\nHindi · English · Hinglish"] --> C
-
-    C["🧠 ORCHESTRATOR AGENT\nGemini 2.0 Flash\nIntent Parser · Slot Filler · State Machine · Memory Inject"]
-
-    C --> D["📚 RAG Layer\nGrounded Destination Q&A\nHuggingFace Embeddings + Tavily"]
-    C --> E["🗺️ Destination Agent\nHybrid Scorer · Novelty Bonus · Explainability"]
-    C --> F["🌤️ Weather Tool\nOpen-Meteo · 7-day Forecast"]
-    C --> G["💾 Trip Memory\nSupabase · Cross-Session State"]
-
-    E --> H["✈️ Travel Agent\nFlights via Aviationstack\nTrains via Indian Rail API"]
-    E --> I["🏨 Hotel Agent\nOpenTripMap + OSM Overpass"]
-    E --> J["🧗 Activity Agent\nStatic Catalog · Season-Aware"]
-
-    H --> K["💸 Trip Expense Estimator\nFood + Local Transport Estimates"]
-    I --> K
-    J --> K
-
-    K --> L["⚖️ Budget Optimizer\nRanks 3–5 Plans · Sustainability Score"]
-
-    L --> M["🎨 Plan Presentation UI\nReact + SSE Streaming"]
-    M --> N{User Selects Plan}
-
-    N --> O["📅 Itinerary Generator\nGemini · Day-by-Day · JSON Output"]
-    N --> P["💳 Booking Service\nRevalidate → Razorpay → Confirm"]
-
-    P --> Q["🎒 Post-Booking Companion\nPacking Checklist · Document Vault · Live Flight Tracker"]
-
-    Q --> R["🔊 Voice Output\nBhashini TTS | Web speechSynthesis"]
-    Q --> S["📱 Text Response"]
-
-    style C fill:#6366F1,color:#fff,stroke:#4F46E5
-    style L fill:#8B5CF6,color:#fff,stroke:#7C3AED
-    style P fill:#10B981,color:#fff,stroke:#059669
-    style Q fill:#F59E0B,color:#fff,stroke:#D97706
-    style D fill:#3B82F6,color:#fff,stroke:#2563EB
+mindmap
+  root((Safar))
+    Talk
+      Live voice agent
+        Gemini Live · barge-in
+        Hindi · Hinglish · English
+      Chat agent
+        Tool calling · cards
+        Threads saved per user
+    Plan
+      Plan a trip page
+      Specialist agent pipeline
+        Travel · Hotels · Activities
+        Expenses · Budget optimiser
+        Itinerary
+      Booking + revalidation
+    Explore
+      Things to do
+        States · Destinations · Attractions
+      Hidden gems
+        Share a gem
+      Destinations
+      360° tours
+        VR tours · Street view · Orbital
+      Local insights map
+    Travel smart
+      Trip checklist
+      Safety & SOS
+      IRCTC · PNR · live train
+      Document vault
+      Safarnama diary
 ```
 
 ---
 
-### Agent Responsibility Matrix
+## 🏗 System architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1E293B', 'primaryTextColor': '#F1F5F9', 'lineColor': '#475569', 'background': '#0F172A'}}}%%
-graph LR
-    subgraph ORCHESTRATOR ["🧠 Orchestrator — Talk · Route · State"]
-        O1["Intent Parsing\n(JSON mode)"]
-        O2["Slot Filling\n(Hinglish-native)"]
-        O3["State Machine\nplanning→review→booking→booked"]
-        O4["Memory Injection\n< 500 tokens"]
+flowchart TB
+    subgraph Client["🖥️ Browser — React 18 + Vite + Tailwind (Vercel)"]
+        direction LR
+        UI["Pages & cards<br/>Landing · Chat · Voice · Plan a trip<br/>Explore · 360° · Local insights · Checklist<br/>Safety · Gems · Safarnama · Vault"]
+        Mic["🎙️ Mic / speaker<br/>AudioWorklet PCM16"]
+        Viewers["Pannellum 360° · Leaflet maps<br/>Google street / satellite embeds"]
     end
 
-    subgraph SPECIALISTS ["⚡ Parallel Specialist Agents"]
-        S1["✈️ Travel Agent\nFlights + Trains"]
-        S2["🏨 Hotel Agent\nOpenTripMap + OSM"]
-        S3["🧗 Activity Agent\n~120 catalog entries"]
+    subgraph Backend["⚙️ FastAPI backend (Render · Singapore)"]
+        direction TB
+        Routers["Routers<br/>/api/v2/agent · /api/v2/guide · /api/v2/gems<br/>/api/v2/safety · /api/v2/diary · /api/v2/live<br/>/chat · /trips · /bookings · /api/v1/*"]
+        Agent["🧠 Safar agent<br/>chat_agent.py (Gemini function calling)<br/>live_gateway.py (Gemini Live proxy)"]
+        Registry["🧰 Tool registry<br/>50 tools · one schema for chat, voice and HTTP"]
+        Pipeline["🧩 Trip pipeline<br/>Orchestrator → Travel · Hotel · Activity<br/>→ Expense → Optimizer → Itinerary"]
+        Services["Services<br/>RAG · weather · rail/IRCTC · panorama · gems<br/>safety · diary · companion · booking · memory · LLM cache"]
+        Data[("📦 Curated data<br/>destinations · activities · cost profiles<br/>hidden gems · VR tours · stations · culture<br/>knowledge chunks + embeddings")]
     end
 
-    subgraph SYNTHESIS ["🔗 Synthesis Layer"]
-        Y1["💸 Expense Estimator\nFood + Local Transport"]
-        Y2["⚖️ Budget Optimizer\n1 shared wallet"]
+    subgraph Store["🗄️ Supabase (Postgres + Storage)"]
+        DB[("users · trips · plans · bookings<br/>agent_threads · agent_messages<br/>hidden_gems · safety_reviews · travel_diaries<br/>trip_checklists · trip_documents · memory")]
     end
 
-    ORCHESTRATOR --> SPECIALISTS
-    SPECIALISTS --> SYNTHESIS
+    subgraph APIs["🌐 External services"]
+        direction LR
+        LLM["Gemini · Gemini Live · Groq"]
+        Travel["Aviationstack · OpenSky<br/>Indian Rail / IRCTC (RapidAPI)"]
+        Geo["OpenTripMap · OSM Overpass · OSRM<br/>Photon · Nominatim · Geoapify"]
+        Know["Wikipedia · Wikivoyage · Wikimedia Commons<br/>Tavily · Open-Meteo"]
+        Media["Cloudinary · Razorpay · Clerk"]
+    end
 
-    style ORCHESTRATOR fill:#6366F1,color:#fff
-    style SPECIALISTS fill:#8B5CF6,color:#fff
-    style SYNTHESIS fill:#10B981,color:#fff
+    UI -- "HTTPS JSON / SSE" --> Routers
+    Mic -- "WebSocket audio" --> Routers
+    Viewers -. "keyless public embeds & tiles" .-> Geo
+    Routers --> Agent
+    Routers --> Pipeline
+    Agent --> Registry
+    Registry --> Services
+    Pipeline --> Services
+    Services --> Data
+    Services --> APIs
+    Agent --> LLM
+    Pipeline --> LLM
+    Routers --> DB
+    Services --> DB
+    UI -- "Clerk session" --> Media
 ```
+
+**Layers at a glance**
+
+| Layer | Tech | Responsibility |
+|---|---|---|
+| Client | React 18, Vite 5, Tailwind, framer-motion, Clerk React, Pannellum, Leaflet | Pages, cards, voice capture/playback, 360° viewer, maps. Works for guests (device id) and signed-in users. |
+| API | FastAPI, uvicorn, httpx, Pydantic v2 | Routing, auth (Clerk JWT via JWKS), guest quotas, SSE and WebSocket streaming. |
+| Agent | `google-genai` function calling + Gemini Live | Decides which tools to call, streams tool steps and UI cards, speaks the answer. |
+| Tools | `services/tools/registry.py` | One declaration per tool, exposed to chat, voice and `POST /api/v2/guide/tools/{name}`. |
+| Pipeline | `agents/*` | Parallel specialist agents that build and rank whole-trip plans. |
+| Storage | Supabase Postgres + Storage, Cloudinary | Durable trips, threads, gems, diaries, documents. |
 
 ---
 
-### State Machine
+## 🔄 How a request flows
+
+### A. Safar agent — chat and live voice
+
+Both chat and voice use the **same tool registry**, so anything you can ask by typing you can ask by talking.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#6366F1', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
+sequenceDiagram
+    autonumber
+    actor U as Traveller
+    participant FE as React app
+    participant API as FastAPI /api/v2/agent
+    participant AG as Safar agent (Gemini)
+    participant TR as Tool registry
+    participant EX as Live APIs / curated data
+    participant DB as Supabase
+
+    U->>FE: "Kal Varanasi ka mausam kaisa hoga?"
+    FE->>API: POST /chat {message, thread, token | device}
+    API->>DB: load thread history, check guest quota
+    API->>AG: system persona + history + 50 tool schemas
+    AG-->>API: function_call get_weather(place="Varanasi")
+    API-->>FE: SSE tool_step "Checking the weather" (running)
+    API->>TR: run get_weather
+    TR->>EX: Open-Meteo forecast
+    EX-->>TR: data
+    TR-->>API: {data, speak, ui_event, attribution}
+    API-->>FE: SSE tool_result → renders WeatherCard
+    API->>AG: compacted tool result (no geometry / image URLs)
+    AG-->>API: final answer text (Hinglish)
+    API-->>FE: SSE message
+    API->>DB: save user + agent messages to the thread
+```
+
+- Up to **5 tool rounds** per turn; history capped at 20 messages.
+- Gemini models fall through a chain (`gemini-3-flash-preview` → flash-lite variants) to survive free-tier rate limits.
+- Tool payloads are **compacted** before going back to the model (geometry, image URLs and scenes are dropped), keeping tokens low.
+- Repeat LLM calls are cached (`services/llm_cache.py`).
+
+### B. Live voice, frame by frame
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Browser (AudioWorklet)
+    participant S as live_gateway.py
+    participant G as Gemini Live
+    participant T as Tool registry
+
+    B->>S: WS /api/v2/agent/live · hello {token | device, thread}
+    S-->>B: session {thread, signed_in, free}
+    S->>G: connect (persona, voice, tool declarations)
+    S-->>B: ready
+    loop while talking
+        B->>S: audio (PCM16 mono 16 kHz, base64)
+        S->>G: realtime input
+        G-->>S: transcripts + audio (PCM16 24 kHz)
+        S-->>B: user_text / agent_text / audio
+        opt Safar calls a tool
+            G-->>S: tool_call
+            S-->>B: tool_step (running)
+            S->>T: run tool
+            T-->>S: result
+            S-->>B: tool_result → card on screen
+            S->>G: tool_response
+        end
+        opt 360° viewer is open
+            S-->>B: view_command (turn, zoom, next viewpoint)
+            B-->>S: view_result
+            B->>S: view_context (what's on screen)
+        end
+        B->>S: (user speaks over Safar)
+        S-->>B: interrupted → stop playback
+    end
+    B->>S: stop
+    S-->>B: closed
+```
+
+- The Gemini key never reaches the browser: the backend is a full-duplex proxy.
+- Guests get `FREE_VOICE_SESSIONS` calls before `login_required` (socket closes with 4401).
+- **Fallback voice path** (`/api/voice/ws/{session}`): Groq Whisper for speech-to-text and Edge TTS (`/api/voice/tts`) for replies.
+
+### C. Trip planning pipeline — specialist agents
+
+Used by the planning chat (`POST /chat`, Server-Sent Events) and the **Plan a trip** page.
+
+```mermaid
+flowchart TD
+    In["💬 / 🎙️ Request<br/>'Goa 4 din, 2 log, 25k'"] --> NLU
+
+    subgraph O["🧠 Orchestrator"]
+        NLU["NLU (Gemini / Groq JSON)<br/>intent · slots · Hinglish"] --> CL{Anything<br/>missing?}
+        CL -- yes --> Ask["Clarifying question"]
+        CL -- no --> ST["State updater<br/>trip_requirements"]
+        MEM["Trip memory<br/>(Supabase)"] --> NLU
+    end
+
+    Ask -.-> In
+    ST --> DEST{Destination<br/>fixed?}
+    DEST -- no --> DA["🗺️ Destination agent<br/>scorer · season · novelty bonus<br/>LLM explanation"]
+    DA --> Cards["destination_cards"]
+    Cards -.-> In
+    DEST -- yes --> Par
+
+    subgraph Par["⚡ In parallel"]
+        TA["✈️🚆 Travel agent<br/>Aviationstack flights<br/>Indian Rail trains"]
+        HA["🏨 Hotel agent<br/>OpenTripMap → OSM Overpass"]
+        AA["🧗 Activity agent<br/>season-aware catalog"]
+        W["🌤️ Weather<br/>Open-Meteo"]
+    end
+
+    Par --> EXP["💸 Expense estimator<br/>food + local transport profiles"]
+    EXP --> OPT["⚖️ Budget optimiser<br/>one wallet · 3–5 ranked plans<br/>price · sustainability · crowd score"]
+    OPT --> Plans["plans (SSE)"]
+    Plans --> Pick{User picks<br/>a plan}
+    Pick --> IT["📅 Itinerary generator<br/>day-by-day JSON · PDF export"]
+    Pick --> BK["💳 Booking service<br/>revalidate price → Razorpay → confirm"]
+    BK --> CMP["🎒 Companion<br/>checklist · vault · flight/train status"]
+```
+
+SSE events the frontend listens to: `tool_step`, `state_sync`, `nlu`, `destination_cards`, `agent_candidates`, `plans`, `itinerary`, `message`, `error`.
+
+### D. Trip state machine
+
+```mermaid
 stateDiagram-v2
-    [*] --> planning : New trip request
-    planning --> review : Candidates fetched + ranked
-    review --> review : Change hotel / flight / activity / budget
-    review --> selected_for_booking : User selects a plan
-    selected_for_booking --> booked : Payment confirmed
-    selected_for_booking --> review : Price changed > ₹200 or sold out
-    booked --> [*] : Post-booking companion activated
+    [*] --> planning : new trip request
+    planning --> planning : clarifying questions
+    planning --> review : candidates fetched and ranked
+    review --> review : change hotel / transport / activity / budget
+    review --> selected_for_booking : user selects a plan
+    selected_for_booking --> review : price moved > ₹200 or sold out
+    selected_for_booking --> booked : payment confirmed
+    booked --> [*] : companion takes over
 ```
+
+### E. Incremental replanning
+
+```mermaid
+flowchart LR
+    U["User says…"] --> R{What changed?}
+    R -->|"Hotel change karo"| H["Hotel agent → Optimiser"]
+    R -->|"Doosri flight dikhao"| F["Travel agent (flights) → Optimiser"]
+    R -->|"Train se jaana hai"| T["Travel agent (trains) → Optimiser"]
+    R -->|"Budget 45k kar do"| B["Optimiser only"]
+    R -->|"Kuch aur activities"| A["Activity agent → Optimiser"]
+    R -->|"Destination badlo"| ALL["All agents → Estimator → Optimiser"]
+```
+
+Cached candidates are reused, so a hotel change never re-calls the flight API (`services/replan_service.py`).
 
 ---
 
-### Replan Logic (Incremental — Never Full Recompute)
+## 🧰 The tool registry
+
+Every tool is declared once with `@registry.tool(...)` and returns the same envelope:
+
+```json
+{ "data": {...}, "speak": "short line Safar can say", "ui_event": "weather_card", "attribution": ["Open-Meteo"] }
+```
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1E293B', 'lineColor': '#6366F1'}}}%%
 flowchart LR
-    U["User Command"] --> R{What changed?}
-
-    R -->|"Hotel change karo"| HA["Hotel Agent\n+ Optimizer"]
-    R -->|"Doosri flight dikhao"| FA["Travel Agent Flights\n+ Optimizer"]
-    R -->|"Train options dikhao"| TA["Travel Agent Trains\n+ Optimizer"]
-    R -->|"Budget ₹45k kar do"| OA["Optimizer only"]
-    R -->|"Kuch aur activity"| AA["Activity Agent\n+ Optimizer"]
-    R -->|"Sab kuch badlo"| ALL["All Agents\n+ Estimator\n+ Optimizer"]
-
-    style HA fill:#10B981,color:#fff
-    style FA fill:#3B82F6,color:#fff
-    style TA fill:#6366F1,color:#fff
-    style OA fill:#8B5CF6,color:#fff
-    style AA fill:#F59E0B,color:#fff
-    style ALL fill:#EF4444,color:#fff
+    D["@registry.tool<br/>name · description · params"] --> R[(Registry)]
+    R --> C["Chat agent<br/>Gemini function calling"]
+    R --> V["Live voice<br/>Gemini Live tools"]
+    R --> H["HTTP<br/>POST /api/v2/guide/tools/{name}"]
+    C & V & H --> E["{data, speak, ui_event, attribution}"]
+    E --> Card["Frontend card<br/>(ResultCards.jsx)"]
 ```
+
+| Group | Tools |
+|---|---|
+| **Trip planning** (`trip_tools`, `travel_tools`) | `search_flights`, `search_trains`, `find_stays`, `split_budget`, `plan_itinerary`, `prepare_booking`, `export_itinerary_pdf`, `best_season`, `visit_timing` |
+| **Indian Railways** (`rail_tools`) | `pnr_status`, `train_live_status`, `train_schedule`, `seat_availability`, `train_fare`, `station_trains`, `find_train`, `find_station` |
+| **Places & guides** (`guide_tools`, `explore_tools`) | `get_weather`, `find_places`, `discover_places`, `city_guide`, `city_explorer`, `local_culture`, `phrasebook`, `find_experiences`, `place_reviews`, `explore_place`, `show_map` |
+| **Getting around** | `plan_route`, `walk_to`, `bus_routes`, `book_cab` |
+| **360° & views** (`live_tools`) | `show_panorama`, `guided_tour`, `street_view`, `look_around`, `switch_view`, `control_view` |
+| **Hidden gems** (`gem_tools`) | `hidden_gems`, `hidden_gem_details`, `browse_hidden_gems` |
+| **Safety & diary** (`safety_diary_tools`) | `safety_check`, `community_safety`, `share_safety_review`, `emergency_sos`, `travel_diary` |
+| **Companion** (`companion_tools`) | `trip_checklist`, `trip_alerts`, `open_document` |
+
+`GET /api/v2/guide/tools` lists every tool with its schema.
+
+---
+
+## 🖥 Frontend: site map and pages
+
+```mermaid
+flowchart TB
+    L["/ Landing"] --> NAV{{"Navbar: inline links + More ▾"}}
+    NAV --> PLAN["Plan"]
+    NAV --> EXP["Explore"]
+    NAV --> SMART["Travel smart"]
+    NAV --> TALK["Talk to Safar"]
+
+    PLAN --> P1["/plan-trip"]
+    PLAN --> P2["/itinerary"]
+    TALK --> T1["/chat"]
+    TALK --> T2["/voice · /voice-agent"]
+
+    EXP --> E1["/things-to-do<br/>/state/:state · /:dest · /:dest/:attraction<br/>/interest/:key · /saved"]
+    EXP --> E2["/destinations"]
+    EXP --> E3["/hidden-gems<br/>/:slug · /share"]
+    EXP --> E4["/360<br/>VR tours · Street · Orbital"]
+    EXP --> E5["/360-guide"]
+    EXP --> E6["/local-insights"]
+
+    SMART --> S1["/checklist"]
+    SMART --> S2["/safety"]
+    SMART --> S3["/vault"]
+    SMART --> S4["/safarnama · /safarnama/:id"]
+    L --> AU["/auth (Clerk)"]
+    L --> F["/features"]
+```
+
+| Route | Page | What it does |
+|---|---|---|
+| `/` | `LandingPage` | Hero, feature tour, entry points to chat/voice/plan. |
+| `/chat` | `ChatPage` | Safar chat with tool steps and live cards; threads saved per user/device. |
+| `/voice`, `/voice-agent` | `VoicePage`, `VoiceAgentPage` | Real-time voice with Safar; 360° viewer it can steer by voice. |
+| `/plan-trip` | `PlanTripPage` | Form-driven trip planner on top of the specialist pipeline. |
+| `/itinerary` | `ItineraryPage` | Day-by-day plan, PDF export. |
+| `/things-to-do/…` | `explore/*` | States, destinations, attractions, interests, saved list. |
+| `/destinations` | `DestinationsPage` | All curated destinations with season and crowd info. |
+| `/hidden-gems/…` | `gems/*` | Community-shared lesser-known places; share your own. |
+| `/360` | `Tours360Page` | 31 hand-verified VR tours (108 viewpoints) with search, street view and orbital view. |
+| `/360-guide` | `GuidePage` | Voice-guided 360° tours. |
+| `/local-insights` | `LocalInsightsPage` | Dark map: nearby places by category, multi-stop routes. |
+| `/checklist` | `ChecklistPage` | Rule-based packing checklist with weights and live trip notes. |
+| `/safety` | `SafetyPage` | Emergency numbers, safety brief, community reviews, SOS. |
+| `/safarnama` | `SafarnamaPage` | AI-written travel diary from your photos and notes. |
+| `/vault` | `VaultPage` | Tickets and IDs, stored per trip. |
 
 ---
 
 ## ✨ Features
 
-### Feature 1 — 🎙️ Voice-First Input & Output
+<details open>
+<summary><b>🎙️ Live voice agent</b></summary>
 
-Bhashini ASR converts spoken Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, or English into text. The agent replies via Bhashini TTS in the same language. Web Speech API is the silent fallback.
+- Full-duplex Gemini Live with interruption ("barge-in"), live transcripts of both sides.
+- Persona and rules in `services/agent/persona.py`: speaks Hinglish naturally, cites sources, never invents numbers.
+- Can open and steer the 360° viewer ("aur left dikhao", "next viewpoint"), with `view_context` so it sees what's on screen.
+- Fallback: Groq Whisper ASR + Edge TTS.
+</details>
 
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#6366F1', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-sequenceDiagram
-    participant U as 🎙️ User
-    participant VS as voiceService.js
-    participant B as Bhashini ASR
-    participant O as Orchestrator
-    participant T as Bhashini TTS
+<details open>
+<summary><b>🧩 Trip planning agents</b></summary>
 
-    U->>VS: Tap mic → speak
-    VS->>B: Stream audio (POST /ulca/api/v0/model/compute)
-    B-->>VS: Transcript + language tag
-    VS->>O: Raw Hinglish transcript (no normalisation)
-    O-->>VS: Reply text
-    VS->>T: Reply text → audio
-    T-->>U: Spoken reply in user's language
-```
+| Agent | File | Source |
+|---|---|---|
+| Orchestrator / NLU | `agents/orchestrator.py`, `services/conversation/*` | Gemini / Groq JSON mode |
+| Destination agent | `routers/destination_agent.py`, `services/destination_*` | `destinations.json`, season + novelty scoring, LLM explanations |
+| Travel agent | `agents/travel.py` | Aviationstack (flights), Indian Rail via RapidAPI (trains), OpenSky |
+| Hotel agent | `agents/hotel_agent.py` | OpenTripMap → OSM Overpass fallback, cached geocoding |
+| Activity agent | `agents/activity_agent.py` | Curated, season-aware `activities.json` |
+| Expense estimator | `agents/expense.py` | `cost_profiles.json`, `destination_cost_profiles.json` |
+| Budget optimiser | `agents/budget_optimizer.py` | One wallet; price, sustainability (stay type, activity type) and crowd score (peak months) |
+| Itinerary generator | `agents/itinerary.py` | Gemini, day-by-day JSON, `pdf_service.py` export |
+| Booking | `services/booking_service.py` | Revalidate → Razorpay checkout (test mode when keys are absent) |
+</details>
 
-**Error handling:** Mic denied → friendly prompt. No speech → "Kuch suna nahi — dobara bolein?". Bhashini unreachable → silent fallback to Web Speech. All voice logic isolated in `src/services/voiceService.js`.
-
----
-
-### Feature 2 — 💬 Multilingual Hinglish NLU
-
-Gemini 2.0 Flash parses free-form, code-mixed queries into structured JSON intents. "Hotel change karo, budget thoda zyada kar" → `{ intent: "CHANGE_HOTEL", budget_delta: "increase" }`.
+<details open>
+<summary><b>🌐 360° tours — how "Enter VR" finds a real sphere</b></summary>
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1E293B', 'primaryTextColor': '#F1F5F9', 'lineColor': '#6366F1'}}}%%
-graph TD
-    Q["Raw query:\n'Mujhe Goa ke liye flight chahiye next Friday'"] --> G["Gemini 2.0 Flash\nJSON Mode"]
-    G --> I["Intent: START_PLANNING\nsource: Delhi\ndestination: Goa\ndate: next Friday\ntravellers: 1\nbudget: null → ask"]
-
-    subgraph ACTIONS ["Action Vocabulary"]
-        A1["START_PLANNING"]
-        A2["RECOMMEND_DESTINATIONS"]
-        A3["SEARCH_COMPONENTS"]
-        A4["CHANGE_HOTEL / CHANGE_TRAVEL / CHANGE_ACTIVITY"]
-        A5["UPDATE_BUDGET / REPLAN_ALL"]
-        A6["CONFIRM_BOOKING"]
-        A7["ASK_KNOWLEDGE → RAG Layer"]
-        A8["GET_WEATHER → Open-Meteo"]
-        A9["GET_ITINERARY → Itinerary Generator"]
-    end
-
-    style G fill:#6366F1,color:#fff
-```
-
----
-
-### Feature 3 — 📚 RAG Knowledge Layer
-
-Grounds destination Q&A in a real corpus — not hallucination. ~65 chunks (month-by-month suitability, entry fees, packing, etiquette, pitfalls) embedded with `paraphrase-multilingual-MiniLM-L12-v2`. Cosine search returns top-3 chunks injected into the Gemini prompt.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3B82F6', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-flowchart LR
-    Q["User: 'October mein\nSpiti jaana theek hai?'"] --> E["HuggingFace\nEmbedding API"]
-    E --> CS["Cosine Search\n65 chunks × 384 dims\nIn-memory flat index"]
-    CS --> TOP["Top 3 chunks\nretrieved"]
-    TOP --> GM["Gemini Prompt\n+ Context Injection"]
-    GM --> ANS["Grounded Answer\n'Based on seasonal data...'"]
-
-    CS -->|Miss| TAV["Tavily Web Search\nLive fallback"]
-    TAV --> GM
-
-    style E fill:#3B82F6,color:#fff
-    style CS fill:#6366F1,color:#fff
-    style TAV fill:#F59E0B,color:#fff
-```
-
----
-
-### Feature 4 — 🗺️ Destination Recommendation Agent
-
-Hybrid scorer across ~65 destinations with a **novelty bonus** — at least 20% of every slate is a lesser-known destination (Ziro Valley, Mawlynnong, Chand Baori, Tawang).
-
-```
-score(destination) =
-  0.4 × interest_match
-+ 0.3 × season_fit
-+ 0.2 × budget_fit
-+ 0.1 × novelty_bonus
-```
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#8B5CF6', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-graph LR
-    U["User interests\n+ budget + month"] --> SC["Hybrid Scorer"]
-    SC --> FILTER["Filter feasible\ndestinations"]
-    FILTER --> SLATE["Slate: 3–6 destinations\n≥ 20% long-tail guaranteed"]
-    SLATE --> EXP["Explainability:\n'Because you like trekking\nand October is peak for\nArunachal Pradesh'"]
-
-    style SC fill:#8B5CF6,color:#fff
-    style SLATE fill:#6366F1,color:#fff
-```
-
-No live API call at this stage — runs entirely on static metadata in the backend.
-
----
-
-### Feature 5 — ✈️🚂 Travel Agent (Flights + Trains, Parallel)
-
-Searches flights and trains as genuine alternatives under the same budget.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1E293B', 'primaryTextColor': '#F1F5F9', 'lineColor': '#3B82F6'}}}%%
-graph TD
-    D["Destination locked"] --> TA["Travel Agent"]
-
-    TA --> FL["✈️ Flight Search\nAviationstack API\ndep_iata → arr_iata\ncarrier · duration · stops · price"]
-    TA --> TR["🚂 Train Search\nIndian Rail API (RapidAPI)\nRajdhani · Shatabdi · Express\n3A/2A/SL classes · INR price"]
-
-    FL --> C1["Candidate T1:\nIndiGo DEL→GOI\n₹6,200 · 2h20m · Direct"]
-    TR --> C2["Candidate T2:\nGoa Express 10103\nNDLS→MAO · 3A · ₹1,450 · Overnight"]
-
-    C1 --> OPT["Budget Optimizer\n— picks across both —"]
-    C2 --> OPT
-
-    style FL fill:#3B82F6,color:#fff
-    style TR fill:#10B981,color:#fff
-    style OPT fill:#6366F1,color:#fff
-```
-
-Each candidate carries `source_reference` + `expires_at` — stale candidates are excluded at booking time.
-
----
-
-### Feature 6 — 🏨 Hotel Agent
-
-Returns 5 candidates across budget tiers for any supported destination.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F59E0B', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-flowchart LR
-    LOC["Destination\nlat/lon"] --> OTM["OpenTripMap API\nradius=5000m\nkinds=accomodations\n10k calls/day free"]
-    LOC --> OSM["OSM Overpass API\ntourism=hotel\nFallback when < 3 results"]
-
-    OTM --> TIER["Price Tier Assignment\nfrom category + destination profile"]
-    OSM --> TIER
-
-    TIER --> OUT["5 Candidates:\n1 budget · 2 standard · 2 premium\nname · rating · price_total_inr · cancellation"]
-
-    style OTM fill:#F59E0B,color:#fff
-    style OSM fill:#94A3B8,color:#fff
-    style OUT fill:#10B981,color:#fff
-```
-
----
-
-### Feature 7 — 🧗 Activity Agent (Season-Aware)
-
-Static catalog of ~120 curated Indian experiences. Filtered by region, month, difficulty, price, and user interests.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#10B981', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-graph TD
-    MONTH["Travel month\n+ user interests\n+ remaining budget"] --> FILTER
-
-    subgraph FILTER ["Filtering Logic"]
-        F1["region match"]
-        F2["season_months includes travel month"]
-        F3["price × travellers ≤ remaining budget"]
-        F4["category ∩ user interests"]
-    end
-
-    FILTER --> CATALOG["~120 Activity Catalog\nRishikesh Rafting · Bir-Billing Paragliding\nKedarkantha Trek · Rann Utsav\nZiro Music Festival · Hampi Bouldering\nDzukou Valley Trek · Havelock Scuba..."]
-    CATALOG --> FEATURED["Featured Rotation\nchanges automatically by month"]
-
-    style FILTER fill:#10B981,color:#fff
-    style FEATURED fill:#6366F1,color:#fff
-```
-
----
-
-### Feature 8 — 💸 Trip Expense Estimator
-
-Estimates food + local transport per destination, clearly labeled as estimates — never guaranteed costs.
-
-| Destination | Food/day | Local Transport/day | Profile |
-|---|---|---|---|
-| Goa | ₹800 | ₹400 | standard |
-| Ladakh | ₹600 | ₹600 | standard |
-| Kerala | ₹500 | ₹300 | standard |
-| Rajasthan | ₹400 | ₹250 | budget |
-| Spiti | ₹450 | ₹500 | budget |
-| Andaman | ₹700 | ₹350 | standard |
-
-Output always shows `~₹7,000 estimated for food (standard profile) — not charged by us`.
-
----
-
-### Feature 9 — ⚖️ Budget Optimizer
-
-Combines all candidates under one total budget. Ranks 3–5 feasible combinations with distinct plan labels. Two soft scoring signals added:
-
-- **Sustainability score (0–1):** Low-footfall + low-fragility destinations score higher.
-- **Crowd score (0–1):** Off-peak month preference.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#8B5CF6', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-graph LR
-    IN["Travel candidates T1…Tn\nHotel candidates H1…Hn\nActivities A1…An\nExpense estimates"] --> OPT["Budget Optimizer\n1 shared wallet\nEnumerate feasible combos"]
-
-    OPT --> P1["🏆 Best Value\nLowest total, all constraints met"]
-    OPT --> P2["⭐ Best Experience\nHighest hotel rating + activity match"]
-    OPT --> P3["🌿 Sustainable Choice\nLow footfall · eco-friendly"]
-    OPT --> P4["🗺️ Offbeat Pick\n≥ 1 long-tail destination activity"]
-    OPT --> P5["🚀 Better Travel\nShortest flight / best train class"]
-
-    style OPT fill:#8B5CF6,color:#fff
-```
-
----
-
-### Feature 10 — 📅 Day-by-Day Itinerary Generator
-
-After plan selection, Gemini generates a real time-slotted itinerary — not just "Plan B: T2 + H3 + A3".
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#6366F1', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-sequenceDiagram
-    participant U as User
-    participant O as Orchestrator
-    participant G as Gemini 2.0 Flash
-    participant DB as Supabase
-
-    U->>O: "Plan B select karo"
-    O->>G: Locked travel + hotel + activities + RAG context + trip params
-    G-->>O: Structured JSON — day-by-day slots
-    O->>DB: Store itinerary
-    O-->>U: Day-by-day timeline UI (< 10 seconds)
-
-    U->>O: "Day 3 mein kuch aur add karo"
-    O->>G: Only Day 3 context
-    G-->>O: Updated Day 3 slots only
-    O-->>U: Day 3 updated (rest unchanged)
-```
-
-Each day slot: `time · type (travel/checkin/explore/food) · description · estimated_spend_today_inr`.
-
----
-
-### Feature 11 — 🌤️ Weather Tool
-
-Real-time 7-day forecasts via Open-Meteo (free, no API key). Used both for direct user queries and passively by the Destination Agent to validate static season tags.
-
-```
-GET https://api.open-meteo.com/v1/forecast
-  ?latitude=10.05&longitude=77.06
-  &daily=precipitation_sum,temperature_2m_max,temperature_2m_min
-  &timezone=Asia/Kolkata&forecast_days=7
-```
-
-Gemini summarises the raw data into plain language:
-> *"Munnar ke liye agle hafte mein halki baarish ki sambhavana hai — raincoat saath rakhein."*
-
----
-
-### Feature 12 — 💾 Trip Memory (Cross-Session)
-
-On every new session, the Orchestrator injects the last 3 trip summaries + preference profile as a system prompt prefix (< 500 tokens). In-progress trips resume without re-explaining.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#3B82F6', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-sequenceDiagram
-    participant U as User (new session)
-    participant O as Orchestrator
-    participant SB as Supabase
-
-    U->>O: Login (Clerk user ID)
-    O->>SB: Query user_trip_memory (last 3 trips + preference profile)
-    SB-->>O: "Rajasthan Oct 2025, ₹35k, heritage+food. Coorg Feb 2026, nature."
-    O->>O: Inject as system prompt prefix
-    U->>O: "Mujhe ek trip plan karo"
-    O-->>U: Recommendations already filtered by known preferences
-```
-
----
-
-### Feature 13 — 💳 Booking Service
-
-Revalidates price and availability before any payment. Shows changes > ₹200 to the user for re-confirmation.
-
-```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#10B981', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
 flowchart TD
-    SEL["User confirms plan"] --> RV1["Re-query flight/train API\nwith source_reference"]
-    RV1 --> RV2["Re-query hotel API\nfor current availability"]
-
-    RV2 --> CHK{Price changed\n> ₹200 or sold out?}
-
-    CHK -->|Yes| PAUSE["Pause. Show updated total.\nRequire re-confirmation."]
-    PAUSE -->|User re-confirms| PAY
-    PAUSE -->|User declines| RE["Re-offer optimizer\nwith fresh candidates"]
-
-    CHK -->|No| PAY["Razorpay Checkout\nor UPI QR for IRCTC trains"]
-    PAY --> CONF["Write to bookings table\nStore confirmation reference\nActivate Post-Booking Companion"]
-
-    style PAY fill:#10B981,color:#fff
-    style PAUSE fill:#F59E0B,color:#fff
-    style RE fill:#6366F1,color:#fff
+    P["Place picked in street view"] --> A{"Curated tour<br/>within 4 km?"}
+    A -- yes --> T["Open the tour<br/>(auto-advances every 16 s)"]
+    A -- no --> B{"Commons 2:1 sphere<br/>within 10 km?"}
+    B -- yes --> S["Open the 360° (4096 px)"]
+    B -- no --> C{"Commons sphere named<br/>after the place?"}
+    C -- yes --> S
+    C -- no --> D{"Nearest curated tour<br/>within 60 km?"}
+    D -- yes --> N["Open it, labelled<br/>'Nearest 360° tour · X km away'"]
+    D -- no --> F["Wikipedia lead photo,<br/>clearly labelled 'Photo'"]
 ```
 
+- **VR tours**: 31 tours / 108 viewpoints from Wikimedia Commons, bundled with the site (`frontend/src/data/vrTours.json`), so the page works even when the API is asleep. Search by name, region or alias; no match offers "Walk the streets of X".
+- **Street view**: full-screen keyless Google embed with our own top bar.
+- **Orbital view**: live satellite embed plus a jump to Google Earth 3D.
+- Compass loader with real download progress; every image credited.
+</details>
+
+<details>
+<summary><b>🗺️ Local insights</b></summary>
+
+- Leaflet dark map; 12 Overpass categories (food, ATMs, hospitals, fuel, temples…), mirrored endpoints, rate-limited.
+- Layers from `GET /api/v2/guide/map-points`: hidden gems, VR tours and curated destinations (187 points), clustered.
+- Multi-stop routes with OSRM (reorder stops, step-by-step text, open in Google Maps).
+</details>
+
+<details>
+<summary><b>🎒 Trip checklist</b></summary>
+
+- Rules engine (`frontend/src/lib/checklist.js`): base → trip type → terrain (altitude, beach, desert…) → season → travellers, deduplicated.
+- Pulls live "before you go" notes from the `trip_checklist` tool (elevation, month, state).
+- Priorities, quantities, weights (total kg), search, templates, WhatsApp copy, print/PDF, "store in vault".
+</details>
+
+<details>
+<summary><b>💎 Hidden gems · 🛡️ Safety · 📖 Safarnama · 🔐 Vault · 🚆 IRCTC</b></summary>
+
+- **Hidden gems**: 135 curated plus community-shared places; helpful votes, reports, photos through the backend.
+- **Safety & SOS**: national and state emergency numbers, a destination safety brief, community safety reviews.
+- **Safarnama**: upload photos and notes; Safar composes a shareable diary (`/api/v2/diary`).
+- **Vault**: trip documents (tickets, IDs) with chunked text for Q&A (`trip_documents`, `trip_document_chunks`).
+- **Rail**: PNR, live running status, schedules, seat availability and fares, all as voice/chat tools.
+</details>
+
+<details>
+<summary><b>📚 RAG knowledge layer</b></summary>
+
+`knowledge_chunks.json` + `embeddings.npy` (sentence-transformers) for grounded destination Q&A; Tavily web search when the corpus has no answer; Wikivoyage / Wikipedia providers for city guides.
+</details>
+
 ---
 
-### Feature 14 — 🔄 Replan Logic
+## 🗄 Data & storage
 
-Surgical reruns — never full recompute on a partial change.
-
-| User says | What reruns |
-|---|---|
-| "Hotel change karo" | Hotel Agent → Optimizer |
-| "Doosri flight dikhao" | Travel Agent (flights only) → Optimizer |
-| "Train options dikhao" | Travel Agent (trains only) → Optimizer |
-| "Budget ₹45k kar do" | Optimizer only |
-| "Kuch aur activity add karo" | Activity Agent → Optimizer |
-| "Sab kuch badlo" | All Agents → Estimator → Optimizer |
-
-Old candidates are marked `superseded_at` — never deleted. Full history preserved.
-
----
-
-### Feature 15 — 🎒 Post-Booking Companion
+### Supabase (Postgres)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F59E0B', 'primaryTextColor': '#fff', 'lineColor': '#94A3B8'}}}%%
-graph TD
-    BOOK["Booking confirmed"] --> PC["Post-Booking Companion"]
-
-    PC --> CL["15a. Smart Packing Checklist\nGemini → destination + season + trip type + duration\nStored in trip_checklists (Supabase)\nUser checks items off in UI"]
-    PC --> DV["15b. Document Vault\nBooking PDFs auto-saved to Cloudinary\nManual upload: visa · ID · travel insurance\n'Mera booking confirmation dikhao' — works"]
-    PC --> FT["15c. Live Flight Tracker\nOpenSky Network API (free, no key)\nFlight status: on-time · delayed · landed\nBrowser push notification on status change"]
-
-    style CL fill:#10B981,color:#fff
-    style DV fill:#3B82F6,color:#fff
-    style FT fill:#8B5CF6,color:#fff
+erDiagram
+    users ||--o{ trips : owns
+    users ||--o| user_trip_memory : remembers
+    users ||--o{ agent_threads : chats
+    agent_threads ||--o{ agent_messages : contains
+    trips ||--o{ conversations : has
+    trips ||--o| trip_requirements : "parsed into"
+    trips ||--o{ trip_candidates : gathers
+    trips ||--o{ trip_cost_estimates : estimates
+    trips ||--o{ trip_plans : ranks
+    trips ||--o| selected_plans : picks
+    trips ||--o{ bookings : books
+    trips ||--o{ trip_itineraries : schedules
+    trips ||--o{ trip_checklists : packs
+    trips ||--o{ trip_documents : stores
+    trip_documents ||--o{ trip_document_chunks : "split into"
+    users ||--o{ hidden_gems : shares
+    users ||--o{ safety_reviews : writes
+    users ||--o{ travel_diaries : keeps
 ```
 
----
+The full schema is in [`backend/db/setup_all.sql`](backend/db/setup_all.sql) (and `full_schema.sql`).
 
-## 🆓 Free API Stack
+### Curated data shipped with the backend (`backend/data/`)
 
-All APIs are confirmed free-tier. No paid contracts.
-
-| Need | Service | Free Tier | Notes |
-|---|---|---|---|
-| LLM / Agents | **Google Gemini 2.0 Flash** | Generous free tier | All agent reasoning |
-| LLM fallback | **Groq (Llama 3.x)** | Free, very fast | Cheap tool-calling loops |
-| Flight search | **Aviationstack** | 500 calls/mo | Routes, schedules, carriers |
-| Flight fallback | **OpenSky Network** | Free, no key | Live aircraft + route confirmation |
-| Trains | **Indian Rail API (RapidAPI)** | Free tier | PNR, trains between stations |
-| Hotels | **OpenTripMap** | 10k calls/day free | POI + stay data |
-| Hotels fallback | **OSM Overpass API** | Free, no key | Accommodation POIs |
-| Maps / routing | **OSM + OSRM + Nominatim** | Free, no key | Already integrated |
-| Geocoding | **Photon** | Free, no key | Already integrated |
-| Weather | **Open-Meteo** | Free, no key | 7-day forecast |
-| Voice STT | **Bhashini ASR** | Free (Govt. of India) | 22 Indian languages |
-| Voice STT fallback | **Web Speech API** | Free, in-browser | Zero-dependency fallback |
-| Voice TTS | **Bhashini TTS** | Free | Same service |
-| Voice TTS fallback | **Web speechSynthesis** | Free, in-browser | Browser-native |
-| Embeddings | **HuggingFace Inference API** | Free tier | Multilingual sentence-transformers |
-| Web search | **Tavily** | 1,000 calls/mo free | RAG fallback for live data |
-| Media | **Cloudinary** | Free tier | Document vault PDFs |
-| Database | **Supabase** | Free tier | PostgreSQL + Realtime + Storage |
-| Auth | **Clerk** | Free tier | User sessions |
-| Frontend | **Vercel** | Free tier | Auto-deploy from GitHub |
-| Backend | **Render** | Free tier | FastAPI agent backend |
+| File | Contents |
+|---|---|
+| `destinations.json`, `destination_metadata.json` | ~65 Indian destinations: season months, peak months, footfall, tags |
+| `activities.json` | Season-aware activity catalog |
+| `cost_profiles.json`, `destination_cost_profiles.json`, `flight_price_bands.json` | Food, local transport and fare bands |
+| `hidden_gems.json`, `community_gems_seed.json`, `safarx_gems.json` | Hidden gems with sources |
+| `vr_tours.json`, `panorama_scenes.json`, `panoramas_verified.json` | Hand-verified 360° tours and scenes |
+| `stations.json` | Indian railway stations |
+| `culture.json` | Local culture and phrasebook data |
+| `knowledge_chunks.json`, `chunk_ids.json`, `embeddings.npy` | RAG corpus and vectors |
 
 ---
 
-## 🗄️ Database Schema
+## 📡 API reference
 
-```sql
--- Users (Clerk ID as primary key)
-CREATE TABLE users (
-  id text PRIMARY KEY,
-  preference_profile jsonb,
-  created_at timestamptz DEFAULT now()
-);
+| Area | Method & path | Purpose |
+|---|---|---|
+| Health | `GET /health` | Liveness for Render |
+| **Agent** | `POST /api/v2/agent/chat` | Chat with Safar (streamed tool steps, cards, answer) |
+| | `WS /api/v2/agent/live` | Live voice (Gemini Live proxy) |
+| | `GET/PATCH/DELETE /api/v2/agent/threads[/{id}]`, `POST /threads/claim` | Saved conversations; claim guest threads after sign-in |
+| **Tools & guide** | `GET /api/v2/guide/tools` · `POST /api/v2/guide/tools/{name}` | List / run any registry tool over HTTP |
+| | `GET /api/v2/guide/tours` · `GET /api/v2/guide/tours/{id}` | VR tour list / one tour scene |
+| | `GET /api/v2/guide/map-points` | Gems + tours + destinations for the map |
+| **Live places** | `GET /api/v2/live/status · /place · /experiences · /popular` | Live place details and experiences |
+| **Gems** | `GET/POST /api/v2/gems`, `GET /api/v2/gems/{slug}`, `POST /{slug}/helpful · /report` | Hidden gems |
+| **Safety** | `GET /api/v2/safety/numbers · /brief`, `GET/POST /reviews` | Safety & SOS |
+| **Diary** | `POST /api/v2/diary/compose`, `POST /api/v2/diary`, `GET /mine`, `GET /{id}` | Safarnama |
+| **Planning** | `POST /chat` (SSE), `POST /chat/upload` | Trip-planning pipeline |
+| | `/trips`, `/bookings`, `/api/v1/{travel,hotels,activities,expenses,optimizer}` | Agents individually |
+| | `/api/destination-agent/*`, itinerary routes | Destinations and itineraries |
+| **Companion** | `GET /api/trips/{id}/checklist`, `PATCH …/items/{item}`, `GET/POST …/documents`, `GET …/flights/status` | Post-booking help |
+| **Voice fallback** | `WS /api/voice/ws/{session}`, `GET /api/voice/tts` | Whisper ASR + Edge TTS |
+| **360 (legacy)** | `/api/panorama/*` | Scene lookups |
 
--- Core trip record
-CREATE TABLE trips (
-  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id text REFERENCES users(id),
-  source text, destination text,
-  travel_date date, days int, travellers int,
-  total_budget_inr int,
-  status text DEFAULT 'planning', -- planning|review|selected_for_booking|booked
-  created_at timestamptz DEFAULT now(),
-  updated_at timestamptz DEFAULT now()
-);
-
--- Extracted trip requirements from conversation
-CREATE TABLE trip_requirements (
-  trip_id uuid REFERENCES trips(id),
-  interests text[],
-  constraints jsonb,
-  spending_style text, -- budget|standard|premium
-  raw_conversation_summary text
-);
-
--- All curated candidates (flights, trains, hotels, activities)
-CREATE TABLE trip_candidates (
-  id text PRIMARY KEY, -- T1, T2, H1, A1 etc.
-  trip_id uuid REFERENCES trips(id),
-  type text, -- FLIGHT|TRAIN|HOTEL|ACTIVITY
-  provider text,
-  provider_reference text,
-  data_json jsonb,
-  price_inr int,
-  expires_at timestamptz,
-  superseded_at timestamptz -- set on replan, never deleted
-);
-
--- Non-bookable expense estimates
-CREATE TABLE trip_cost_estimates (
-  trip_id uuid REFERENCES trips(id),
-  food_estimate_inr int,
-  local_transport_estimate_inr int,
-  estimation_method text,
-  profile_level text,
-  confidence text
-);
-
--- Ranked optimizer output
-CREATE TABLE trip_plans (
-  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  trip_id uuid REFERENCES trips(id),
-  travel_candidate_id text,
-  hotel_candidate_id text,
-  activity_candidate_ids text[],
-  estimated_total_inr int,
-  label text, -- Best Value|Best Experience|Sustainable Choice|Offbeat Pick|Better Travel
-  sustainability_score float,
-  created_at timestamptz DEFAULT now()
-);
-
--- User's plan selection
-CREATE TABLE selected_plans (
-  trip_id uuid REFERENCES trips(id),
-  plan_id uuid REFERENCES trip_plans(id),
-  selected_at timestamptz DEFAULT now()
-);
-
--- Post-payment bookings
-CREATE TABLE bookings (
-  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  trip_id uuid REFERENCES trips(id),
-  component_type text,
-  provider text,
-  provider_reference text,
-  final_price_inr int,
-  status text,
-  confirmation_reference text,
-  document_url text -- Cloudinary URL
-);
-
--- Cross-session trip memory
-CREATE TABLE user_trip_memory (
-  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id text REFERENCES users(id),
-  trip_summary jsonb,
-  preference_profile jsonb,
-  updated_at timestamptz DEFAULT now()
-);
-
--- Post-booking packing checklists
-CREATE TABLE trip_checklists (
-  trip_id uuid REFERENCES trips(id),
-  items jsonb, -- [{item, category, checked}]
-  generated_at timestamptz DEFAULT now()
-);
-```
+Interactive docs: `http://localhost:8000/docs` when running locally.
 
 ---
 
-## 🚀 Getting Started
+## 🌐 External services
 
-### Prerequisites
+| Need | Service | Key? |
+|---|---|---|
+| Agent reasoning, chat, itinerary | Google Gemini (`google-genai`) | `GEMINI_API_KEY` |
+| Live voice | Gemini Live | same key |
+| Fast JSON NLU, Whisper ASR | Groq | `GROQ_API_KEY` |
+| Voice fallback TTS | Edge TTS | none |
+| Flights | Aviationstack · OpenSky | `AVIATIONSTACK_API_KEY` · none |
+| Trains, PNR, live status | Indian Rail / IRCTC on RapidAPI | `RAPIDAPI_KEY` |
+| Stays & POIs | OpenTripMap · OSM Overpass · Geoapify | `OPENTRIPMAP_API_KEY` · none · `GEOAPIFY_KEY` |
+| Geocoding & routing | Photon · Nominatim · OSRM | none |
+| Weather | Open-Meteo | none |
+| Knowledge | Wikipedia · Wikivoyage · Wikimedia Commons · Tavily | none · none · none · `TAVILY_API_KEY` |
+| Experiences (optional) | Viator · Travel Advisor | `VIATOR_API_KEY` · RapidAPI |
+| 360° street imagery | Google public embeds · Mapillary (optional) | none · `MAPILLARY_TOKEN` |
+| Auth | Clerk | publishable key + JWKS |
+| Database & storage | Supabase | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` |
+| Media | Cloudinary | `CLOUDINARY_*` |
+| Payments | Razorpay (test mode) | `RAZORPAY_API_KEY`, `RAZORPAY_API_SECRET` |
 
-- Node.js v18+
-- Python 3.10+
-- A Supabase project
-- A Clerk account
-- API keys: Google Gemini, Aviationstack, OpenTripMap, HuggingFace, Tavily, Cloudinary, Bhashini
+---
 
-### Installation
+## 🚀 Getting started
+
+**Prerequisites:** Node 18+, Python 3.11, a Supabase project, a Clerk app, and at least a Gemini API key. Other keys unlock more tools; without them those tools say so instead of making things up.
 
 ```bash
 # 1. Clone
@@ -681,173 +612,169 @@ cd agent-repo
 # 2. Backend
 cd backend
 python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
-# → Fill in your API keys
+cp .env.example .env              # fill in keys (see below)
 uvicorn main:app --reload --port 8000
 
-# 3. Frontend (new terminal)
+# 3. Database: run backend/db/setup_all.sql in the Supabase SQL editor
+
+# 4. Frontend (new terminal)
 cd frontend
 npm install
-npm run dev
+cp .env.example .env
+npm run dev                       # http://localhost:5173
 ```
 
-### Environment Variables (Backend `.env`)
+### Backend `.env`
 
 ```env
+# core
 GEMINI_API_KEY=
 GROQ_API_KEY=
-AVIATIONSTACK_API_KEY=
-OPENTRIPMAP_API_KEY=
-RAPIDAPI_KEY=               # Indian Rail API
-HUGGINGFACE_API_KEY=
-TAVILY_API_KEY=
-CLOUDINARY_URL=
-BHASHINI_API_KEY=
 SUPABASE_URL=
 SUPABASE_SERVICE_KEY=
-CLERK_SECRET_KEY=
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
+CLERK_PUBLISHABLE_KEY=
+CLERK_JWKS_URL=
+ALLOWED_ORIGINS=http://localhost:5173
+
+# travel & places
+AVIATIONSTACK_API_KEY=
+RAPIDAPI_KEY=
+RAPIDAPI_INDIAN_RAIL_HOST=
+OPENTRIPMAP_API_KEY=
+GEOAPIFY_KEY=
+TAVILY_API_KEY=
+VIATOR_API_KEY=
+MAPILLARY_TOKEN=
+
+# media & payments
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+RAZORPAY_API_KEY=
+RAZORPAY_API_SECRET=
+
+# models & limits (optional)
+GEMINI_CHAT_MODEL=
+GEMINI_LIVE_MODEL=
+GEMINI_LIVE_VOICE=
+FREE_CHAT_SESSIONS=2
+FREE_VOICE_SESSIONS=2
+LIVE_SESSION_LIMIT_S=
 ```
 
-> ⚠️ **Security:** All third-party API calls are proxied through the Render backend. No API key is ever exposed in the client bundle.
+### Frontend `.env`
 
----
-
-## 📂 Repository Structure
-
-```
-agent-repo/
-├── backend/
-│   ├── main.py                    # FastAPI entry point, SSE streaming
-│   ├── agents/
-│   │   ├── orchestrator.py        # Intent parsing, state machine, memory inject
-│   │   ├── destination_agent.py   # Hybrid scorer, novelty bonus
-│   │   ├── travel_agent.py        # Flights (Aviationstack) + Trains (Indian Rail)
-│   │   ├── hotel_agent.py         # OpenTripMap + OSM Overpass
-│   │   ├── activity_agent.py      # Static catalog, season filter
-│   │   ├── expense_estimator.py   # Food + local transport profiles
-│   │   ├── budget_optimizer.py    # Enumeration, sustainability scoring
-│   │   ├── itinerary_generator.py # Day-by-day via Gemini
-│   │   └── booking_service.py     # Revalidate → Razorpay → confirm
-│   ├── services/
-│   │   ├── rag_service.py         # HuggingFace embeddings, cosine search, Tavily fallback
-│   │   ├── weather_service.py     # Open-Meteo integration
-│   │   ├── memory_service.py      # Supabase trip memory read/write
-│   │   └── companion_service.py   # Checklist, document vault, flight tracker
-│   ├── data/
-│   │   ├── destinations.json      # ~65 destination metadata entries
-│   │   ├── activities.json        # ~120 activity catalog entries
-│   │   └── cost_profiles.json     # Food + transport estimates per destination
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/
-│   │   ├── services/
-│   │   │   └── voiceService.js    # listen() · speak() · detectLanguage() · cancel()
-│   │   ├── hooks/
-│   │   │   └── useSSE.js          # Real-time SSE streaming from backend
-│   │   ├── components/
-│   │   │   ├── ChatComposer.jsx   # Mic button, waveform, text input
-│   │   │   ├── FlightCard.jsx     # Interactive flight candidate card
-│   │   │   ├── TrainCard.jsx      # Interactive train candidate card
-│   │   │   ├── HotelCard.jsx      # Interactive hotel candidate card
-│   │   │   ├── ActivityCard.jsx   # Activity candidate card
-│   │   │   ├── PlanCard.jsx       # Ranked plan card (Best Value, etc.)
-│   │   │   ├── ItineraryTimeline.jsx  # Day-by-day trip view
-│   │   │   ├── PackingChecklist.jsx   # Post-booking checklist
-│   │   │   ├── DocumentVault.jsx      # PDF upload + Cloudinary display
-│   │   │   └── FlightTracker.jsx      # Live OpenSky status
-│   │   └── App.jsx
-│   └── package.json
-│
-└── scripts/
-    ├── seed_destinations.py       # Populate destination metadata
-    ├── seed_activities.py         # Populate activity catalog
-    └── embed_knowledge_base.py    # Embed RAG corpus → vectors JSON
+```env
+VITE_API_URL=http://localhost:8000
+VITE_WS_URL=ws://localhost:8000
+VITE_CLERK_PUBLISHABLE_KEY=
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_MAPILLARY_TOKEN=
 ```
 
 ---
 
-## 🏗️ Build Order
+## 🧪 Testing
 
-Build strictly in this sequence — each phase is testable before the next begins:
+```bash
+cd backend && python -m pytest -q     # agents, tools, routers, map points
+cd frontend && npx vite build         # production build check
+```
 
-| Phase | What to build | Test signal |
-|---|---|---|
-| 1 | Supabase schema + Render FastAPI skeleton | Schema migrations applied, `/health` live |
-| 2 | Orchestrator + Hinglish NLU (text only) | 10 test queries parse correctly |
-| 3 | Destination metadata + scoring function | Shortlist in < 200ms, explains each pick |
-| 4 | Travel Agent — trains (Indian Rail API) | Train candidates for Delhi→Goa |
-| 5 | Travel Agent — flights (Aviationstack) | Flight candidates for same route |
-| 6 | Hotel Agent (OpenTripMap + OSM) | 5 candidates across 2 price tiers |
-| 7 | Activity Agent (static catalog) | Season-filtered activities for October Kerala |
-| 8 | Expense Estimator | Cost profiles for 10 destinations |
-| 9 | Budget Optimizer | 3 ranked plans for a test trip |
-| 10 | RAG knowledge layer | "Is October good for Spiti?" answered correctly |
-| 11 | Itinerary Generator | Day-by-day plan from selected plan in < 10s |
-| 12 | Weather Tool | Hindi weather summary for any Indian city |
-| 13 | Voice input (Bhashini ASR + Web Speech fallback) | Hindi query processed end-to-end |
-| 14 | Voice output (Bhashini TTS) | Reply spoken back in user's language |
-| 15 | Trip Memory (Supabase) | Second session resumes without re-explaining |
-| 16 | Booking Service (Razorpay + revalidation) | Test booking completes with confirmation |
-| 17 | Post-booking companion (checklist + tracker) | Checklist generated, flight status shown |
-| 18 | Replan logic | "Change hotel" does not re-call flight API |
-| 19 | Polish, error states, demo rehearsal | All acceptance criteria pass |
-
----
-
-## 🌍 Real Problems This Solves
-
-| Problem | How Safar fixes it |
-|---|---|
-| **Language barrier in digital travel** | Most platforms are English-only. Safar works in Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi — entirely by voice. |
-| **Price opacity + hidden costs** | Shared-wallet model with transparent "booked vs estimated" breakdown. No ₹5k flight becoming a ₹40k trip surprise. |
-| **Overtourism at popular sites** | ≥20% of every recommendation slate is a lesser-known destination. Sustainable Choice plan actively routes demand away from Goa/Jaipur. |
-| **Train vs flight blind spot** | Indian trains carry 8 billion passengers/year. No major travel AI treats them as genuine alternatives. Safar does. |
-| **Cold-start uselessness** | Content + seasonality scorer makes useful first recommendations without any prior user data. |
-| **Post-booking abandonment** | Packing checklist, document vault, and live flight tracker extend the agent's value through the trip itself. |
-
----
-
-## ✅ Full Acceptance Criteria
-
-- [ ] `"मुझे अक्टूबर में पाँच दिन केरल जाना है ₹30,000 में"` → real day-by-day itinerary, train + hotel + activities, spoken back in Hindi
-- [ ] `"Goa trip plan karo, 4 din, 2 log, 25k budget"` parses correctly → 3 ranked plans
-- [ ] Train options shown for Delhi–Goa, Delhi–Jaipur, Mumbai–Goa
-- [ ] Weather query answered in plain Hindi with packing advice (jacket / umbrella / sunscreen)
-- [ ] "Hotel change karo" does not re-call the flight API
-- [ ] ≥ 1 of every 5 destination recommendations is a lesser-known destination
-- [ ] Every recommendation includes a plain-language explanation
-- [ ] Voice input works in Chrome via Bhashini; falls back to Web Speech elsewhere
-- [ ] Bhashini unreachable → silent fallback, no error shown to user
-- [ ] Booking revalidates price before charging; price change > ₹200 shown to user
-- [ ] Second session resumes trip without re-explaining from scratch
-- [ ] No API key exposed in the client bundle — all third-party calls proxied via Render backend
-- [ ] Packing checklist generated within 5 seconds of booking confirmation
-- [ ] Itinerary generated within 10 seconds of plan selection
+The backend suite has 20 test modules (115 tests) covering the agents, the tool registry, guest quotas, threads, gems, safety, diary and the map endpoint.
 
 ---
 
 ## 📦 Deployment
 
-| Layer | Service | Notes |
+```mermaid
+flowchart LR
+    Dev["git push → main"] --> GH[(GitHub<br/>divyanshux-tech/agent-repo)]
+    GH -- "auto-deploy<br/>root: frontend" --> V["▲ Vercel<br/>React static build"]
+    GH -- "render.yaml blueprint<br/>root: backend" --> R["Render web service<br/>nura-backend · Singapore<br/>uvicorn main:app"]
+    V -- "VITE_API_URL / VITE_WS_URL" --> R
+    R --> SB[("Supabase")]
+    R --> EXT["External APIs"]
+    V --> CK["Clerk"]
+    R --> CK
+```
+
+| Layer | Where | Notes |
 |---|---|---|
-| Frontend | **Vercel** | Free tier, auto-deploy from GitHub |
-| Agent backend | **Render** | Free tier — spins down after 15min inactivity, ~30s cold start (acceptable for demo) |
-| Database | **Supabase** | PostgreSQL + Realtime + Storage |
-| Media / PDFs | **Cloudinary** | Document vault |
-| Auth | **Clerk** | User sessions |
+| Frontend | Vercel | Root directory `frontend`, env vars `VITE_*` |
+| Backend | Render (`render.yaml`) | Free plan sleeps after ~15 min idle (first request ~1 min); health check `/health`; auto-deploys on push to `main` |
+| Database | Supabase | Run `backend/db/setup_all.sql` once |
+| Media | Cloudinary / Supabase Storage | Gem and diary photos, vault documents |
+| Auth | Clerk | Same publishable key on Vercel and Render |
+
+---
+
+## 📂 Repository structure
+
+```
+agent-repo/
+├── backend/
+│   ├── main.py                      # FastAPI app, CORS, router mounting, /health
+│   ├── agents/                      # Trip pipeline specialists
+│   │   ├── orchestrator.py          #   intent, slots, state, agent fan-out
+│   │   ├── travel.py                #   flights (Aviationstack) + trains (Indian Rail)
+│   │   ├── hotel_agent.py           #   OpenTripMap → OSM Overpass
+│   │   ├── activity_agent.py        #   season-aware catalog
+│   │   ├── expense.py               #   food + local transport
+│   │   ├── budget_optimizer.py      #   one-wallet ranking, sustainability, crowd score
+│   │   └── itinerary.py             #   day-by-day plans
+│   ├── routers/                     # agent, guide, live, gems, safety, diary, chat, voice,
+│   │                                # trips, bookings, companion, travel, hotels, …
+│   ├── services/
+│   │   ├── agent/                   # chat_agent.py, live_gateway.py, persona.py
+│   │   ├── tools/                   # registry.py + 50 tools by group
+│   │   ├── providers/               # osm, geo, routing, weather, wikivoyage, wikiplaces,
+│   │   │                            # panorama, tours, gems, safety, viator, travel_advisor…
+│   │   ├── conversation/            # NLU schema, clarification, state updater
+│   │   ├── voice/                   # Whisper/Edge fallback gateway, Gemini Live gateway
+│   │   ├── rag_service.py · llm_cache.py · llm_provider.py · irctc.py · …
+│   ├── data/                        # curated JSON + embeddings (see Data & storage)
+│   ├── db/setup_all.sql             # Supabase schema
+│   ├── tests/                       # pytest suite
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                  # routes
+│   │   ├── pages/                   # Landing, Chat, Voice, Itinerary, Vault, Auth
+│   │   │   ├── site/                # PlanTrip, Tours360, LocalInsights, Checklist, Safety,
+│   │   │   │                        # Safarnama, Destinations, Guide, VoiceAgent, Features
+│   │   │   ├── explore/             # Things to do: home, state, destination, attraction
+│   │   │   └── gems/                # Hidden gems, gem page, share a gem
+│   │   ├── components/              # site menu, explore UI, result cards, panorama viewer,
+│   │   │                            # compass loader, maps, voice UI
+│   │   ├── lib/                     # api, live voice, streetview, localmap, checklist,
+│   │   │                            # gems, safety, diary, vault, identity, viewControl
+│   │   └── data/                    # vrTours.json, photo catalog
+│   ├── scripts/build-india-photos.mjs
+│   └── package.json
+├── docs/ · ARCHITECTURE.md · BACKEND.md · AGENTS.md · implementation.md
+└── render.yaml                      # Render blueprint for the backend
+```
+
+---
+
+## 🔒 Security & privacy
+
+- All third-party keys stay on the backend; the browser only calls our API (plus keyless public tiles and embeds).
+- Signed-in users are verified with Clerk JWTs (JWKS). Guests get a device id and a small free quota (`FREE_CHAT_SESSIONS`, `FREE_VOICE_SESSIONS`); their threads can be claimed after sign-in.
+- The live voice proxy only fetches on-screen images from allowlisted hosts.
+- Secrets are never committed: use `.env` locally and `sync: false` env vars on Render.
+- Every card shows its source (`attribution`); Safar does not invent prices, safety scores or phone numbers.
 
 ---
 
 <div align="center">
 
-**Built for academic demonstration.**
-All APIs are confirmed free-tier. No paid contracts.
+**Safar — Plan Through Us**
 
-*Built by Dhruv and divyanshu · B.Tech CSE 2023–2027*
+*Built by Dhruv and Divyanshu · B.Tech CSE 2023–2027*
 
 </div>
