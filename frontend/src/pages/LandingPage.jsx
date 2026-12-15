@@ -21,6 +21,7 @@ const EASE = [0.2, 0.8, 0.2, 1];
 const SUGGESTIONS = ['Mujhe Kalpa dekhna hai', '5 days in Kerala under ₹30k', 'Best time to visit Spiti?'];
 
 const NAV = [
+  { href: '/things-to-do', label: 'Things to do' },
   { href: '#guide', label: '360° guide' },
   { href: '#destinations', label: 'Destinations' },
   { href: '#voice', label: 'Voice' },

@@ -4,7 +4,7 @@ import {
   ShieldCheck, Phone, Wallet, Plane, TrainFront, ExternalLink, Orbit, Thermometer, Droplets,
   Wind, Clock, Users, Ticket, Maximize2, Backpack, Compass, Mountain, TrainFront as Station,
   Download, Languages, Volume2, Car, Map as MapIcon, PartyPopper, UtensilsCrossed, Music, ListChecks,
-  BellRing, Sunrise, Sunset, AlertTriangle, CheckSquare, Square, Lock, Info,
+  BellRing, Sunrise, Sunset, AlertTriangle, CheckSquare, Square, Lock, Info, Star,
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { downloadItineraryPdf, openPlanPage, tripOf } from './ItineraryPlan';
@@ -953,6 +953,83 @@ const Story = ({ data }) => {
   );
 };
 
+/* live reviews (Google + Tripadvisor) and bookable experiences (Viator) */
+const Stars = ({ value }) => (
+  <span className="inline-flex items-center gap-0.5 text-brass-300">
+    <Star className="h-3 w-3 fill-current" />
+    <span className="text-[12px] font-medium">{value != null ? Number(value).toFixed(1) : '—'}</span>
+  </span>
+);
+
+const Reviews = ({ data, attribution }) => {
+  const ta = data.tripadvisor;
+  const f = data.open?.facts || {};
+  const photo = data.open?.photos?.[0];
+  const list = (ta?.reviews || []).map((r) => ({ ...r, src: 'Tripadvisor' })).filter((r) => r.text).slice(0, 4);
+  const facts = [
+    f.opening_hours && ['Hours', f.opening_hours], f.fee && ['Entry', f.fee],
+    f.visitors_per_year && ['Visitors / year', f.visitors_per_year.toLocaleString('en-IN')],
+    f.heritage?.length && ['Protected as', f.heritage.join(', ')], f.wheelchair && ['Access', f.wheelchair],
+  ].filter(Boolean);
+  return (
+    <Card icon={Star} title={`Reviews · ${data.name}`}
+      subtitle={data.combined ? `${data.combined.rating} from ${data.combined.count.toLocaleString('en-IN')} ratings` : data.open?.wikipedia?.description || ''}
+      attribution={attribution}>
+      {photo && <img src={photo.src} alt="" loading="lazy" className="mb-3 h-32 w-full rounded-xl object-cover" />}
+      {facts.length > 0 && (
+        <div className="mb-2 divide-y divide-white/[0.05]">
+          {facts.map(([k, v]) => <Row key={k}><span className="text-white/45">{k}</span><span className="text-right">{v}</span></Row>)}
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {ta && (
+          <a href={ta.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] px-3 py-1 text-[11.5px] text-white/70">
+            Tripadvisor <Stars value={ta.rating} /> <span className="text-white/40">({(ta.count || 0).toLocaleString('en-IN')})</span>
+          </a>
+        )}
+      </div>
+      {ta?.ranking && <p className="mt-2 text-[11.5px] text-white/50">{ta.ranking}</p>}
+      <div className="mt-2 divide-y divide-white/[0.05]">
+        {list.map((r, i) => (
+          <div key={i} className="py-2">
+            <div className="flex items-center justify-between gap-2 text-[11.5px] text-white/50">
+              <span>
+                {r.author_url ? <a href={r.author_url} target="_blank" rel="noreferrer" className="hover:underline">{r.author}</a> : r.author}
+                {r.when && ` · ${r.when}`} · {r.src}
+              </span>
+              <Stars value={r.rating} />
+            </div>
+            <p className="mt-1 line-clamp-3 text-[12.5px] leading-snug text-white/75">{r.text}</p>
+          </div>
+        ))}
+      </div>
+      {photo?.credit && <p className="mt-1 text-[10.5px] text-white/30">Photo: {photo.credit}</p>}
+    </Card>
+  );
+};
+
+const Experiences = ({ data, attribution }) => (
+  <Card icon={Ticket} title={`Bookable experiences · ${data.city || ''}`} subtitle={`${data.products?.length || 0} picks`} attribution={attribution}>
+    <div className="divide-y divide-white/[0.05]">
+      {(data.products || []).slice(0, 6).map((p) => (
+        <a key={p.code} href={p.url} target="_blank" rel="noreferrer" className="flex gap-3 py-2">
+          {p.image && <img src={p.image} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg object-cover" />}
+          <div className="min-w-0 flex-1">
+            <div className="line-clamp-2 text-[13px] text-white/90">{p.title}</div>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-white/45">
+              {p.rating != null && <Stars value={p.rating} />}
+              {p.reviews > 0 && <span>({p.reviews.toLocaleString('en-IN')})</span>}
+              {p.duration && <span>{p.duration}</span>}
+              {p.free_cancellation && <Tag tone="teal">Free cancellation</Tag>}
+            </div>
+          </div>
+          {p.price != null && <div className="shrink-0 text-right text-[12.5px] text-brass-200">from<br />{inr(p.price)}</div>}
+        </a>
+      ))}
+    </div>
+  </Card>
+);
+
 /* explore_place / show_panorama return one bundle; show it as separate cards */
 export function expandResult(r) {
   if (!r.data || !['explore_place', 'show_panorama'].includes(r.tool)) return [r];
@@ -1005,6 +1082,8 @@ const RENDERERS = {
   SHOW_FARE: Fare,
   SHOW_STATION_BOARD: StationBoard,
   SHOW_RAIL_LOOKUP: RailLookup,
+  SHOW_REVIEWS: Reviews,
+  SHOW_EXPERIENCES: Experiences,
 };
 
 export function ResultCard({ result, onOpenPanorama, onOpenItinerary }) {

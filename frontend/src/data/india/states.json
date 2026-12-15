@@ -1,0 +1,1018 @@
+[
+  {
+    "slug": "andhra-pradesh",
+    "name": "Andhra Pradesh",
+    "type": "state",
+    "region": "south",
+    "capital": "Amaravati",
+    "tagline": "Temples, Telugu flavours and a long coast",
+    "about": "Andhra Pradesh lies on India's south-east coast along the Bay of Bengal, with one of the longest coastlines of any Indian state. It is home to the Tirumala Venkateswara Temple near Tirupati, one of the most visited pilgrimage sites in the world, and the hill station of Araku Valley near Visakhapatnam. Its cuisine is known for its heat, built on Guntur chillies.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Telugu", "Urdu"],
+    "wiki": "Andhra Pradesh",
+    "festivals": [
+      {"name": "Sankranti", "months": [1], "what": "Three-day harvest festival with rangoli, kites, cockfights in villages and haridasu singers."},
+      {"name": "Ugadi", "months": [3, 4], "what": "Telugu new year; families eat ugadi pachadi, a chutney of six tastes."},
+      {"name": "Tirupati Brahmotsavam", "months": [9, 10], "what": "Nine-day temple festival at Tirumala with grand chariot and vahana processions."}
+    ],
+    "cuisine": [
+      {"dish": "Gongura pachadi", "what": "Tangy sorrel-leaf chutney, the state's signature taste.", "veg": true},
+      {"dish": "Pesarattu", "what": "Green-gram dosa, often with upma inside.", "veg": true},
+      {"dish": "Andhra chicken curry", "what": "Fiery red-chilli curry from Guntur chillies.", "veg": false},
+      {"dish": "Pootharekulu", "what": "Paper-thin rice sheets rolled with sugar and ghee, from Atreyapuram.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Kuchipudi", "kind": "dance", "what": "Classical dance-drama from Kuchipudi village; famous for dancing on a brass plate."},
+      {"name": "Burra Katha", "kind": "theatre", "what": "Storytelling with a tambura and drums."},
+      {"name": "Kalamkari", "kind": "craft", "what": "Hand-painted and block-printed cotton from Srikalahasti and Machilipatnam."},
+      {"name": "Kondapalli toys", "kind": "craft", "what": "Light softwood toys painted in bright colours."}
+    ]
+  },
+  {
+    "slug": "arunachal-pradesh",
+    "name": "Arunachal Pradesh",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Itanagar",
+    "tagline": "Land of the dawn-lit mountains",
+    "about": "Arunachal Pradesh is India's north-easternmost state and its largest in the Northeast, bordering Bhutan, China and Myanmar. It is home to dozens of distinct tribes, the Tawang Monastery, the largest monastery in India, and the Apatani rice valley of Ziro. Indian visitors need an Inner Line Permit to enter.",
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "languages": ["English", "Hindi", "Nyishi", "Adi", "Monpa"],
+    "wiki": "Arunachal Pradesh",
+    "festivals": [
+      {"name": "Losar", "months": [2, 3], "what": "Monpa new year in Tawang with monastery prayers and masked dances."},
+      {"name": "Solung", "months": [9], "what": "Adi harvest festival with Ponung dances in the Siang valley."},
+      {"name": "Ziro Festival of Music", "months": [9], "what": "Outdoor indie music festival in the Apatani rice valley."},
+      {"name": "Torgya", "months": [1], "what": "Tawang Monastery festival of cham mask dances to ward off evil."}
+    ],
+    "cuisine": [
+      {"dish": "Thukpa", "what": "Noodle soup, the warming staple of the Monpa hills.", "veg": false},
+      {"dish": "Pika pila", "what": "Apatani pickle of bamboo shoot, pork fat and chilli.", "veg": false},
+      {"dish": "Apong", "what": "Rice beer brewed at home by many tribes.", "veg": true},
+      {"dish": "Zan", "what": "Millet porridge eaten with vegetables or meat.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Ponung", "kind": "dance", "what": "Adi women's circle dance led by a singer, performed at Solung."},
+      {"name": "Aji Lamu", "kind": "dance", "what": "Monpa masked dance-drama."},
+      {"name": "Monpa paper", "kind": "craft", "what": "Handmade paper from Sukso tree bark, made near Tawang for 1,000 years."}
+    ]
+  },
+  {
+    "slug": "assam",
+    "name": "Assam",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Dispur",
+    "tagline": "Tea gardens, rhinos and the Brahmaputra",
+    "about": "Assam spreads along the Brahmaputra valley and is the gateway to India's Northeast. It produces a large share of India's tea and is home to Kaziranga National Park, a UNESCO World Heritage Site that shelters most of the world's greater one-horned rhinos. Majuli, in the Brahmaputra, is one of the largest river islands in the world.",
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "languages": ["Assamese", "Bengali", "Bodo"],
+    "wiki": "Assam",
+    "festivals": [
+      {"name": "Rongali (Bohag) Bihu", "months": [4], "what": "Assamese new year with Bihu dances, dhol, pepa horns and feasting."},
+      {"name": "Bhogali (Magh) Bihu", "months": [1], "what": "Harvest festival: community feasts and bonfires (meji)."},
+      {"name": "Ambubachi Mela", "months": [6], "what": "Huge gathering of sadhus and pilgrims at Kamakhya Temple, Guwahati."},
+      {"name": "Raas Leela, Majuli", "months": [11], "what": "Satras of Majuli stage Krishna's life with masks and music."}
+    ],
+    "cuisine": [
+      {"dish": "Masor tenga", "what": "Light, sour fish curry with tomato or elephant apple.", "veg": false},
+      {"dish": "Khar", "what": "Alkaline dish made with dried banana-peel ash; a meal starts with it.", "veg": true},
+      {"dish": "Duck with ash gourd", "what": "Rich duck curry, a festive favourite.", "veg": false},
+      {"dish": "Pitha", "what": "Rice cakes, especially at Bihu (til pitha, ghila pitha).", "veg": true}
+    ],
+    "arts": [
+      {"name": "Bihu dance", "kind": "dance", "what": "Joyful folk dance with brisk steps, hand flicks and dhol beats."},
+      {"name": "Sattriya", "kind": "dance", "what": "Classical dance born in the Vaishnav monasteries (satras), e.g. on Majuli."},
+      {"name": "Muga silk", "kind": "craft", "what": "Golden silk found only in Assam; mekhela chador sarees."},
+      {"name": "Majuli masks", "kind": "craft", "what": "Bamboo and clay masks made at Samaguri Satra."}
+    ]
+  },
+  {
+    "slug": "bihar",
+    "name": "Bihar",
+    "type": "state",
+    "region": "east",
+    "capital": "Patna",
+    "tagline": "Where the Buddha found enlightenment",
+    "about": "Bihar, on the Gangetic plain of eastern India, was the heartland of ancient Magadha and the Maurya Empire. Bodh Gaya, where the Buddha attained enlightenment, and the ruins of Nalanda University are both UNESCO World Heritage Sites. The state is also known for Madhubani painting and the Chhath festival.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Urdu", "Maithili", "Bhojpuri"],
+    "wiki": "Bihar",
+    "festivals": [
+      {"name": "Chhath Puja", "months": [10, 11], "what": "Offerings to the setting and rising sun at river ghats; Patna's ghats glow."},
+      {"name": "Sonepur Mela", "months": [11], "what": "Centuries-old fair at the Gandak–Ganga confluence."},
+      {"name": "Buddha Purnima, Bodh Gaya", "months": [4, 5], "what": "Monks from across Asia gather at the Mahabodhi Temple."}
+    ],
+    "cuisine": [
+      {"dish": "Litti chokha", "what": "Sattu-stuffed wheat balls with mashed smoky aubergine and tomato.", "veg": true},
+      {"dish": "Sattu sharbat", "what": "Roasted-gram drink, the summer cooler.", "veg": true},
+      {"dish": "Khaja", "what": "Flaky layered sweet from Silao.", "veg": true},
+      {"dish": "Champaran meat", "what": "Mutton slow-cooked in a sealed clay pot (ahuna).", "veg": false}
+    ],
+    "arts": [
+      {"name": "Jat-Jatin", "kind": "dance", "what": "Mithila folk dance-drama of a separated couple."},
+      {"name": "Madhubani painting", "kind": "craft", "what": "Line-and-colour paintings from Mithila, once done on mud walls."},
+      {"name": "Sikki grass craft", "kind": "craft", "what": "Golden grass woven into boxes and figures."}
+    ]
+  },
+  {
+    "slug": "chhattisgarh",
+    "name": "Chhattisgarh",
+    "type": "state",
+    "region": "central",
+    "capital": "Raipur",
+    "tagline": "Forests, waterfalls and tribal Bastar",
+    "about": "Chhattisgarh, carved out of Madhya Pradesh in 2000, is one of India's most forested states. Its Bastar region is home to Gond and other tribal communities and to the Chitrakote Falls on the Indravati River, often called the widest waterfall in India. The state is rich in tribal crafts such as Dhokra metal casting.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Chhattisgarhi"],
+    "wiki": "Chhattisgarh",
+    "festivals": [
+      {"name": "Bastar Dussehra", "months": [9, 10], "what": "75-day festival, the longest Dussehra, honouring goddess Danteshwari with a giant wooden chariot."},
+      {"name": "Madai", "months": [12, 1, 2, 3], "what": "Travelling tribal fairs across Bastar villages."},
+      {"name": "Hareli", "months": [7, 8], "what": "Farmers' festival worshipping tools and cattle; kids walk on gedi stilts."}
+    ],
+    "cuisine": [
+      {"dish": "Chila", "what": "Rice-flour pancake with chutney.", "veg": true},
+      {"dish": "Fara", "what": "Steamed rice dumplings tempered with mustard and chilli.", "veg": true},
+      {"dish": "Chapda chutney", "what": "Red-ant chutney from Bastar, sour and spicy.", "veg": false},
+      {"dish": "Bafauri", "what": "Steamed chana-dal fritters.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Panthi", "kind": "dance", "what": "Satnami devotional dance that speeds up to acrobatic finales."},
+      {"name": "Pandavani", "kind": "theatre", "what": "Solo Mahabharata storytelling, made famous by Teejan Bai."},
+      {"name": "Dhokra", "kind": "craft", "what": "Lost-wax bronze figures from Bastar."}
+    ]
+  },
+  {
+    "slug": "goa",
+    "name": "Goa",
+    "type": "state",
+    "region": "west",
+    "capital": "Panaji",
+    "tagline": "Beaches, churches and susegad living",
+    "about": "Goa is India's smallest state by area, on the Konkan coast of the Arabian Sea. A Portuguese colony until 1961, it blends Indian and Portuguese heritage, seen in the churches and convents of Old Goa, a UNESCO World Heritage Site. It is best known for its beaches, seafood and relaxed pace of life.",
+    "bestMonths": [11, 12, 1, 2, 3],
+    "languages": ["Konkani", "Marathi", "English"],
+    "wiki": "Goa",
+    "festivals": [
+      {"name": "Goa Carnival", "months": [2, 3], "what": "Four days of floats, music and King Momo parades before Lent."},
+      {"name": "Shigmo", "months": [3], "what": "Hindu spring festival with street parades and folk dances."},
+      {"name": "São João", "months": [6], "what": "Monsoon feast: young men jump into wells and ponds wearing crowns of leaves."},
+      {"name": "Feast of St Francis Xavier", "months": [12], "what": "Pilgrimage to Basilica of Bom Jesus, Old Goa, on 3 December."},
+      {"name": "Christmas & New Year", "months": [12], "what": "Midnight mass, lit churches and beach parties."}
+    ],
+    "cuisine": [
+      {"dish": "Goan fish curry rice", "what": "Coconut-kokum fish curry, the everyday meal.", "veg": false},
+      {"dish": "Pork vindaloo", "what": "Vinegar-and-chilli pork, Portuguese roots.", "veg": false},
+      {"dish": "Xacuti", "what": "Chicken or mushroom in roasted coconut and poppy seed.", "veg": false},
+      {"dish": "Bebinca", "what": "Layered coconut-milk dessert.", "veg": true},
+      {"dish": "Ros omelette", "what": "Street-cart omelette drowned in chicken xacuti gravy.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Fugdi", "kind": "dance", "what": "Women's circle dance during Ganesh Chaturthi and Bhadrapad."},
+      {"name": "Dekhni", "kind": "dance", "what": "Indo-Portuguese dance with Western music and Indian steps."},
+      {"name": "Fado & mando", "kind": "music", "what": "Goan mando love songs, heard at cultural evenings."},
+      {"name": "Azulejos", "kind": "craft", "what": "Hand-painted blue tiles in Portuguese style."}
+    ]
+  },
+  {
+    "slug": "gujarat",
+    "name": "Gujarat",
+    "type": "state",
+    "region": "west",
+    "capital": "Gandhinagar",
+    "tagline": "Lions, salt desert and garba nights",
+    "about": "Gujarat has India's longest coastline and stretches from the White Rann of Kutch to the forests of Gir, the only wild home of the Asiatic lion. Ahmedabad's walled old city was India's first UNESCO World Heritage City, and the state is also home to the Indus Valley site of Dholavira. It is the birthplace of Mahatma Gandhi.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Gujarati", "Hindi"],
+    "wiki": "Gujarat",
+    "festivals": [
+      {"name": "Navratri", "months": [9, 10], "what": "Nine nights of garba and dandiya raas; Ahmedabad and Vadodara dance till late."},
+      {"name": "Uttarayan (International Kite Festival)", "months": [1], "what": "14 January: rooftops fill with kites, especially in Ahmedabad."},
+      {"name": "Rann Utsav", "months": [11, 12, 1, 2], "what": "Tent city and moonlit nights on the White Rann of Kutch."},
+      {"name": "Tarnetar Mela", "months": [8, 9], "what": "Tribal fair near Surendranagar with embroidered umbrellas."}
+    ],
+    "cuisine": [
+      {"dish": "Dhokla & khandvi", "what": "Steamed gram-flour snacks.", "veg": true},
+      {"dish": "Gujarati thali", "what": "Sweet-savoury spread: dal, kadhi, shaak, rotli, farsan.", "veg": true},
+      {"dish": "Undhiyu", "what": "Winter mixed-vegetable casserole, best around Uttarayan.", "veg": true},
+      {"dish": "Fafda-jalebi", "what": "Sunday and Dussehra breakfast.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Garba", "kind": "dance", "what": "Circular dance around a lamp honouring the goddess."},
+      {"name": "Dandiya raas", "kind": "dance", "what": "Pairs strike decorated sticks in rhythm."},
+      {"name": "Patola", "kind": "craft", "what": "Double-ikat silk from Patan, woven for months."},
+      {"name": "Kutch embroidery", "kind": "craft", "what": "Mirror work and bead work from Kutch villages."}
+    ]
+  },
+  {
+    "slug": "haryana",
+    "name": "Haryana",
+    "type": "state",
+    "region": "north",
+    "capital": "Chandigarh",
+    "tagline": "Kurukshetra, crafts fairs and fertile fields",
+    "about": "Haryana surrounds Delhi on three sides and was formed from Punjab in 1966. Kurukshetra, the setting of the Mahabharata war and the Bhagavad Gita, lies here, and the Surajkund Crafts Mela near Faridabad draws artisans from across India each February. Gurugram is one of the country's major business hubs.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Haryanvi", "Punjabi"],
+    "wiki": "Haryana",
+    "festivals": [
+      {"name": "Surajkund Crafts Mela", "months": [2], "what": "Fortnight crafts fair near Faridabad with artisans from all states."},
+      {"name": "Teej", "months": [7, 8], "what": "Monsoon festival with swings, songs and mehendi."},
+      {"name": "Gita Jayanti, Kurukshetra", "months": [11, 12], "what": "International Gita Mahotsav at Brahma Sarovar."}
+    ],
+    "cuisine": [
+      {"dish": "Bajra khichdi", "what": "Pearl-millet khichdi with ghee.", "veg": true},
+      {"dish": "Kadhi pakora", "what": "Yoghurt curry with fritters.", "veg": true},
+      {"dish": "Singri ki sabzi", "what": "Desert beans with dried mango.", "veg": true},
+      {"dish": "Lassi & churma", "what": "Thick lassi and sweet crushed roti with ghee.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Ghoomar (Haryanvi)", "kind": "dance", "what": "Women's swirling folk dance."},
+      {"name": "Saang", "kind": "theatre", "what": "Open-air folk opera."},
+      {"name": "Phulkari", "kind": "craft", "what": "Flower embroidery shared with Punjab."}
+    ]
+  },
+  {
+    "slug": "himachal-pradesh",
+    "name": "Himachal Pradesh",
+    "type": "state",
+    "region": "north",
+    "capital": "Shimla",
+    "tagline": "Snow peaks, valleys and mountain villages",
+    "about": "Himachal Pradesh is a mountain state in the western Himalaya, known for hill stations such as Shimla, Manali and Dharamshala. McLeod Ganj is the seat of the Tibetan government-in-exile and home of the Dalai Lama, and the high-altitude Spiti Valley is dotted with old Buddhist monasteries. The Kalka–Shimla Railway is part of a UNESCO World Heritage Site.",
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "languages": ["Hindi", "Pahari"],
+    "wiki": "Himachal Pradesh",
+    "festivals": [
+      {"name": "Kullu Dussehra", "months": [10], "what": "Week-long gathering of 200+ village deities in Dhalpur Maidan."},
+      {"name": "Losar (Spiti, Lahaul)", "months": [2, 3], "what": "Tibetan new year in the monasteries."},
+      {"name": "Minjar Fair, Chamba", "months": [7, 8], "what": "Week of folk music and processions marking the maize harvest."},
+      {"name": "International Shivratri Fair, Mandi", "months": [2, 3], "what": "Deities carried to Mandi for a week of fairs."}
+    ],
+    "cuisine": [
+      {"dish": "Siddu", "what": "Steamed wheat bun stuffed with poppy-seed or walnut paste, with ghee.", "veg": true},
+      {"dish": "Chha gosht", "what": "Lamb in spiced yoghurt gravy.", "veg": false},
+      {"dish": "Dham", "what": "Festive Kangra meal of rajma, madra and rice on leaf plates.", "veg": true},
+      {"dish": "Thukpa & momos", "what": "Tibetan staples in Dharamshala, Spiti and Kinnaur.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Nati", "kind": "dance", "what": "Slow group dance of the Kullu and Shimla hills (a Guinness record holder)."},
+      {"name": "Kullu shawls", "kind": "craft", "what": "Woollen shawls with geometric borders."},
+      {"name": "Kangra painting", "kind": "craft", "what": "Delicate Pahari miniatures of Krishna legends."}
+    ]
+  },
+  {
+    "slug": "jharkhand",
+    "name": "Jharkhand",
+    "type": "state",
+    "region": "east",
+    "capital": "Ranchi",
+    "tagline": "Forest land of waterfalls and tribes",
+    "about": "Jharkhand, whose name means land of forests, was formed from southern Bihar in 2000. It sits on the Chota Nagpur Plateau and is known for waterfalls around Ranchi such as Hundru and Dassam, and for Betla National Park in Palamu. A large share of its people belong to Adivasi communities such as the Santal, Munda and Oraon.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Santali", "Nagpuri"],
+    "wiki": "Jharkhand",
+    "festivals": [
+      {"name": "Sarhul", "months": [3, 4], "what": "Tribal spring festival worshipping the sal tree."},
+      {"name": "Karma", "months": [8, 9], "what": "Festival of the karam tree with all-night dancing."},
+      {"name": "Sohrai", "months": [10, 11], "what": "Harvest and cattle festival; houses painted with Sohrai art."}
+    ],
+    "cuisine": [
+      {"dish": "Dhuska", "what": "Deep-fried rice and dal bread with potato curry.", "veg": true},
+      {"dish": "Rugra", "what": "Monsoon wild mushroom curry.", "veg": true},
+      {"dish": "Handia", "what": "Rice beer from tribal homes.", "veg": true},
+      {"dish": "Thekua", "what": "Jaggery-wheat cookies made for Chhath.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Chhau (Seraikela)", "kind": "dance", "what": "Masked martial dance of epic stories."},
+      {"name": "Jhumar", "kind": "dance", "what": "Harvest folk dance."},
+      {"name": "Sohrai & Khovar painting", "kind": "craft", "what": "Earth-pigment mural art from Hazaribagh."}
+    ]
+  },
+  {
+    "slug": "karnataka",
+    "name": "Karnataka",
+    "type": "state",
+    "region": "south",
+    "capital": "Bengaluru",
+    "tagline": "Palaces, ruins, coffee hills and coast",
+    "about": "Karnataka spans the Deccan Plateau, the Western Ghats and a stretch of the Arabian Sea coast. It holds the UNESCO-listed ruins of Hampi, capital of the Vijayanagara Empire, the Chalukyan temples of Pattadakal and the royal city of Mysuru. Its coffee-growing hills of Kodagu and Chikkamagaluru and the tech hub of Bengaluru draw very different travellers.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Kannada"],
+    "wiki": "Karnataka",
+    "festivals": [
+      {"name": "Mysuru Dasara", "months": [9, 10], "what": "Ten days; the palace lit with 100,000 bulbs and the Jamboo Savari elephant parade."},
+      {"name": "Hampi Utsav", "months": [1, 2, 3, 11], "what": "Music and dance among the Hampi ruins (dates vary)."},
+      {"name": "Kambala", "months": [11, 12, 1, 2, 3], "what": "Buffalo races in wet paddy fields of coastal Karnataka."},
+      {"name": "Karaga, Bengaluru", "months": [3, 4], "what": "Night procession of the Draupadi shrine through old Bengaluru."}
+    ],
+    "cuisine": [
+      {"dish": "Masala dosa (Bengaluru, Mysuru)", "what": "Crisp dosa with potato palya; try MTR or Vidyarthi Bhavan.", "veg": true},
+      {"dish": "Bisi bele bath", "what": "Rice, dal and vegetables cooked with a spice powder.", "veg": true},
+      {"dish": "Mangalorean fish curry & neer dosa", "what": "Coconut fish curry with lacy rice crêpes.", "veg": false},
+      {"dish": "Coorg pandi curry", "what": "Kodava pork with kachampuli vinegar.", "veg": false},
+      {"dish": "Mysore pak", "what": "Ghee-rich gram-flour sweet.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Yakshagana", "kind": "theatre", "what": "All-night dance-drama with huge headgear, coastal Karnataka."},
+      {"name": "Dollu Kunitha", "kind": "dance", "what": "Powerful drum dance."},
+      {"name": "Mysore silk & Channapatna toys", "kind": "craft", "what": "Silk sarees and lacquered wooden toys."}
+    ]
+  },
+  {
+    "slug": "kerala",
+    "name": "Kerala",
+    "type": "state",
+    "region": "south",
+    "capital": "Thiruvananthapuram",
+    "tagline": "Backwaters, spice hills and Ayurveda",
+    "about": "Kerala is a narrow state between the Arabian Sea and the Western Ghats on India's south-west coast. It is known for the backwaters of Alappuzha and Kumarakom, the tea estates of Munnar, Periyar Tiger Reserve and its Ayurveda traditions. Kochi has been a trading port for centuries, with Chinese fishing nets, a Jewish synagogue and Portuguese and Dutch buildings.",
+    "bestMonths": [9, 10, 11, 12, 1, 2, 3],
+    "languages": ["Malayalam"],
+    "wiki": "Kerala",
+    "festivals": [
+      {"name": "Onam", "months": [8, 9], "what": "Harvest festival: flower carpets, snake-boat races and the Onam sadya feast."},
+      {"name": "Thrissur Pooram", "months": [4, 5], "what": "Caparisoned elephants, umbrella displays and percussion orchestras."},
+      {"name": "Nehru Trophy Boat Race", "months": [8], "what": "Snake-boat race on Punnamada Lake, Alappuzha."},
+      {"name": "Theyyam season", "months": [11, 12, 1, 2, 3, 4], "what": "Ritual dances in north Kerala's village shrines near Kannur."}
+    ],
+    "cuisine": [
+      {"dish": "Sadya", "what": "Banana-leaf feast of 20+ vegetarian dishes.", "veg": true},
+      {"dish": "Appam & stew", "what": "Lacy rice hoppers with coconut-milk stew.", "veg": false},
+      {"dish": "Karimeen pollichathu", "what": "Pearl-spot fish grilled in banana leaf.", "veg": false},
+      {"dish": "Puttu & kadala", "what": "Steamed rice cylinders with black-chickpea curry.", "veg": true},
+      {"dish": "Malabar biryani", "what": "Kaima-rice biryani from Kozhikode and Thalassery.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Kathakali", "kind": "dance", "what": "Dance-drama with green painted faces and epic stories; shows in Kochi most evenings."},
+      {"name": "Mohiniyattam", "kind": "dance", "what": "Graceful classical dance performed by women."},
+      {"name": "Kalaripayattu", "kind": "dance", "what": "Ancient martial art; demonstrations in Kochi, Thekkady, Kovalam."},
+      {"name": "Aranmula kannadi", "kind": "craft", "what": "Metal mirrors made by a secret alloy."}
+    ]
+  },
+  {
+    "slug": "madhya-pradesh",
+    "name": "Madhya Pradesh",
+    "type": "state",
+    "region": "central",
+    "capital": "Bhopal",
+    "tagline": "The heart of India's tigers and temples",
+    "about": "Madhya Pradesh sits at the geographic centre of India and is the country's second-largest state by area. It holds three UNESCO World Heritage Sites: the Khajuraho temples, the Buddhist stupas of Sanchi and the rock shelters of Bhimbetka. Its national parks, including Kanha, Bandhavgarh and Pench, are among the best places in India to see tigers.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi"],
+    "wiki": "Madhya Pradesh",
+    "festivals": [
+      {"name": "Khajuraho Dance Festival", "months": [2], "what": "Classical dance against the lit Khajuraho temples."},
+      {"name": "Bhagoria", "months": [3], "what": "Tribal haat-festival before Holi in Jhabua and Alirajpur."},
+      {"name": "Simhastha Kumbh, Ujjain", "months": [4, 5], "what": "Held every 12 years (next 2028) on the Shipra."},
+      {"name": "Tansen Music Festival, Gwalior", "months": [12], "what": "Hindustani classical concerts at Tansen's tomb."}
+    ],
+    "cuisine": [
+      {"dish": "Poha-jalebi (Indore)", "what": "Breakfast classic; try Sarafa Bazaar's night food street.", "veg": true},
+      {"dish": "Bhutte ka kees", "what": "Grated corn cooked with milk and spices.", "veg": true},
+      {"dish": "Dal bafla", "what": "Baked wheat dumplings with dal and ghee.", "veg": true},
+      {"dish": "Bhopali gosht korma", "what": "Nawabi-style mutton from Bhopal.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Matki", "kind": "dance", "what": "Malwa women's dance balancing earthen pots."},
+      {"name": "Gond painting", "kind": "craft", "what": "Dotted, detailed nature art of the Gond tribe."},
+      {"name": "Chanderi & Maheshwari", "kind": "craft", "what": "Light handwoven silk-cotton sarees."}
+    ]
+  },
+  {
+    "slug": "maharashtra",
+    "name": "Maharashtra",
+    "type": "state",
+    "region": "west",
+    "capital": "Mumbai",
+    "tagline": "Caves, forts and the city of dreams",
+    "about": "Maharashtra stretches from the Konkan coast across the Sahyadri hills to the Deccan Plateau. It is home to the UNESCO-listed Ajanta and Ellora caves, the Elephanta Caves and Mumbai's Victorian Gothic and Art Deco buildings. Mumbai is India's financial capital and the home of the Hindi film industry, and the hills are dotted with forts built by Chhatrapati Shivaji.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Marathi"],
+    "wiki": "Maharashtra",
+    "festivals": [
+      {"name": "Ganesh Chaturthi", "months": [8, 9], "what": "Ten days of pandals and immersion processions; Mumbai and Pune at their loudest."},
+      {"name": "Gudi Padwa", "months": [3, 4], "what": "Marathi new year with gudi flags and processions in Girgaon and Thane."},
+      {"name": "Pandharpur Wari", "months": [6, 7], "what": "Pilgrims walk 250 km to Pandharpur singing abhangs."},
+      {"name": "Ellora-Ajanta Festival", "months": [12, 2, 3], "what": "Music and dance at Aurangabad (dates vary)."}
+    ],
+    "cuisine": [
+      {"dish": "Vada pav", "what": "Mumbai's potato-fritter burger.", "veg": true},
+      {"dish": "Misal pav", "what": "Spicy sprout curry with farsan; Pune and Kolhapur styles.", "veg": true},
+      {"dish": "Puran poli", "what": "Sweet lentil-stuffed flatbread at festivals.", "veg": true},
+      {"dish": "Malvani fish thali", "what": "Kokum-coconut seafood from the Konkan coast.", "veg": false},
+      {"dish": "Kolhapuri tambda-pandhra rassa", "what": "Red and white mutton broths.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Lavani", "kind": "dance", "what": "Fast, powerful dance to the dholki beat."},
+      {"name": "Koli dance", "kind": "dance", "what": "Fisherfolk dance of rowing and waves."},
+      {"name": "Paithani & Warli", "kind": "craft", "what": "Peacock-border silk sarees and white tribal stick-figure paintings."}
+    ]
+  },
+  {
+    "slug": "manipur",
+    "name": "Manipur",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Imphal",
+    "tagline": "Jewel of India's eastern hills",
+    "about": "Manipur is a hill-ringed state in north-east India bordering Myanmar. Loktak Lake, the largest freshwater lake in the Northeast, is known for its floating phumdis and Keibul Lamjao, the world's only floating national park and home of the sangai deer. Manipur gave India the Manipuri classical dance and modern polo.",
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "languages": ["Meitei (Manipuri)", "English"],
+    "wiki": "Manipur",
+    "festivals": [
+      {"name": "Sangai Festival", "months": [11], "what": "State showcase of dance, crafts, polo and food in Imphal."},
+      {"name": "Yaoshang", "months": [3], "what": "Manipuri Holi with Thabal Chongba moonlit folk dancing."},
+      {"name": "Lai Haraoba", "months": [4, 5], "what": "Festival pleasing the umang lai forest deities."}
+    ],
+    "cuisine": [
+      {"dish": "Eromba", "what": "Mashed vegetables with fermented fish (ngari) and chilli.", "veg": false},
+      {"dish": "Chak-hao kheer", "what": "Black-rice pudding.", "veg": true},
+      {"dish": "Singju", "what": "Crunchy salad of greens, lotus stem and roasted chickpea flour.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Manipuri Raas Leela", "kind": "dance", "what": "Classical dance with barrel-shaped skirts and soft, flowing moves."},
+      {"name": "Pung cholom", "kind": "dance", "what": "Acrobatic drum dance."},
+      {"name": "Thang-ta & sagol kangjei", "kind": "dance", "what": "Martial art, and the original polo."}
+    ]
+  },
+  {
+    "slug": "meghalaya",
+    "name": "Meghalaya",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Shillong",
+    "tagline": "The abode of clouds",
+    "about": "Meghalaya, meaning abode of clouds, is a hilly state in north-east India home mainly to the Khasi, Garo and Jaintia peoples. Mawsynram and Cherrapunji (Sohra) are among the wettest places on Earth, and the region is famous for its living root bridges and limestone caves. Shillong, the capital, is known for its music scene.",
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "languages": ["Khasi", "Garo", "English"],
+    "wiki": "Meghalaya",
+    "festivals": [
+      {"name": "Wangala", "months": [11], "what": "Garo '100 drums' harvest festival near Tura."},
+      {"name": "Shad Suk Mynsiem", "months": [4], "what": "Khasi thanksgiving dance in Shillong."},
+      {"name": "Behdienkhlam", "months": [7], "what": "Jaintia festival in Jowai to drive away plague."},
+      {"name": "Cherry Blossom Festival", "months": [11], "what": "Shillong's autumn cherry blossoms, music and food."}
+    ],
+    "cuisine": [
+      {"dish": "Jadoh", "what": "Khasi red rice cooked with pork.", "veg": false},
+      {"dish": "Dohneiiong", "what": "Pork in black-sesame gravy.", "veg": false},
+      {"dish": "Tungrymbai", "what": "Fermented soybean relish.", "veg": true},
+      {"dish": "Pumaloi", "what": "Steamed powdered rice.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Nongkrem dance", "kind": "dance", "what": "Khasi harvest dance at Smit."},
+      {"name": "Shillong's rock scene", "kind": "music", "what": "India's rock capital; live gigs on weekends."},
+      {"name": "Living root bridges", "kind": "craft", "what": "Bridges grown from rubber-fig roots near Cherrapunji."}
+    ]
+  },
+  {
+    "slug": "mizoram",
+    "name": "Mizoram",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Aizawl",
+    "tagline": "Bamboo hills and the Mizo way",
+    "about": "Mizoram is a hilly state in north-east India wedged between Myanmar and Bangladesh. Its forested ridges are covered in bamboo, and Aizawl is built along steep hillsides. It has one of the highest literacy rates in India, and Indian visitors need an Inner Line Permit to enter.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Mizo", "English"],
+    "wiki": "Mizoram",
+    "festivals": [
+      {"name": "Chapchar Kut", "months": [3], "what": "Spring festival after jungle clearing, with Cheraw dances in Aizawl."},
+      {"name": "Mim Kut", "months": [8, 9], "what": "Maize harvest festival remembering the departed."},
+      {"name": "Christmas", "months": [12], "what": "The whole state celebrates; Aizawl's carols and lights."}
+    ],
+    "cuisine": [
+      {"dish": "Bai", "what": "Boiled vegetables with bamboo shoot and pork.", "veg": false},
+      {"dish": "Vawksa rep", "what": "Smoked pork.", "veg": false},
+      {"dish": "Koat pitha", "what": "Rice and banana fritters.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Cheraw (bamboo dance)", "kind": "dance", "what": "Dancers step between clapping bamboo poles."},
+      {"name": "Puan weaving", "kind": "craft", "what": "Handwoven Mizo wraparound cloth."}
+    ]
+  },
+  {
+    "slug": "nagaland",
+    "name": "Nagaland",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Kohima",
+    "tagline": "Land of festivals and Naga tribes",
+    "about": "Nagaland is a mountainous state in north-east India bordering Myanmar, home to more than a dozen major Naga tribes, each with its own language, dress and traditions. The Hornbill Festival near Kohima each December brings the tribes together. Dzukou Valley, on the Nagaland–Manipur border, is a popular trek, and Indian visitors need an Inner Line Permit.",
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "languages": ["English", "Nagamese"],
+    "wiki": "Nagaland",
+    "festivals": [
+      {"name": "Hornbill Festival", "months": [12], "what": "1–10 December at Kisama near Kohima: all Naga tribes, war dances, food and music."},
+      {"name": "Moatsu", "months": [5], "what": "Ao tribe sowing festival in Mokokchung."},
+      {"name": "Sekrenyi", "months": [2], "what": "Angami purification festival."}
+    ],
+    "cuisine": [
+      {"dish": "Smoked pork with bamboo shoot", "what": "The defining Naga dish, with raja mircha.", "veg": false},
+      {"dish": "Axone", "what": "Fermented soybean, strong and earthy.", "veg": true},
+      {"dish": "Galho", "what": "Rice and vegetable porridge.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Naga war dances", "kind": "dance", "what": "Warrior dances in full traditional dress."},
+      {"name": "Naga shawls", "kind": "craft", "what": "Each tribe has its own woven pattern."}
+    ]
+  },
+  {
+    "slug": "odisha",
+    "name": "Odisha",
+    "type": "state",
+    "region": "east",
+    "capital": "Bhubaneswar",
+    "tagline": "Temples, chariots and the Bay of Bengal",
+    "about": "Odisha lies on India's east coast along the Bay of Bengal. Its temple heritage includes the UNESCO-listed Sun Temple at Konark, the Jagannath Temple at Puri and the hundreds of temples of Bhubaneswar. Chilika Lake, a large brackish lagoon, hosts migratory birds and Irrawaddy dolphins.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Odia"],
+    "wiki": "Odisha",
+    "festivals": [
+      {"name": "Rath Yatra, Puri", "months": [6, 7], "what": "Jagannath, Balabhadra and Subhadra pulled on giant chariots."},
+      {"name": "Konark Dance Festival", "months": [12], "what": "Classical dance at the Sun Temple, 1–5 December."},
+      {"name": "Durga Puja, Cuttack", "months": [9, 10], "what": "Silver-filigree pandals."},
+      {"name": "Raja Parba", "months": [6], "what": "Three-day festival of womanhood and swings."}
+    ],
+    "cuisine": [
+      {"dish": "Dalma", "what": "Lentils cooked with vegetables.", "veg": true},
+      {"dish": "Pakhala bhata", "what": "Fermented water rice, a summer staple.", "veg": true},
+      {"dish": "Chhena poda", "what": "Baked caramelised cheese cake.", "veg": true},
+      {"dish": "Chingudi malai curry", "what": "Prawns in coconut gravy.", "veg": false},
+      {"dish": "Mahaprasad, Puri", "what": "Temple food cooked in clay pots, sold at Ananda Bazaar.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Odissi", "kind": "dance", "what": "Classical dance of sculptural poses from temple traditions."},
+      {"name": "Gotipua", "kind": "dance", "what": "Acrobatic dance by boys dressed as girls, Raghurajpur."},
+      {"name": "Pattachitra", "kind": "craft", "what": "Cloth scroll paintings, Raghurajpur heritage village."}
+    ]
+  },
+  {
+    "slug": "punjab",
+    "name": "Punjab",
+    "type": "state",
+    "region": "north",
+    "capital": "Chandigarh",
+    "tagline": "Golden Temple, langar and bhangra",
+    "about": "Punjab, the land of five rivers, is a fertile farming state in north-west India and the heartland of the Sikh faith. Amritsar's Golden Temple (Harmandir Sahib) serves free langar meals to tens of thousands of people every day, and the Wagah–Attari border ceremony takes place nearby each evening. Punjabi food and music are popular across India.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Punjabi"],
+    "wiki": "Punjab, India",
+    "festivals": [
+      {"name": "Baisakhi", "months": [4], "what": "Harvest and Khalsa foundation day; Anandpur Sahib and the Golden Temple."},
+      {"name": "Lohri", "months": [1], "what": "13 January bonfires, rewri and folk songs."},
+      {"name": "Hola Mohalla, Anandpur Sahib", "months": [3], "what": "Nihang martial displays the day after Holi."},
+      {"name": "Gurpurab (Guru Nanak Jayanti)", "months": [11], "what": "The Golden Temple lit up; langar for all."}
+    ],
+    "cuisine": [
+      {"dish": "Amritsari kulcha", "what": "Stuffed tandoor bread with chole.", "veg": true},
+      {"dish": "Sarson da saag & makki di roti", "what": "Winter mustard greens with corn bread.", "veg": true},
+      {"dish": "Amritsari fish", "what": "Gram-flour battered fried fish.", "veg": false},
+      {"dish": "Lassi", "what": "Thick lassi in steel glasses.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Bhangra", "kind": "dance", "what": "Energetic harvest dance to the dhol."},
+      {"name": "Giddha", "kind": "dance", "what": "Women's dance with boliyan (couplets)."},
+      {"name": "Phulkari", "kind": "craft", "what": "Bright flower embroidery on dupattas."}
+    ]
+  },
+  {
+    "slug": "rajasthan",
+    "name": "Rajasthan",
+    "type": "state",
+    "region": "west",
+    "capital": "Jaipur",
+    "tagline": "Forts, palaces and the Thar Desert",
+    "about": "Rajasthan is India's largest state by area, covering much of the Thar Desert in the north-west. It is famous for the forts and palaces of its former Rajput kingdoms, with six hill forts listed together as a UNESCO World Heritage Site, and for cities such as Jaipur, Udaipur, Jodhpur and Jaisalmer. Ranthambore National Park is one of India's best-known tiger reserves.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Rajasthani"],
+    "wiki": "Rajasthan",
+    "festivals": [
+      {"name": "Pushkar Camel Fair", "months": [10, 11], "what": "Camel trading, contests and a holy dip on Kartik Purnima."},
+      {"name": "Desert Festival, Jaisalmer", "months": [1, 2], "what": "Camel races, Mr Desert and folk music on the dunes."},
+      {"name": "Gangaur & Teej", "months": [3, 4, 7, 8], "what": "Women's festivals with processions in Jaipur and Udaipur."},
+      {"name": "Jaipur Literature Festival", "months": [1], "what": "Writers and readers at a big free-to-register festival."}
+    ],
+    "cuisine": [
+      {"dish": "Dal baati churma", "what": "Baked wheat balls, dal and sweet churma soaked in ghee.", "veg": true},
+      {"dish": "Laal maas", "what": "Fiery mutton with Mathania chillies.", "veg": false},
+      {"dish": "Gatte ki sabzi", "what": "Gram-flour dumplings in yoghurt curry.", "veg": true},
+      {"dish": "Pyaaz kachori", "what": "Jodhpur and Jaipur's onion kachori.", "veg": true},
+      {"dish": "Ghevar", "what": "Honeycomb sweet of Teej season.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Ghoomar", "kind": "dance", "what": "Swirling women's dance in long ghagras."},
+      {"name": "Kalbeliya", "kind": "dance", "what": "Snake-charmer community dance, UNESCO listed."},
+      {"name": "Manganiyar music", "kind": "music", "what": "Desert folk music of Jaisalmer and Barmer."},
+      {"name": "Block print & blue pottery", "kind": "craft", "what": "Sanganeri and Bagru prints; Jaipur blue pottery."}
+    ]
+  },
+  {
+    "slug": "sikkim",
+    "name": "Sikkim",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Gangtok",
+    "tagline": "Monasteries beneath Khangchendzonga",
+    "about": "Sikkim is a small Himalayan state bordering Nepal, Tibet and Bhutan, dominated by Khangchendzonga, the world's third-highest mountain. Khangchendzonga National Park is a UNESCO World Heritage Site, and the state is dotted with Buddhist monasteries such as Rumtek and Pemayangtse. Sikkim was declared India's first fully organic state in 2016.",
+    "bestMonths": [3, 4, 5, 10, 11, 12],
+    "languages": ["Nepali", "Bhutia", "Lepcha", "English"],
+    "wiki": "Sikkim",
+    "festivals": [
+      {"name": "Losar", "months": [2, 3], "what": "Tibetan new year with cham dances at Rumtek."},
+      {"name": "Saga Dawa", "months": [5, 6], "what": "Buddhist holy month; processions in Gangtok."},
+      {"name": "Pang Lhabsol", "months": [8, 9], "what": "Honours Mount Khangchendzonga with warrior dances."}
+    ],
+    "cuisine": [
+      {"dish": "Momos & thukpa", "what": "Dumplings and noodle soup everywhere in Gangtok.", "veg": false},
+      {"dish": "Phagshapa", "what": "Pork strips with radish and chilli.", "veg": false},
+      {"dish": "Gundruk", "what": "Fermented leafy-green soup.", "veg": true},
+      {"dish": "Sel roti", "what": "Ring-shaped rice bread at festivals.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Cham", "kind": "dance", "what": "Masked monastery dances."},
+      {"name": "Thangka painting", "kind": "craft", "what": "Buddhist scroll paintings; see the Directorate of Handicrafts, Gangtok."}
+    ]
+  },
+  {
+    "slug": "tamil-nadu",
+    "name": "Tamil Nadu",
+    "type": "state",
+    "region": "south",
+    "capital": "Chennai",
+    "tagline": "Temple towers, Carnatic music and hills",
+    "about": "Tamil Nadu, at India's south-eastern tip, is the home of the Tamil language and one of the world's oldest living literary traditions. It is known for towering gopuram temples such as Madurai's Meenakshi Amman, and for the UNESCO-listed Great Living Chola Temples and the monuments of Mahabalipuram. The Nilgiri hills around Ooty and the hill town of Kodaikanal offer cooler escapes.",
+    "bestMonths": [11, 12, 1, 2, 3],
+    "languages": ["Tamil"],
+    "wiki": "Tamil Nadu",
+    "festivals": [
+      {"name": "Pongal", "months": [1], "what": "Four-day harvest festival; kolams, sugarcane and Jallikattu in Madurai villages."},
+      {"name": "Chithirai Festival, Madurai", "months": [4, 5], "what": "Celestial wedding of Meenakshi and Sundareswarar."},
+      {"name": "Chennai Margazhi Music Season", "months": [12, 1], "what": "Hundreds of Carnatic concerts in the city's sabhas."},
+      {"name": "Karthigai Deepam, Tiruvannamalai", "months": [11, 12], "what": "Giant flame lit atop Arunachala hill."}
+    ],
+    "cuisine": [
+      {"dish": "Idli, dosa, sambar & filter coffee", "what": "The breakfast trinity; try a Chennai tiffin centre.", "veg": true},
+      {"dish": "Chettinad chicken", "what": "Pepper and roasted-spice curry from Karaikudi.", "veg": false},
+      {"dish": "Banana-leaf meals", "what": "Rice with sambar, rasam, kootu, poriyal and payasam.", "veg": true},
+      {"dish": "Jigarthanda", "what": "Madurai's cold milk, almond gum and ice-cream drink.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Bharatanatyam", "kind": "dance", "what": "Classical dance; Kalakshetra in Chennai stages performances."},
+      {"name": "Carnatic music", "kind": "music", "what": "Classical music; peak season Dec–Jan."},
+      {"name": "Kanjeevaram silk & Thanjavur painting", "kind": "craft", "what": "Temple-border silk sarees and gold-leaf paintings."}
+    ]
+  },
+  {
+    "slug": "telangana",
+    "name": "Telangana",
+    "type": "state",
+    "region": "south",
+    "capital": "Hyderabad",
+    "tagline": "Biryani, pearls and Deccan forts",
+    "about": "Telangana, on the Deccan Plateau, became India's youngest state in 2014 when it was separated from Andhra Pradesh. Its capital Hyderabad is famous for the Charminar, Golconda Fort and Hyderabadi biryani, and is a major technology hub. The 13th-century Ramappa Temple near Warangal is a UNESCO World Heritage Site.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Telugu", "Urdu"],
+    "wiki": "Telangana",
+    "festivals": [
+      {"name": "Bathukamma", "months": [9, 10], "what": "Women stack flowers into towers and sing around them for nine days."},
+      {"name": "Bonalu", "months": [7, 8], "what": "Offerings to goddess Mahakali in Hyderabad and Secunderabad."},
+      {"name": "Medaram Sammakka Saralamma Jatara", "months": [2], "what": "Huge tribal fair, every two years."}
+    ],
+    "cuisine": [
+      {"dish": "Hyderabadi biryani", "what": "Kacchi dum biryani.", "veg": false},
+      {"dish": "Haleem", "what": "Slow-cooked wheat and meat, Ramzan special.", "veg": false},
+      {"dish": "Irani chai & Osmania biscuit", "what": "Old City café ritual.", "veg": true},
+      {"dish": "Double ka meetha", "what": "Bread pudding.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Perini Sivatandavam", "kind": "dance", "what": "Warrior dance revived from Kakatiya temple carvings."},
+      {"name": "Qawwali", "kind": "music", "what": "Sufi music in Hyderabad's dargahs."},
+      {"name": "Pochampally ikat & Bidriware", "kind": "craft", "what": "Ikat weaves and silver-inlaid metalware."}
+    ]
+  },
+  {
+    "slug": "tripura",
+    "name": "Tripura",
+    "type": "state",
+    "region": "northeast",
+    "capital": "Agartala",
+    "tagline": "Palaces, lakes and bamboo crafts",
+    "about": "Tripura is a small hilly state in north-east India, bordered on three sides by Bangladesh. It was ruled for centuries by the Manikya kings, whose Ujjayanta Palace in Agartala and Neermahal lake palace are its best-known sights. The Unakoti hillside is known for its giant rock-cut Shiva carvings.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Bengali", "Kokborok"],
+    "wiki": "Tripura",
+    "festivals": [
+      {"name": "Kharchi Puja", "months": [7], "what": "Week-long worship of 14 deities in Agartala."},
+      {"name": "Garia Puja", "months": [4], "what": "Tribal festival with Garia dance."}
+    ],
+    "cuisine": [
+      {"dish": "Mui borok", "what": "Dishes with berma (fermented fish).", "veg": false},
+      {"dish": "Chakhwi", "what": "Bamboo shoot and pork stew.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Hojagiri", "kind": "dance", "what": "Reang women balance pitchers and lamps while dancing."},
+      {"name": "Bamboo and cane craft", "kind": "craft", "what": "Fine bamboo work."}
+    ]
+  },
+  {
+    "slug": "uttar-pradesh",
+    "name": "Uttar Pradesh",
+    "type": "state",
+    "region": "north",
+    "capital": "Lucknow",
+    "tagline": "The Taj, the Ganga and Awadh",
+    "about": "Uttar Pradesh is India's most populous state, spread across the plains of the Ganga and Yamuna. It is home to the Taj Mahal and Agra Fort, the ghats of Varanasi, one of the world's oldest continuously inhabited cities, and Sarnath, where the Buddha gave his first sermon. Lucknow is known for its Awadhi cuisine and chikankari embroidery.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Urdu"],
+    "wiki": "Uttar Pradesh",
+    "festivals": [
+      {"name": "Dev Deepawali, Varanasi", "months": [11], "what": "Ghats lit with a million lamps on Kartik Purnima."},
+      {"name": "Holi in Braj (Mathura, Vrindavan, Barsana)", "months": [2, 3], "what": "Lathmar Holi and a week of colour."},
+      {"name": "Magh Mela / Kumbh, Prayagraj", "months": [1, 2], "what": "Holy dip at the Sangam; Maha Kumbh every 12 years."},
+      {"name": "Lucknow Mahotsav", "months": [11, 12], "what": "Awadhi culture, food and crafts fair."},
+      {"name": "Ganga Aarti", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "what": "Every evening at Dashashwamedh Ghat, Varanasi."}
+    ],
+    "cuisine": [
+      {"dish": "Awadhi kebabs (galouti, tunday)", "what": "Melt-in-the-mouth kebabs of Lucknow.", "veg": false},
+      {"dish": "Banarasi kachori-sabzi & malaiyyo", "what": "Varanasi breakfast; malaiyyo only in winter.", "veg": true},
+      {"dish": "Agra petha & bedai", "what": "Ash-gourd sweet and spicy breakfast puri.", "veg": true},
+      {"dish": "Lucknowi biryani", "what": "Delicate dum pukht biryani.", "veg": false},
+      {"dish": "Banarasi paan", "what": "The after-meal ritual.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Kathak", "kind": "dance", "what": "Classical dance of spins and footwork, Lucknow and Banaras gharanas."},
+      {"name": "Raslila", "kind": "theatre", "what": "Krishna dance-drama in Vrindavan."},
+      {"name": "Chikankari & Banarasi silk", "kind": "craft", "what": "Lucknow white-thread embroidery and Varanasi brocade."}
+    ]
+  },
+  {
+    "slug": "uttarakhand",
+    "name": "Uttarakhand",
+    "type": "state",
+    "region": "north",
+    "capital": "Dehradun",
+    "tagline": "Land of the gods and Himalayan treks",
+    "about": "Uttarakhand, often called Devbhumi or land of the gods, lies in the central Himalaya and was formed from Uttar Pradesh in 2000. It holds the Char Dham pilgrimage shrines, the holy towns of Haridwar and Rishikesh on the Ganga, and the hill stations of Nainital and Mussoorie. Jim Corbett National Park, India's oldest national park, and the Valley of Flowers are also here.",
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "languages": ["Hindi", "Garhwali", "Kumaoni"],
+    "wiki": "Uttarakhand",
+    "festivals": [
+      {"name": "Kumbh / Ardh Kumbh, Haridwar", "months": [1, 2, 3, 4], "what": "Mass holy dips; the evening Ganga Aarti at Har Ki Pauri happens daily."},
+      {"name": "International Yoga Festival, Rishikesh", "months": [3], "what": "A week of yoga and talks by the Ganga."},
+      {"name": "Nanda Devi Raj Jat", "months": [8, 9], "what": "Pilgrimage every 12 years; Nanda Devi fairs yearly in Almora and Nainital."},
+      {"name": "Char Dham opening", "months": [4, 5], "what": "Kedarnath, Badrinath, Gangotri and Yamunotri open (close Oct–Nov)."}
+    ],
+    "cuisine": [
+      {"dish": "Kafuli", "what": "Spinach and fenugreek curry.", "veg": true},
+      {"dish": "Aloo ke gutke", "what": "Spiced Kumaoni potatoes.", "veg": true},
+      {"dish": "Bal mithai", "what": "Almora's fudge with sugar balls.", "veg": true},
+      {"dish": "Bhatt ki churkani", "what": "Black soybean dal.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Choliya", "kind": "dance", "what": "Kumaoni sword dance at weddings."},
+      {"name": "Langvir Nritya", "kind": "dance", "what": "Acrobatic Garhwali pole dance."},
+      {"name": "Aipan", "kind": "craft", "what": "Red-and-white ritual floor art."}
+    ]
+  },
+  {
+    "slug": "west-bengal",
+    "name": "West Bengal",
+    "type": "state",
+    "region": "east",
+    "capital": "Kolkata",
+    "tagline": "From Darjeeling tea to Sundarbans tigers",
+    "about": "West Bengal runs from the Himalayan foothills of Darjeeling to the Sundarbans mangrove delta on the Bay of Bengal. Kolkata, the former capital of British India, is known for its literature, art, colonial architecture and Durga Puja, which UNESCO lists as intangible cultural heritage. The Darjeeling Himalayan Railway and the Sundarbans National Park are UNESCO World Heritage Sites.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Bengali", "Nepali"],
+    "wiki": "West Bengal",
+    "festivals": [
+      {"name": "Durga Puja", "months": [9, 10], "what": "Kolkata's art pandals, UNESCO intangible heritage; pandal-hopping all night."},
+      {"name": "Poila Baishakh", "months": [4], "what": "Bengali new year; new account books and feasts."},
+      {"name": "Poush Mela, Santiniketan", "months": [12], "what": "Baul music, crafts and fair."},
+      {"name": "Kali Puja", "months": [10, 11], "what": "Night worship with lamps, the same night as Diwali."}
+    ],
+    "cuisine": [
+      {"dish": "Shorshe ilish", "what": "Hilsa in mustard, best in monsoon.", "veg": false},
+      {"dish": "Kosha mangsho", "what": "Slow-cooked mutton.", "veg": false},
+      {"dish": "Kathi roll & puchka", "what": "Kolkata street food from Park Street to Vivekananda Park.", "veg": false},
+      {"dish": "Rosogolla, mishti doi, sandesh", "what": "The sweets.", "veg": true},
+      {"dish": "Darjeeling momo & tea", "what": "In the hills.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Chhau (Purulia)", "kind": "dance", "what": "Masked martial dance."},
+      {"name": "Rabindra Nritya", "kind": "dance", "what": "Dance to Tagore's songs."},
+      {"name": "Baul", "kind": "music", "what": "Wandering mystic minstrels."},
+      {"name": "Kantha & terracotta", "kind": "craft", "what": "Running-stitch embroidery and Bishnupur temple terracotta."}
+    ]
+  },
+  {
+    "slug": "andaman-and-nicobar-islands",
+    "name": "Andaman and Nicobar Islands",
+    "type": "union territory",
+    "region": "islands",
+    "capital": "Sri Vijaya Puram (Port Blair)",
+    "tagline": "Coral reefs and white-sand islands",
+    "about": "The Andaman and Nicobar Islands are an archipelago of several hundred islands in the Bay of Bengal, closer to Myanmar and Thailand than to mainland India. They are known for clear water, coral reefs and beaches such as Radhanagar on Havelock (Swaraj Dweep). The Cellular Jail in the capital is a national memorial to India's freedom struggle; the Nicobar Islands are closed to tourists.",
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "languages": ["Hindi", "Bengali", "Tamil", "English"],
+    "wiki": "Andaman and Nicobar Islands",
+    "festivals": [
+      {"name": "Island Tourism Festival", "months": [1, 2], "what": "Ten days of shows and water sports in Port Blair."},
+      {"name": "Subhash Mela", "months": [1], "what": "Fair on Havelock (Swaraj Dweep)."}
+    ],
+    "cuisine": [
+      {"dish": "Fresh grilled seafood", "what": "Lobster, crab and fish at Havelock and Port Blair.", "veg": false},
+      {"dish": "Coconut prawn curry", "what": "Island-style curry.", "veg": false},
+      {"dish": "Tandoori fish", "what": "Popular at beach shacks.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Nicobarese dance", "kind": "dance", "what": "Group dances at the Ossuary feast (restricted areas)."},
+      {"name": "Shell craft", "kind": "craft", "what": "Buy only from government Sagarika emporium; picking shells is banned."}
+    ]
+  },
+  {
+    "slug": "chandigarh",
+    "name": "Chandigarh",
+    "type": "union territory",
+    "region": "north",
+    "capital": "Chandigarh",
+    "tagline": "India's planned garden city",
+    "about": "Chandigarh is a planned city designed by Le Corbusier in the 1950s and serves as the shared capital of Punjab and Haryana. Its Capitol Complex is part of a UNESCO World Heritage listing of Le Corbusier's works. Visitors come for the Nek Chand Rock Garden, Sukhna Lake and the city's many green sectors.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Hindi", "Punjabi", "English"],
+    "wiki": "Chandigarh",
+    "festivals": [
+      {"name": "Rose Festival", "months": [2], "what": "Zakir Hussain Rose Garden fills with blooms and events."},
+      {"name": "Teej festival", "months": [7, 8], "what": "Monsoon celebrations."}
+    ],
+    "cuisine": [
+      {"dish": "Chole bhature", "what": "Punjabi classic in Sector 17.", "veg": true},
+      {"dish": "Butter chicken", "what": "Dhaba-style.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Nek Chand Rock Garden", "kind": "craft", "what": "Sculptures from recycled waste."},
+      {"name": "Bhangra & Giddha", "kind": "dance", "what": "Punjabi folk dance."}
+    ]
+  },
+  {
+    "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "type": "union territory",
+    "region": "west",
+    "capital": "Daman",
+    "tagline": "Portuguese forts and quiet coasts",
+    "about": "This union territory was formed in 2020 by merging Dadra and Nagar Haveli with Daman and Diu, all former Portuguese territories on India's west coast. Daman and Diu have Portuguese-era forts, churches and quiet beaches, while Dadra and Nagar Haveli, around Silvassa, is forested and home to Warli and other tribal communities.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Gujarati", "Marathi", "Hindi"],
+    "wiki": "Dadra and Nagar Haveli and Daman and Diu",
+    "festivals": [
+      {"name": "Tarpa Festival", "months": [12], "what": "Tribal music and dance in Silvassa."},
+      {"name": "Nariyal Purnima", "months": [8], "what": "Fisherfolk offer coconuts to the sea."}
+    ],
+    "cuisine": [
+      {"dish": "Seafood with Portuguese touches", "what": "Fish and prawn dishes in Daman and Diu.", "veg": false},
+      {"dish": "Ubadiyu", "what": "Vegetables slow-cooked in clay pots.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Tarpa dance", "kind": "dance", "what": "Warli dance around the tarpa wind instrument."},
+      {"name": "Mando & verdigao", "kind": "dance", "what": "Portuguese-influenced dances in Daman and Diu."}
+    ]
+  },
+  {
+    "slug": "delhi",
+    "name": "Delhi",
+    "type": "union territory",
+    "region": "north",
+    "capital": "New Delhi",
+    "tagline": "Mughal monuments and a capital's bustle",
+    "about": "Delhi is India's capital territory, a city built and rebuilt by many dynasties over centuries. It has three UNESCO World Heritage Sites: the Red Fort, Humayun's Tomb and the Qutub Minar complex. Old Delhi's Chandni Chowk is famous for street food, while New Delhi was laid out by the British in the early 20th century.",
+    "bestMonths": [10, 11, 2, 3],
+    "languages": ["Hindi", "Punjabi", "Urdu", "English"],
+    "wiki": "Delhi",
+    "festivals": [
+      {"name": "Republic Day Parade", "months": [1], "what": "26 January on Kartavya Path; tickets sold in advance."},
+      {"name": "Diwali", "months": [10, 11], "what": "Markets glow; Chandni Chowk and Dilli Haat."},
+      {"name": "Qutub Festival", "months": [11, 12], "what": "Classical music and dance at the Qutub Minar (dates vary)."},
+      {"name": "Phool Walon Ki Sair", "months": [10], "what": "Mehrauli flower-sellers' procession honoring both a temple and a dargah."}
+    ],
+    "cuisine": [
+      {"dish": "Chandni Chowk parathas", "what": "Deep-fried stuffed parathas at Paranthe Wali Gali.", "veg": true},
+      {"dish": "Chole bhature", "what": "Delhi's favourite brunch.", "veg": true},
+      {"dish": "Butter chicken & kebabs", "what": "Moti Mahal-style; kebabs near Jama Masjid.", "veg": false},
+      {"dish": "Chaat", "what": "Golgappe, aloo tikki, dahi bhalla.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Qawwali at Nizamuddin", "kind": "music", "what": "Thursday-evening qawwali at the dargah."},
+      {"name": "Kathak Kendra shows", "kind": "dance", "what": "Classical dance performances."},
+      {"name": "Dilli Haat crafts", "kind": "craft", "what": "Crafts from every state."}
+    ]
+  },
+  {
+    "slug": "jammu-and-kashmir",
+    "name": "Jammu and Kashmir",
+    "type": "union territory",
+    "region": "north",
+    "capital": "Srinagar (summer), Jammu (winter)",
+    "tagline": "Houseboats, meadows and mountain shrines",
+    "about": "Jammu and Kashmir became a union territory in 2019. The Kashmir Valley is known for Dal Lake's houseboats and shikaras, the Mughal gardens of Srinagar and the meadows of Gulmarg, Pahalgam and Sonamarg. The Jammu region is home to the Vaishno Devi shrine near Katra, one of India's most visited pilgrimages.",
+    "bestMonths": [3, 4, 5, 6, 9, 10],
+    "languages": ["Kashmiri", "Dogri", "Urdu", "Hindi"],
+    "wiki": "Jammu and Kashmir (union territory)",
+    "festivals": [
+      {"name": "Tulip Festival, Srinagar", "months": [3, 4], "what": "Asia's largest tulip garden in bloom."},
+      {"name": "Amarnath Yatra", "months": [7, 8], "what": "Pilgrimage to the ice lingam; registration needed."},
+      {"name": "Navratri at Vaishno Devi", "months": [9, 10], "what": "Peak pilgrimage time at Katra."}
+    ],
+    "cuisine": [
+      {"dish": "Wazwan", "what": "Multi-course feast: rogan josh, gushtaba, rista, yakhni.", "veg": false},
+      {"dish": "Kahwa", "what": "Saffron-almond green tea.", "veg": true},
+      {"dish": "Noon chai & bakarkhani", "what": "Pink salt tea with flaky bread.", "veg": true},
+      {"dish": "Dum aloo (Kashmiri)", "what": "Potatoes in yoghurt and fennel gravy.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Rouf", "kind": "dance", "what": "Women's row dance during Eid and harvest."},
+      {"name": "Sufiana kalam", "kind": "music", "what": "Kashmiri Sufi classical music."},
+      {"name": "Pashmina, papier-mâché, walnut wood", "kind": "craft", "what": "Ask for GI-certified pashmina."}
+    ]
+  },
+  {
+    "slug": "ladakh",
+    "name": "Ladakh",
+    "type": "union territory",
+    "region": "north",
+    "capital": "Leh",
+    "tagline": "High passes and Buddhist monasteries",
+    "about": "Ladakh is a high-altitude cold desert between the Karakoram and the Great Himalaya, made a separate union territory in 2019. It is known for Buddhist monasteries such as Hemis, Thiksey and Diskit, the high lake of Pangong Tso and the sand dunes of the Nubra Valley. Most of the region lies above 3,000 m, so visitors need to acclimatise on arrival.",
+    "bestMonths": [5, 6, 7, 8, 9],
+    "languages": ["Ladakhi", "Purgi", "Hindi"],
+    "wiki": "Ladakh",
+    "festivals": [
+      {"name": "Hemis Tsechu", "months": [6, 7], "what": "Masked cham dances at Hemis Monastery."},
+      {"name": "Losar", "months": [12, 1], "what": "Ladakhi new year, a month earlier than Tibet's."},
+      {"name": "Ladakh Festival", "months": [9], "what": "Leh's culture festival with polo and archery."},
+      {"name": "Sindhu Darshan", "months": [6], "what": "Celebration on the Indus banks."}
+    ],
+    "cuisine": [
+      {"dish": "Thukpa & skyu", "what": "Noodle soup and pasta stew.", "veg": false},
+      {"dish": "Butter tea (gur gur cha)", "what": "Salted butter tea; helps with altitude.", "veg": true},
+      {"dish": "Khambir", "what": "Local sourdough bread.", "veg": true},
+      {"dish": "Apricot (chuli) jam", "what": "Ladakh apricots.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Cham", "kind": "dance", "what": "Monastic masked dances."},
+      {"name": "Jabro", "kind": "dance", "what": "Changpa nomads' dance at Losar."},
+      {"name": "Pashmina & thangka", "kind": "craft", "what": "Changthangi pashmina and painted scrolls."}
+    ]
+  },
+  {
+    "slug": "lakshadweep",
+    "name": "Lakshadweep",
+    "type": "union territory",
+    "region": "islands",
+    "capital": "Kavaratti",
+    "tagline": "Coral atolls in the Arabian Sea",
+    "about": "Lakshadweep is India's smallest union territory, a group of coral islands and atolls in the Arabian Sea off the Kerala coast. Only some islands are inhabited and visits require an entry permit arranged in advance. Its lagoons are known for clear water, snorkelling and diving.",
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "languages": ["Malayalam", "Jeseri", "Mahl"],
+    "wiki": "Lakshadweep",
+    "festivals": [
+      {"name": "Eid", "months": [3, 4, 6], "what": "Main celebrations (dates move with the lunar calendar)."}
+    ],
+    "cuisine": [
+      {"dish": "Tuna curries & mas podi", "what": "Dried tuna with coconut.", "veg": false},
+      {"dish": "Octopus fry", "what": "Island speciality.", "veg": false}
+    ],
+    "arts": [
+      {"name": "Kolkali", "kind": "dance", "what": "Stick dance."},
+      {"name": "Parichakali", "kind": "dance", "what": "Sword and shield dance."}
+    ]
+  },
+  {
+    "slug": "puducherry",
+    "name": "Puducherry",
+    "type": "union territory",
+    "region": "south",
+    "capital": "Puducherry",
+    "tagline": "French quarter by the Bay of Bengal",
+    "about": "Puducherry is a union territory made up of four former French enclaves: Puducherry, Karaikal, Mahe and Yanam. The town of Puducherry, French until 1954, is known for the pastel streets of its White Town, its seafront promenade and the Sri Aurobindo Ashram. The international township of Auroville lies just outside the town.",
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "languages": ["Tamil", "French", "English"],
+    "wiki": "Puducherry",
+    "festivals": [
+      {"name": "Bastille Day", "months": [7], "what": "14 July: French-quarter parade and band music."},
+      {"name": "International Yoga Festival", "months": [1], "what": "4–7 January at the beach."},
+      {"name": "Masi Magam", "months": [2, 3], "what": "Temple deities brought to the sea for a dip."}
+    ],
+    "cuisine": [
+      {"dish": "Creole cuisine", "what": "French-Tamil fusion: meen moilee, prawn assad.", "veg": false},
+      {"dish": "French bakeries & cafés", "what": "Croissants in White Town.", "veg": true},
+      {"dish": "Tamil meals", "what": "Banana-leaf meals in the old town.", "veg": true}
+    ],
+    "arts": [
+      {"name": "Bharatanatyam", "kind": "dance", "what": "Classical dance performances."},
+      {"name": "Auroville crafts", "kind": "craft", "what": "Handmade paper, pottery and incense."}
+    ]
+  }
+]

@@ -1,0 +1,2271 @@
+[
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Garden city, gardens and cafes",
+    "about": "Karnataka's capital mixes leafy parks, colonial-era landmarks and a lively food and cafe scene. It is a convenient base for weekend trips to Mysuru, Nandi Hills and Coorg.",
+    "interests": ["culture", "food", "heritage", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Kempegowda International Airport is about 35 km north of the city centre, and KSR Bengaluru City and Yeshwantpur are the main railway stations.",
+    "wiki": "Bengaluru",
+    "tips": [
+      "Traffic can be heavy at peak hours, so use the Namma Metro where you can.",
+      "Head to Nandi Hills early in the morning to catch the sunrise above the clouds."
+    ],
+    "attractions": [
+      {
+        "slug": "lalbagh",
+        "name": "Lalbagh Botanical Garden",
+        "type": "Garden",
+        "interests": ["nature", "heritage"],
+        "about": "A historic botanical garden begun by Hyder Ali and expanded by Tipu Sultan, with old trees, lawns and a glasshouse modelled on London's Crystal Palace. Its flower shows around Republic Day and Independence Day draw big crowds.",
+        "highlights": ["Glass House", "Lalbagh Rock, among the oldest rock formations on earth", "Rare and centuries-old trees"],
+        "duration": "2 hours",
+        "bestTime": "Early morning",
+        "wiki": "Lal Bagh"
+      },
+      {
+        "slug": "bangalore-palace",
+        "name": "Bangalore Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A Tudor-style palace built for the Wodeyar rulers of Mysore, inspired by Windsor Castle. Inside you will find carved wooden interiors, paintings and royal memorabilia.",
+        "highlights": ["Turrets and fortified towers", "Carved wooden ceilings", "Royal portraits and hunting trophies"],
+        "duration": "1.5 hours",
+        "wiki": "Bangalore Palace"
+      },
+      {
+        "slug": "cubbon-park",
+        "name": "Cubbon Park",
+        "type": "Garden",
+        "interests": ["nature", "heritage"],
+        "about": "A large green park in the heart of the city, surrounded by landmarks such as the Karnataka High Court and the State Central Library. Locals use it for morning walks.",
+        "highlights": ["Attara Kacheri (High Court building)", "State Central Library", "Bamboo groves and shaded walking paths"],
+        "duration": "1.5 hours",
+        "bestTime": "Early morning",
+        "wiki": "Cubbon Park"
+      },
+      {
+        "slug": "tipu-summer-palace",
+        "name": "Tipu Sultan's Summer Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A two-storey palace built largely of teak, finished in 1791, used by Tipu Sultan as a summer retreat. A small museum covers his reign.",
+        "highlights": ["Teak pillars and arches", "Painted wall decorations", "Museum on Tipu Sultan"],
+        "duration": "1 hour",
+        "wiki": "Tipu Sultan's Summer Palace"
+      },
+      {
+        "slug": "nandi-hills",
+        "name": "Nandi Hills",
+        "type": "Viewpoint",
+        "interests": ["nature", "mountains"],
+        "about": "An old hill fortress about 60 km from the city, popular for sunrise views when the valleys below are full of mist. It also has Tipu Sultan's summer retreat and old temples.",
+        "highlights": ["Sunrise over the clouds", "Tipu's Drop cliff", "Yoga Nandeeshwara Temple"],
+        "duration": "Half day",
+        "bestTime": "Sunrise",
+        "wiki": "Nandi Hills, India"
+      }
+    ]
+  },
+  {
+    "slug": "mysuru",
+    "name": "Mysuru",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Palaces, silk and Dasara",
+    "about": "The former capital of the Wodeyar kingdom is known for its grand palace, silk, sandalwood and Mysore pak. Its ten-day Dasara festival in autumn is one of the best-known in India.",
+    "interests": ["heritage", "culture", "food", "spiritual"],
+    "bestMonths": [9, 10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Mysuru Junction has good trains from Bengaluru, which is about 145 km away by road; Mysuru also has a small airport with limited flights.",
+    "iconic": true,
+    "wiki": "Mysore",
+    "themes": ["mysore-palace", "chamundi-hills", "srirangapatna"],
+    "tips": [
+      "Visit the palace on a Sunday or public holiday evening, when it is lit up with thousands of bulbs.",
+      "Book stays well ahead if you plan to visit during Dasara."
+    ],
+    "attractions": [
+      {
+        "slug": "mysore-palace",
+        "name": "Mysore Palace",
+        "type": "Palace",
+        "interests": ["heritage", "culture"],
+        "about": "The official residence of the Wodeyar dynasty, rebuilt in the early 20th century in Indo-Saracenic style. It is one of the most visited monuments in India and the centrepiece of Dasara celebrations.",
+        "highlights": ["Kalyana Mantapa with stained-glass ceiling", "Ambavilasa durbar hall", "Evening illumination"],
+        "duration": "2 hours",
+        "goodToKnow": ["Footwear must be left outside before entering the palace."],
+        "wiki": "Mysore Palace"
+      },
+      {
+        "slug": "chamundi-hills",
+        "name": "Chamundi Hills",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A hill on the edge of the city crowned by the Chamundeshwari Temple, dedicated to the patron goddess of the Mysore royal family. On the way up is a large monolithic Nandi statue.",
+        "highlights": ["Chamundeshwari Temple", "Monolithic Nandi", "View over Mysuru city"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning",
+        "goodToKnow": ["You can drive up or climb roughly 1,000 stone steps."],
+        "wiki": "Chamundi Hills"
+      },
+      {
+        "slug": "brindavan-gardens",
+        "name": "Brindavan Gardens",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "Terraced gardens laid out below the Krishna Raja Sagara dam on the Kaveri, about 20 km from the city. Evenings feature a musical fountain show.",
+        "highlights": ["Terraced gardens", "Musical fountain", "KRS dam"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Evening",
+        "wiki": "Brindavan Gardens"
+      },
+      {
+        "slug": "srirangapatna",
+        "name": "Srirangapatna",
+        "type": "Fort",
+        "interests": ["heritage", "spiritual"],
+        "about": "An island town on the Kaveri that was Tipu Sultan's capital. It holds the Ranganathaswamy Temple, the ruins of Tipu's fort, his summer palace Daria Daulat Bagh and the Gumbaz mausoleum.",
+        "highlights": ["Sri Ranganathaswamy Temple", "Daria Daulat Bagh murals", "Gumbaz, Tipu Sultan's tomb"],
+        "duration": "Half day",
+        "wiki": "Srirangapatna"
+      },
+      {
+        "slug": "devaraja-market",
+        "name": "Devaraja Market",
+        "type": "Market",
+        "interests": ["culture", "food"],
+        "about": "A busy old market near the palace, known for heaps of flowers, fruit, kumkum powder and incense. It is a good place to see daily Mysuru life.",
+        "highlights": ["Jasmine and flower stalls", "Coloured kumkum pyramids", "Mysore betel leaves and sandalwood items"],
+        "duration": "1 hour",
+        "bestTime": "Morning",
+        "wiki": "Devaraja Market"
+      },
+      {
+        "slug": "st-philomenas-church",
+        "name": "St. Philomena's Church",
+        "type": "Church",
+        "interests": ["heritage", "spiritual"],
+        "about": "A neo-Gothic church with tall twin spires, modelled on Cologne Cathedral. It has stained-glass windows and a crypt.",
+        "highlights": ["Twin spires", "Stained glass", "Crypt"],
+        "duration": "45 minutes",
+        "wiki": "St. Philomena's Church, Mysore"
+      }
+    ]
+  },
+  {
+    "slug": "coorg",
+    "name": "Coorg (Kodagu)",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "hill station",
+    "tagline": "Coffee hills and misty valleys",
+    "about": "Kodagu is a hilly district of coffee and spice estates, waterfalls and forests in the Western Ghats. It is home to the Kodava community, known for their distinct cuisine and traditions.",
+    "interests": ["nature", "mountains", "food", "adventure"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "There is no railway in Kodagu; Mysuru station is about 120 km from Madikeri, and Mangaluru and Kannur are the nearest airports.",
+    "wiki": "Kodagu district",
+    "tips": [
+      "Stay at a coffee estate homestay to see plantations up close and try Kodava food like pandi curry.",
+      "Roads get slippery and leeches are common in the monsoon, so pack accordingly."
+    ],
+    "attractions": [
+      {
+        "slug": "abbey-falls",
+        "name": "Abbey Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A waterfall near Madikeri set among coffee and spice estates. It is at its fullest just after the monsoon.",
+        "highlights": ["Hanging bridge viewpoint", "Walk through coffee plantations"],
+        "duration": "1 hour",
+        "wiki": "Abbey Falls"
+      },
+      {
+        "slug": "rajas-seat",
+        "name": "Raja's Seat",
+        "type": "Viewpoint",
+        "interests": ["nature", "mountains"],
+        "about": "A garden viewpoint in Madikeri where the Kodagu kings are said to have watched the sunset. It looks out over layers of hills and valleys.",
+        "highlights": ["Sunset over the Western Ghats", "Garden walk"],
+        "duration": "1 hour",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "namdroling-monastery",
+        "name": "Namdroling Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "One of the largest Tibetan Buddhist teaching centres in the world, at the Tibetan settlement of Bylakuppe. Its Golden Temple holds large gilded statues of the Buddha, Padmasambhava and Amitayus.",
+        "highlights": ["Golden Temple", "Monks at prayer", "Tibetan food stalls nearby"],
+        "duration": "2 hours",
+        "wiki": "Namdroling Monastery"
+      },
+      {
+        "slug": "talakaveri",
+        "name": "Talakaveri",
+        "type": "Temple",
+        "interests": ["spiritual", "mountains"],
+        "about": "The place regarded as the source of the Kaveri river, high on the Brahmagiri hills. A temple and holy tank mark the spot, and steps lead up to a viewpoint.",
+        "highlights": ["Source of the Kaveri", "Brahmagiri hill views", "Bhagamandala temple on the way"],
+        "duration": "Half day",
+        "wiki": "Talakaveri"
+      },
+      {
+        "slug": "tadiandamol",
+        "name": "Tadiandamol Trek",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "The highest peak in Kodagu, reached by a day hike through shola forest and grassland. The summit gives wide views across the Western Ghats.",
+        "highlights": ["Shola grasslands", "Nalknad Palace near the base", "Summit views"],
+        "duration": "5 to 6 hours",
+        "bestTime": "Start early morning",
+        "wiki": "Tadiandamol"
+      }
+    ]
+  },
+  {
+    "slug": "hampi",
+    "name": "Hampi",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Boulders and Vijayanagara ruins",
+    "about": "Hampi was the capital of the Vijayanagara Empire and is now a UNESCO World Heritage Site spread over a landscape of giant boulders and the Tungabhadra river. Temples, bazaars, royal enclosures and stepwells are scattered across the site.",
+    "interests": ["heritage", "spiritual", "adventure", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 3,
+    "gettingThere": "Hosapete (Hospet) Junction, about 13 km away, is the nearest railhead; the Vijayanagar airport at Toranagallu and Hubballi airport are the closest airports.",
+    "iconic": true,
+    "wiki": "Hampi",
+    "themes": ["virupaksha-temple", "vittala-temple", "matanga-hill"],
+    "tips": [
+      "Rent a bicycle or hire an auto for the day; the site is spread over many kilometres.",
+      "Afternoons get very hot even in winter, so explore early and rest at midday."
+    ],
+    "attractions": [
+      {
+        "slug": "virupaksha-temple",
+        "name": "Virupaksha Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A living temple to Shiva that predates the Vijayanagara Empire and is still in worship. Its tall gopuram towers over Hampi Bazaar.",
+        "highlights": ["Main gopuram", "Inverted shadow of the gopuram in a dark chamber", "Temple elephant"],
+        "duration": "1 hour",
+        "bestTime": "Morning",
+        "unesco": true,
+        "wiki": "Virupaksha Temple, Hampi"
+      },
+      {
+        "slug": "vittala-temple",
+        "name": "Vittala Temple",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "The most ornate temple complex in Hampi, famous for its stone chariot and its carved halls. It shows Vijayanagara craftsmanship at its peak.",
+        "highlights": ["Stone chariot", "Musical pillars of the Maha Mantapa", "Carved Kalyana Mantapa"],
+        "duration": "2 hours",
+        "bestTime": "Early morning",
+        "goodToKnow": ["Vehicles stop some distance away; battery cars or a walk take you to the temple."],
+        "unesco": true,
+        "wiki": "Vittala Temple"
+      },
+      {
+        "slug": "matanga-hill",
+        "name": "Matanga Hill",
+        "type": "Viewpoint",
+        "interests": ["adventure", "nature"],
+        "about": "The highest point in central Hampi, with a small temple at the top. The climb is short but rocky and rewards you with views over the boulder landscape and ruins.",
+        "highlights": ["Sunrise over the boulders", "View of Achyutaraya Temple and the river"],
+        "duration": "2 hours",
+        "bestTime": "Sunrise",
+        "unesco": true
+      },
+      {
+        "slug": "royal-enclosure",
+        "name": "Royal Enclosure and Zenana Enclosure",
+        "type": "Ruins",
+        "interests": ["heritage"],
+        "about": "The palace area of the Vijayanagara kings, with the Mahanavami Dibba platform, the stepped tank and the Lotus Mahal. Nearby are the Elephant Stables and Hazara Rama Temple with its carved Ramayana friezes.",
+        "highlights": ["Mahanavami Dibba", "Stepped tank", "Lotus Mahal", "Elephant Stables"],
+        "duration": "2 to 3 hours",
+        "unesco": true
+      },
+      {
+        "slug": "hampi-bazaar",
+        "name": "Hampi Bazaar and Hemakuta Hill",
+        "type": "Ruins",
+        "interests": ["heritage", "culture"],
+        "about": "A long colonnaded street that once housed a market, leading east from Virupaksha Temple. Hemakuta Hill beside it is dotted with early temples and is a favourite sunset spot.",
+        "highlights": ["Colonnaded bazaar street", "Hemakuta Hill temples", "Sunset views"],
+        "duration": "1.5 hours",
+        "bestTime": "Late afternoon",
+        "unesco": true
+      },
+      {
+        "slug": "coracle-ride",
+        "name": "Coracle Ride on the Tungabhadra",
+        "type": "Experience",
+        "interests": ["water", "adventure"],
+        "about": "Round woven coracle boats ferry visitors along the Tungabhadra past boulders and riverside shrines. Rides depend on water levels.",
+        "highlights": ["Boulder-lined river", "Riverside shrines and carvings"],
+        "duration": "30 to 45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "chikmagalur",
+    "name": "Chikkamagaluru",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "hill station",
+    "tagline": "Birthplace of Indian coffee",
+    "about": "Chikkamagaluru is coffee country: legend says Baba Budan brought the first coffee seeds to India here. The district has Karnataka's highest peak, forest waterfalls and wildlife reserves.",
+    "interests": ["nature", "mountains", "adventure", "wildlife"],
+    "bestMonths": [9, 10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Chikkamagaluru has a railway station linked via Kadur, and Mangaluru airport is about 150 km away.",
+    "wiki": "Chikmagalur",
+    "tips": [
+      "Roads to Mullayanagiri are narrow and winding; set out early to avoid queues of vehicles on weekends.",
+      "Buy fresh coffee powder from local estates or the town's coffee shops."
+    ],
+    "attractions": [
+      {
+        "slug": "mullayanagiri",
+        "name": "Mullayanagiri",
+        "type": "Trek",
+        "interests": ["mountains", "adventure"],
+        "about": "The highest peak in Karnataka, topped by a small temple. A road runs most of the way and the last stretch is a climb up steps.",
+        "highlights": ["Summit temple", "Views over the Baba Budan range", "Sunrise and mist"],
+        "duration": "3 hours",
+        "bestTime": "Early morning",
+        "wiki": "Mullayanagiri"
+      },
+      {
+        "slug": "baba-budangiri",
+        "name": "Baba Budangiri",
+        "type": "Viewpoint",
+        "interests": ["spiritual", "mountains"],
+        "about": "A hill range named after the Sufi saint Baba Budan, linked to the story of coffee arriving in India. It has a shrine revered by both Hindus and Muslims.",
+        "highlights": ["Shrine of Baba Budan", "Grassy ridges", "Manikyadhara falls nearby"],
+        "duration": "Half day",
+        "wiki": "Baba Budangiri"
+      },
+      {
+        "slug": "hebbe-falls",
+        "name": "Hebbe Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A two-tier waterfall inside a coffee estate near Kemmangundi. It is usually reached by jeep followed by a short walk.",
+        "highlights": ["Two-stage falls", "Jeep ride through estates"],
+        "duration": "Half day",
+        "wiki": "Hebbe Falls"
+      },
+      {
+        "slug": "bhadra-wildlife-sanctuary",
+        "name": "Bhadra Wildlife Sanctuary",
+        "type": "Wildlife",
+        "interests": ["wildlife", "nature"],
+        "about": "A tiger reserve of moist deciduous forest around the Bhadra reservoir. Safaris may reveal elephants, gaur, deer and, with luck, tigers.",
+        "highlights": ["Jeep safari", "Bhadra reservoir", "Birdlife"],
+        "duration": "Half day",
+        "bestTime": "Early morning",
+        "wiki": "Bhadra Wildlife Sanctuary"
+      },
+      {
+        "slug": "coffee-estate-walk",
+        "name": "Coffee Estate Walk",
+        "type": "Experience",
+        "interests": ["food", "nature"],
+        "about": "Many estates and homestays offer walks through shaded coffee plantations, explaining how beans are grown, picked and processed.",
+        "highlights": ["Arabica and robusta plants", "Pepper vines on shade trees", "Fresh filter coffee"],
+        "duration": "2 hours",
+        "bestTime": "Morning"
+      }
+    ]
+  },
+  {
+    "slug": "gokarna",
+    "name": "Gokarna",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "beach town",
+    "tagline": "Temple town with quiet beaches",
+    "about": "Gokarna is an old pilgrimage town on the Karnataka coast, centred on the Mahabaleshwar Temple. South of town, a chain of crescent beaches is linked by cliff-top trails.",
+    "interests": ["beaches", "spiritual", "adventure"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Gokarna Road station on the Konkan Railway is about 10 km from town, and Goa's airports are the nearest major ones.",
+    "wiki": "Gokarna, Karnataka",
+    "tips": [
+      "Dress modestly in the temple town and save beachwear for the beaches.",
+      "Avoid swimming during the monsoon, when the sea is rough."
+    ],
+    "attractions": [
+      {
+        "slug": "mahabaleshwar-temple",
+        "name": "Mahabaleshwar Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "An ancient Shiva temple believed to house the Atmalinga, which makes Gokarna an important pilgrimage site. It stands near the town beach.",
+        "highlights": ["Atmalinga shrine", "Car Street", "Koti Teertha tank nearby"],
+        "duration": "1 hour",
+        "goodToKnow": ["Men may be asked to remove shirts to enter the inner sanctum."],
+        "wiki": "Mahabaleshwar Temple, Gokarna"
+      },
+      {
+        "slug": "om-beach",
+        "name": "Om Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A beach whose two curved bays together resemble the Om symbol when seen from above. It has cafes and calmer sections for a dip.",
+        "highlights": ["Om-shaped bays", "Rocky headland", "Sunset"],
+        "duration": "Half day",
+        "wiki": "Om Beach"
+      },
+      {
+        "slug": "kudle-beach",
+        "name": "Kudle Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A relaxed beach between town and Om Beach, popular for sunsets and beach shacks.",
+        "highlights": ["Sunset", "Cliff walk to Om Beach"],
+        "duration": "Half day",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "beach-trek",
+        "name": "Half Moon and Paradise Beach Trek",
+        "type": "Trek",
+        "interests": ["adventure", "beaches"],
+        "about": "A coastal trail from Om Beach over rocky headlands to the secluded Half Moon and Paradise beaches. Boats can bring you back if you do not want to walk both ways.",
+        "highlights": ["Cliff-top sea views", "Secluded coves"],
+        "duration": "4 to 5 hours",
+        "bestTime": "Start early morning",
+        "goodToKnow": ["Carry water and wear proper shoes; parts of the trail are steep and rocky."]
+      },
+      {
+        "slug": "mirjan-fort",
+        "name": "Mirjan Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A laterite fort about 20 km from Gokarna with moats, bastions and moss-covered walls. It is quiet and photogenic, especially after the rains.",
+        "highlights": ["Moats and ramparts", "Laterite architecture"],
+        "duration": "1 hour",
+        "wiki": "Mirjan Fort"
+      }
+    ]
+  },
+  {
+    "slug": "badami",
+    "name": "Badami, Aihole and Pattadakal",
+    "state": "Karnataka",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Cradle of Chalukya temple art",
+    "about": "Badami was the capital of the early Chalukyas, and nearby Aihole and Pattadakal hold some of the oldest surviving stone temples in India. Together they show how temple architecture evolved from the 6th to 8th centuries.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Badami has its own railway station a few kilometres from town, and Hubballi airport is about 100 km away.",
+    "offbeat": true,
+    "wiki": "Badami",
+    "tips": [
+      "Base yourself in Badami and cover Aihole and Pattadakal in a day by car.",
+      "Hire a local guide at Pattadakal to understand the different temple styles."
+    ],
+    "attractions": [
+      {
+        "slug": "badami-cave-temples",
+        "name": "Badami Cave Temples",
+        "type": "Cave",
+        "interests": ["heritage", "spiritual"],
+        "about": "Four rock-cut cave temples carved into red sandstone cliffs above Agastya Lake, dedicated to Shiva, Vishnu and the Jain tirthankaras. The sculpture is remarkably well preserved.",
+        "highlights": ["Eighteen-armed dancing Nataraja", "Vishnu seated on the serpent Shesha", "Jain cave"],
+        "duration": "2 hours",
+        "bestTime": "Morning",
+        "wiki": "Badami cave temples"
+      },
+      {
+        "slug": "agastya-lake",
+        "name": "Agastya Lake and Bhutanatha Temples",
+        "type": "Lake",
+        "interests": ["heritage", "water"],
+        "about": "A historic tank framed by sandstone cliffs, with the Bhutanatha group of temples on its eastern shore. It is especially pretty in the late afternoon.",
+        "highlights": ["Bhutanatha temples by the water", "Views of the cave cliffs"],
+        "duration": "1 hour",
+        "bestTime": "Late afternoon",
+        "wiki": "Bhutanatha group of temples"
+      },
+      {
+        "slug": "pattadakal",
+        "name": "Pattadakal",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "A group of 8th-century temples where northern and southern Indian architectural styles stand side by side. The Virupaksha Temple here was built by a Chalukya queen to commemorate a victory.",
+        "highlights": ["Virupaksha Temple", "Mallikarjuna Temple", "Papanatha Temple"],
+        "duration": "2 hours",
+        "unesco": true,
+        "wiki": "Pattadakal"
+      },
+      {
+        "slug": "aihole",
+        "name": "Aihole",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "Often called a cradle of Indian temple architecture, Aihole has over a hundred early temples. The apsidal Durga Temple is the best known.",
+        "highlights": ["Durga Temple", "Lad Khan Temple", "Ravana Phadi cave"],
+        "duration": "2 hours",
+        "wiki": "Aihole"
+      }
+    ]
+  },
+  {
+    "slug": "kochi",
+    "name": "Kochi",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Spice port of many cultures",
+    "about": "Kochi has been a trading port for centuries, and Arab, Chinese, Portuguese, Dutch, British and Jewish influences all left their mark. Fort Kochi and Mattancherry are best explored on foot, with old churches, warehouses, art galleries and cafes.",
+    "interests": ["heritage", "culture", "food", "water"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Cochin International Airport at Nedumbassery is about 40 km from Fort Kochi, and Ernakulam Junction is the main railway station.",
+    "iconic": true,
+    "wiki": "Kochi",
+    "themes": ["chinese-fishing-nets", "mattancherry-palace", "paradesi-synagogue"],
+    "tips": [
+      "Take the public ferry between Ernakulam and Fort Kochi; it is cheap and scenic.",
+      "If you visit between December and March in a Biennale year, the Kochi-Muziris Biennale fills the old warehouses with contemporary art."
+    ],
+    "attractions": [
+      {
+        "slug": "chinese-fishing-nets",
+        "name": "Chinese Fishing Nets",
+        "type": "Experience",
+        "interests": ["culture", "water"],
+        "about": "Large cantilevered shore-operated fishing nets that line the Fort Kochi waterfront, a symbol of the city. Fishermen still operate some of them.",
+        "highlights": ["Nets being lowered and raised", "Fresh catch sold nearby", "Sunset on the waterfront"],
+        "duration": "1 hour",
+        "bestTime": "Sunset",
+        "wiki": "Chinese fishing nets"
+      },
+      {
+        "slug": "mattancherry-palace",
+        "name": "Mattancherry Palace (Dutch Palace)",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A palace built by the Portuguese and gifted to the Raja of Kochi, later renovated by the Dutch. It is known for its Hindu temple murals depicting scenes from the Ramayana.",
+        "highlights": ["Ramayana murals", "Royal portraits", "Coronation hall"],
+        "duration": "1 hour",
+        "wiki": "Mattancherry Palace"
+      },
+      {
+        "slug": "paradesi-synagogue",
+        "name": "Paradesi Synagogue",
+        "type": "Synagogue",
+        "interests": ["heritage", "culture"],
+        "about": "Built in 1568, it is the oldest active synagogue in the Commonwealth of Nations. It sits at the end of Jew Town, a lane of antique and spice shops.",
+        "highlights": ["Hand-painted Chinese floor tiles", "Belgian chandeliers", "Jew Town lanes"],
+        "duration": "1 hour",
+        "goodToKnow": ["It is closed to visitors on Fridays, Saturdays and Jewish holidays."],
+        "wiki": "Paradesi Synagogue"
+      },
+      {
+        "slug": "st-francis-church",
+        "name": "St. Francis Church",
+        "type": "Church",
+        "interests": ["heritage"],
+        "about": "One of the oldest European-built churches in India, originally built by the Portuguese in the early 1500s. Vasco da Gama was first buried here before his remains were taken to Portugal.",
+        "highlights": ["Vasco da Gama's original grave site", "Dutch and Portuguese tombstones"],
+        "duration": "30 minutes",
+        "wiki": "St. Francis Church, Kochi"
+      },
+      {
+        "slug": "kathakali-show",
+        "name": "Kathakali Performance",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "Several cultural centres in Fort Kochi stage short evening Kathakali shows for visitors. Arrive early to watch the artists apply their elaborate make-up.",
+        "highlights": ["Make-up session", "Expressive storytelling through gesture", "Live percussion"],
+        "duration": "2 hours",
+        "bestTime": "Evening",
+        "wiki": "Kathakali"
+      }
+    ]
+  },
+  {
+    "slug": "munnar",
+    "name": "Munnar",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "hill station",
+    "tagline": "Rolling tea gardens",
+    "about": "Munnar sits high in the Western Ghats, surrounded by endless tea estates first planted during British times. Cool weather, misty peaks and wildlife like the Nilgiri tahr make it one of Kerala's favourite hill stations.",
+    "interests": ["mountains", "nature", "wildlife", "adventure"],
+    "bestMonths": [9, 10, 11, 12, 1, 2, 3, 4, 5],
+    "idealDays": 3,
+    "gettingThere": "Cochin International Airport is about 110 km away (around 4 hours by road), and Aluva is the nearest convenient railway station.",
+    "iconic": true,
+    "wiki": "Munnar",
+    "themes": ["eravikulam-national-park", "tea-museum", "top-station"],
+    "tips": [
+      "Carry a light jacket; mornings and nights are cool through the year.",
+      "Mountain roads are slow, so plan fewer sights per day."
+    ],
+    "attractions": [
+      {
+        "slug": "eravikulam-national-park",
+        "name": "Eravikulam National Park",
+        "type": "National Park",
+        "interests": ["wildlife", "nature"],
+        "about": "A high-altitude park of grassland and shola forest that protects the endangered Nilgiri tahr. Anamudi, the highest peak in South India, rises on its edge.",
+        "highlights": ["Nilgiri tahr", "Views of Anamudi", "Neelakurinji, which blooms once every 12 years"],
+        "duration": "Half day",
+        "bestTime": "Morning",
+        "goodToKnow": ["The park usually closes for a few weeks in early spring during the tahr calving season."],
+        "wiki": "Eravikulam National Park"
+      },
+      {
+        "slug": "tea-museum",
+        "name": "Tea Museum",
+        "type": "Museum",
+        "interests": ["culture", "food"],
+        "about": "A museum run by Kanan Devan Hills Plantations that tells the story of tea in Munnar. You can see how tea leaves are processed and taste fresh brews.",
+        "highlights": ["Tea processing demonstration", "Old plantation artefacts", "Tea tasting"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "top-station",
+        "name": "Top Station",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "A viewpoint on the Kerala-Tamil Nadu border with views down into the Tamil Nadu plains. It once had a ropeway that carried tea down the slopes.",
+        "highlights": ["Valley views", "Clouds below the ridge"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Morning, before mist rolls in",
+        "wiki": "Top Station"
+      },
+      {
+        "slug": "mattupetty-dam",
+        "name": "Mattupetty Dam",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A reservoir on the road to Top Station, ringed by tea gardens and forest. Boating is popular, and elephants are sometimes seen near the shores.",
+        "highlights": ["Boating", "Echo Point nearby", "Tea gardens on the drive"],
+        "duration": "1.5 hours",
+        "wiki": "Mattupetty Dam"
+      },
+      {
+        "slug": "tea-estate-walk",
+        "name": "Tea Estate Walk",
+        "type": "Experience",
+        "interests": ["nature", "adventure"],
+        "about": "Guided walks and short treks through the tea estates are the best way to enjoy Munnar's landscapes. Many homestays can arrange a local guide.",
+        "highlights": ["Tea pluckers at work", "Ridge-top views", "Birdwatching"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning"
+      }
+    ]
+  },
+  {
+    "slug": "alleppey",
+    "name": "Alappuzha (Alleppey)",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Houseboats on the backwaters",
+    "about": "Alappuzha is the gateway to Kerala's backwaters, a web of canals, lakes and paddy fields. Spending a night on a traditional houseboat is the classic way to experience it.",
+    "interests": ["water", "nature", "culture", "food"],
+    "bestMonths": [9, 10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Alappuzha has its own railway station, and Cochin International Airport is about 85 km away.",
+    "iconic": true,
+    "wiki": "Alappuzha",
+    "themes": ["houseboat-cruise", "kuttanad", "nehru-trophy-boat-race"],
+    "tips": [
+      "Choose a licensed houseboat operator and confirm what meals and route are included.",
+      "A shikara or canoe ride gets into narrow canals that big houseboats cannot reach."
+    ],
+    "attractions": [
+      {
+        "slug": "houseboat-cruise",
+        "name": "Houseboat Cruise",
+        "type": "Backwaters",
+        "interests": ["water", "nature"],
+        "about": "Kettuvallams were once rice barges; today they are converted into houseboats with bedrooms and a cook on board. An overnight cruise drifts past villages, churches and paddy fields.",
+        "highlights": ["Kerala meals cooked on board", "Village life along the banks", "Sunset on the lake"],
+        "duration": "Overnight",
+        "wiki": "Kettuvallam"
+      },
+      {
+        "slug": "kuttanad",
+        "name": "Kuttanad",
+        "type": "Backwaters",
+        "interests": ["nature", "culture"],
+        "about": "Known as the rice bowl of Kerala, Kuttanad is notable for farming below sea level. Its paddy fields are separated from the canals by narrow dykes.",
+        "highlights": ["Below-sea-level paddy fields", "Canoe rides through narrow canals", "Toddy shops"],
+        "duration": "Half day",
+        "wiki": "Kuttanad"
+      },
+      {
+        "slug": "vembanad-lake",
+        "name": "Vembanad Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "The longest lake in India, stretching from Alappuzha towards Kochi. Houseboats cruise its wide waters and many resorts line its shores.",
+        "highlights": ["Wide open waters", "Kumarakom bird sanctuary on the far shore"],
+        "duration": "Half day",
+        "wiki": "Vembanad"
+      },
+      {
+        "slug": "alappuzha-beach",
+        "name": "Alappuzha Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "The town beach has an old pier stretching into the sea and a lighthouse nearby. It is a pleasant place for an evening walk.",
+        "highlights": ["Old pier", "Alappuzha lighthouse", "Sunset"],
+        "duration": "1 hour",
+        "bestTime": "Evening",
+        "wiki": "Alappuzha Beach"
+      },
+      {
+        "slug": "nehru-trophy-boat-race",
+        "name": "Nehru Trophy Boat Race",
+        "type": "Festival",
+        "interests": ["culture", "water"],
+        "about": "Held on Punnamada Lake every August, this race features long snake boats with dozens of oarsmen rowing to rhythmic songs. It is the most famous boat race in Kerala.",
+        "highlights": ["Chundan vallam snake boats", "Vanchipattu boat songs", "Huge crowds"],
+        "duration": "Full day",
+        "goodToKnow": ["It is traditionally held on the second Saturday of August; book stays well ahead."],
+        "wiki": "Nehru Trophy Boat Race"
+      }
+    ]
+  },
+  {
+    "slug": "varkala",
+    "name": "Varkala",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "beach town",
+    "tagline": "Red cliffs above the sea",
+    "about": "Varkala is known for its dramatic laterite cliffs that drop straight to the beach, a rare sight on India's coast. It is also a pilgrimage town, with a holy beach and an ancient Vishnu temple.",
+    "interests": ["beaches", "spiritual", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Varkala Sivagiri railway station is a short auto ride from the cliff, and Thiruvananthapuram airport is about 50 km away.",
+    "wiki": "Varkala",
+    "tips": [
+      "The sea can have strong currents; swim only where lifeguards are on duty.",
+      "The cliff path has no railings in places, so take care at night."
+    ],
+    "attractions": [
+      {
+        "slug": "varkala-cliff",
+        "name": "North Cliff",
+        "type": "Viewpoint",
+        "interests": ["beaches", "food"],
+        "about": "A walkway along the top of the cliff lined with cafes, guesthouses and shops, looking out over the Arabian Sea. It is the social heart of Varkala.",
+        "highlights": ["Sunset over the sea", "Seafood cafes", "Cliff-top walk"],
+        "duration": "2 hours",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "papanasam-beach",
+        "name": "Papanasam Beach",
+        "type": "Beach",
+        "interests": ["beaches", "spiritual"],
+        "about": "The main beach below the cliffs, considered sacred; Hindus come here to perform rites for their ancestors. Natural springs trickle from the cliff face.",
+        "highlights": ["Cliff-backed beach", "Ritual bathing area", "Springs from the cliffs"],
+        "duration": "2 hours",
+        "wiki": "Varkala Beach"
+      },
+      {
+        "slug": "janardanaswamy-temple",
+        "name": "Janardanaswamy Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "An ancient temple to Vishnu near the beach, an important pilgrimage site in Kerala.",
+        "highlights": ["Traditional Kerala temple architecture", "Temple tank"],
+        "duration": "45 minutes",
+        "goodToKnow": ["Entry to the inner temple is restricted to Hindus, and a traditional dress code applies."],
+        "wiki": "Janardanaswamy Temple"
+      },
+      {
+        "slug": "kappil-beach",
+        "name": "Kappil Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A quieter beach north of Varkala where a backwater lake meets the sea. It is a peaceful spot for sunset.",
+        "highlights": ["Backwater meeting the sea", "Uncrowded shore"],
+        "duration": "1.5 hours",
+        "bestTime": "Evening"
+      }
+    ]
+  },
+  {
+    "slug": "thekkady",
+    "name": "Thekkady",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "national park",
+    "tagline": "Elephants and spice gardens",
+    "about": "Thekkady is the base for Periyar Tiger Reserve, a forest around a large artificial lake. The surrounding hills are covered in cardamom, pepper and other spice plantations.",
+    "interests": ["wildlife", "nature", "adventure", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Kottayam, about 110 km away, is the nearest major railway station, and Madurai airport is about 140 km away.",
+    "wiki": "Thekkady",
+    "tips": [
+      "Book the Periyar boat ride and guided walks early, as numbers are limited.",
+      "Buy spices from estate shops rather than roadside stalls for better quality."
+    ],
+    "attractions": [
+      {
+        "slug": "periyar-tiger-reserve",
+        "name": "Periyar Tiger Reserve",
+        "type": "National Park",
+        "interests": ["wildlife", "nature"],
+        "about": "A protected forest in the Cardamom Hills known for elephants, gaur, sambar and rich birdlife. Tigers live here but are rarely seen.",
+        "highlights": ["Elephant herds", "Guided nature walks", "Bamboo rafting"],
+        "duration": "Half day",
+        "bestTime": "Early morning",
+        "wiki": "Periyar National Park"
+      },
+      {
+        "slug": "periyar-lake-boating",
+        "name": "Boat Ride on Periyar Lake",
+        "type": "Experience",
+        "interests": ["water", "wildlife"],
+        "about": "Boats run by the forest department cruise the lake created by the Mullaperiyar dam. Animals often come to the water's edge to drink.",
+        "highlights": ["Dead tree stumps rising from the water", "Wildlife on the banks"],
+        "duration": "1.5 hours",
+        "bestTime": "First boat in the morning"
+      },
+      {
+        "slug": "spice-plantation-tour",
+        "name": "Spice Plantation Tour",
+        "type": "Experience",
+        "interests": ["food", "nature"],
+        "about": "Guided tours of local plantations show cardamom, pepper, cinnamon, nutmeg and other spices growing. Most end with a chance to buy fresh spices.",
+        "highlights": ["Cardamom plants", "Pepper vines", "Fresh spice shopping"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "kalaripayattu-show",
+        "name": "Kalaripayattu Show",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "Kumily has evening shows of Kalaripayattu, Kerala's traditional martial art, with displays of sword and staff fighting.",
+        "highlights": ["Weapon displays", "Acrobatic moves"],
+        "duration": "1 hour",
+        "bestTime": "Evening",
+        "wiki": "Kalaripayattu"
+      }
+    ]
+  },
+  {
+    "slug": "wayanad",
+    "name": "Wayanad",
+    "state": "Kerala",
+    "region": "south",
+    "kind": "hill station",
+    "tagline": "Forests, caves and peaks",
+    "about": "Wayanad is a green highland district of forests, plantations and tribal heritage on Kerala's border with Karnataka and Tamil Nadu. It has prehistoric cave carvings, wildlife sanctuaries and good trekking.",
+    "interests": ["nature", "wildlife", "adventure", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5],
+    "idealDays": 3,
+    "gettingThere": "Kozhikode (Calicut) railway station and Calicut airport are the nearest, roughly 75 to 100 km from Kalpetta.",
+    "wiki": "Wayanad district",
+    "tips": [
+      "Check local advisories in the monsoon; parts of the district are prone to landslides.",
+      "Permits for Chembra Peak and some treks are limited and issued only in the morning."
+    ],
+    "attractions": [
+      {
+        "slug": "edakkal-caves",
+        "name": "Edakkal Caves",
+        "type": "Cave",
+        "interests": ["heritage", "adventure"],
+        "about": "Natural rock shelters high on Ambukuthi Mala with ancient carvings of human figures, animals and symbols. Reaching them involves a steep uphill walk.",
+        "highlights": ["Prehistoric petroglyphs", "Views from the hill"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Morning",
+        "wiki": "Edakkal Caves"
+      },
+      {
+        "slug": "chembra-peak",
+        "name": "Chembra Peak",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "The highest peak in Wayanad, known for a heart-shaped lake along the trail. The walk crosses tea estates and grassland.",
+        "highlights": ["Heart-shaped lake", "Grassland ridges"],
+        "duration": "4 to 5 hours",
+        "bestTime": "Early morning",
+        "wiki": "Chembra Peak"
+      },
+      {
+        "slug": "banasura-sagar-dam",
+        "name": "Banasura Sagar Dam",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "One of the largest earth dams in India, its reservoir is dotted with small islands. Boating is available.",
+        "highlights": ["Island-studded reservoir", "Speed and pedal boats", "Banasura hills"],
+        "duration": "2 hours",
+        "wiki": "Banasura Sagar Dam"
+      },
+      {
+        "slug": "wayanad-wildlife-sanctuary",
+        "name": "Wayanad Wildlife Sanctuary",
+        "type": "Wildlife",
+        "interests": ["wildlife", "nature"],
+        "about": "Part of the Nilgiri Biosphere Reserve, this sanctuary at Muthanga and Tholpetty is known for elephants, gaur and deer. Jeep safaris run in the mornings and evenings.",
+        "highlights": ["Wild elephants", "Bamboo forests", "Jeep safari"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning",
+        "wiki": "Wayanad Wildlife Sanctuary"
+      },
+      {
+        "slug": "thirunelli-temple",
+        "name": "Thirunelli Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "An ancient Vishnu temple set in forest at the foot of the Brahmagiri hills. Pilgrims perform ancestral rites at the nearby Papanashini stream.",
+        "highlights": ["Forest setting", "Papanashini stream"],
+        "duration": "1.5 hours",
+        "wiki": "Thirunelli Temple"
+      }
+    ]
+  },
+  {
+    "slug": "chennai",
+    "name": "Chennai",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Temples, beaches and filter coffee",
+    "about": "Tamil Nadu's capital is a coastal city of old temples, colonial buildings, Carnatic music and famous South Indian food. It is also the main gateway to Mahabalipuram and Puducherry.",
+    "interests": ["culture", "food", "heritage", "beaches"],
+    "bestMonths": [11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Chennai International Airport is about 15 km from the centre, and Chennai Central and Chennai Egmore are the main railway stations.",
+    "wiki": "Chennai",
+    "tips": [
+      "Visit in December and January to catch the Margazhi music and dance season.",
+      "Mylapore is the best area for traditional breakfasts and filter coffee."
+    ],
+    "attractions": [
+      {
+        "slug": "marina-beach",
+        "name": "Marina Beach",
+        "type": "Beach",
+        "interests": ["beaches", "food"],
+        "about": "One of the longest urban beaches in the world, running along the city's eastern edge. Evenings bring families, food stalls and kite flyers.",
+        "highlights": ["Evening crowds and snacks", "Promenade with statues and memorials"],
+        "duration": "1.5 hours",
+        "bestTime": "Early morning or evening",
+        "goodToKnow": ["Swimming is not safe here because of strong currents."],
+        "wiki": "Marina Beach"
+      },
+      {
+        "slug": "kapaleeshwarar-temple",
+        "name": "Kapaleeshwarar Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A Dravidian-style Shiva temple in Mylapore with a colourful gopuram covered in sculptures. The surrounding streets are full of flower, brass and silk shops.",
+        "highlights": ["Painted gopuram", "Temple tank", "Mylapore market streets"],
+        "duration": "1 hour",
+        "bestTime": "Morning or evening",
+        "wiki": "Kapaleeshwarar Temple"
+      },
+      {
+        "slug": "fort-st-george",
+        "name": "Fort St. George",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "The first English fortress in India, founded in 1644, which grew into the city of Madras. It houses the state legislature, a museum and St. Mary's Church, the oldest Anglican church east of Suez.",
+        "highlights": ["Fort Museum", "St. Mary's Church"],
+        "duration": "2 hours",
+        "wiki": "Fort St. George, India"
+      },
+      {
+        "slug": "government-museum-chennai",
+        "name": "Government Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "One of the oldest museums in India, at Egmore. Its bronze gallery holds an outstanding collection of Chola bronzes.",
+        "highlights": ["Chola bronzes", "Amaravati sculptures", "Indo-Saracenic buildings"],
+        "duration": "2 to 3 hours",
+        "wiki": "Government Museum, Chennai"
+      },
+      {
+        "slug": "dakshinachitra",
+        "name": "DakshinaChitra",
+        "type": "Museum",
+        "interests": ["culture", "heritage"],
+        "about": "A living-history museum on the East Coast Road with relocated traditional homes from across South India. Craft demonstrations and workshops are often held.",
+        "highlights": ["Traditional homes from four southern states", "Craft demonstrations"],
+        "duration": "2 to 3 hours",
+        "wiki": "DakshinaChitra"
+      }
+    ]
+  },
+  {
+    "slug": "mahabalipuram",
+    "name": "Mahabalipuram",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "beach town",
+    "tagline": "Pallava rock art by the sea",
+    "about": "Mamallapuram was a busy Pallava port in the 7th and 8th centuries, and its rock-cut temples and reliefs are a UNESCO World Heritage Site. It is an easy trip from Chennai along the coast.",
+    "interests": ["heritage", "beaches", "culture"],
+    "bestMonths": [11, 12, 1, 2],
+    "idealDays": 1,
+    "gettingThere": "Chennai airport is about 55 km away along the East Coast Road, and Chengalpattu is the nearest major railway station.",
+    "wiki": "Mamallapuram",
+    "tips": [
+      "Start early to see the monuments before the heat and crowds.",
+      "The Mamallapuram Dance Festival is held against the monuments in December and January."
+    ],
+    "attractions": [
+      {
+        "slug": "shore-temple",
+        "name": "Shore Temple",
+        "type": "Temple",
+        "interests": ["heritage", "beaches"],
+        "about": "A granite temple built in the early 8th century right on the shoreline, one of the oldest structural stone temples in South India.",
+        "highlights": ["Twin shrines to Shiva", "Reclining Vishnu", "Rows of Nandi sculptures"],
+        "duration": "1 hour",
+        "bestTime": "Early morning",
+        "unesco": true,
+        "wiki": "Shore Temple"
+      },
+      {
+        "slug": "arjunas-penance",
+        "name": "Arjuna's Penance",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "A huge open-air rock relief carved on two boulders, showing gods, people and animals. It is read either as the descent of the Ganga or as Arjuna's penance.",
+        "highlights": ["Life-size elephants", "Ascetic cat parody", "Natural cleft representing the river"],
+        "duration": "45 minutes",
+        "unesco": true,
+        "wiki": "Descent of the Ganges (Mahabalipuram)"
+      },
+      {
+        "slug": "pancha-rathas",
+        "name": "Pancha Rathas",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "Five monolithic temples, each carved from a single rock, named after the Pandavas and Draupadi. They show early experiments in South Indian temple forms.",
+        "highlights": ["Five rock-cut rathas", "Stone elephant, lion and Nandi"],
+        "duration": "1 hour",
+        "unesco": true,
+        "wiki": "Pancha Rathas"
+      },
+      {
+        "slug": "krishnas-butter-ball",
+        "name": "Krishna's Butter Ball",
+        "type": "Monument",
+        "interests": ["nature", "heritage"],
+        "about": "A giant boulder balanced on a slope, seemingly about to roll. Nearby are cave temples and the Ganesha Ratha.",
+        "highlights": ["Balancing boulder", "Nearby cave temples"],
+        "duration": "30 minutes",
+        "wiki": "Krishna's Butterball"
+      }
+    ]
+  },
+  {
+    "slug": "madurai",
+    "name": "Madurai",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "city",
+    "tagline": "City of the Meenakshi Temple",
+    "about": "Madurai is one of the oldest continuously inhabited cities in India, linked with Tamil Sangam literature. Life revolves around the vast Meenakshi Amman Temple, and the city is known for its street food late into the night.",
+    "interests": ["spiritual", "heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Madurai airport is about 12 km from the city centre, and Madurai Junction is well connected by rail.",
+    "iconic": true,
+    "wiki": "Madurai",
+    "themes": ["meenakshi-temple", "thirumalai-nayakkar-mahal", "gandhi-memorial-museum"],
+    "tips": [
+      "Phones and cameras are not allowed inside the Meenakshi Temple; use the lockers outside.",
+      "Try jigarthanda, a cold milk drink that is a Madurai speciality."
+    ],
+    "attractions": [
+      {
+        "slug": "meenakshi-temple",
+        "name": "Meenakshi Amman Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A huge temple complex dedicated to Meenakshi and Sundareswarar, with 14 gopurams covered in brightly painted sculptures. It is one of the most important temples in Tamil Nadu.",
+        "highlights": ["Painted gopurams", "Hall of a Thousand Pillars", "Golden Lotus Tank", "Night ceremony of the deities"],
+        "duration": "3 hours",
+        "bestTime": "Early morning or evening",
+        "goodToKnow": ["Dress modestly; shoulders and knees should be covered."],
+        "wiki": "Meenakshi Temple"
+      },
+      {
+        "slug": "thirumalai-nayakkar-mahal",
+        "name": "Thirumalai Nayakkar Mahal",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A 17th-century palace built by King Thirumalai Nayak, blending Dravidian and Islamic styles. Its courtyard is ringed by giant pillars.",
+        "highlights": ["Massive pillars", "Stucco-decorated domes", "Evening light and sound show"],
+        "duration": "1 hour",
+        "wiki": "Thirumalai Nayakkar Mahal"
+      },
+      {
+        "slug": "gandhi-memorial-museum",
+        "name": "Gandhi Memorial Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Housed in a former palace, this museum tells the story of India's freedom struggle and Gandhi's life. It displays the blood-stained cloth he wore when he was assassinated.",
+        "highlights": ["Gandhi's blood-stained dhoti", "Freedom struggle gallery"],
+        "duration": "1.5 hours",
+        "wiki": "Gandhi Memorial Museum, Madurai"
+      },
+      {
+        "slug": "teppakulam",
+        "name": "Vandiyur Mariamman Teppakulam",
+        "type": "Lake",
+        "interests": ["spiritual", "culture"],
+        "about": "A huge temple tank with a shrine on a central island. It comes alive during the Float Festival in January or February, when deities are taken out on illuminated rafts.",
+        "highlights": ["Central island mandapam", "Float Festival"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "thiruparankundram",
+        "name": "Thiruparankundram Murugan Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "One of the six abodes of Lord Murugan, partly cut into a rocky hill on the edge of Madurai.",
+        "highlights": ["Rock-cut sanctum", "Hill setting"],
+        "duration": "1.5 hours",
+        "wiki": "Thiruparankundram Murugan Temple"
+      }
+    ]
+  },
+  {
+    "slug": "thanjavur",
+    "name": "Thanjavur",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Seat of the great Cholas",
+    "about": "Thanjavur was the capital of the Chola dynasty and is famous for the Brihadisvara Temple, a masterpiece of Chola architecture. The town is also known for Tanjore paintings, bronze casting and Carnatic music.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Thanjavur Junction is well connected by rail, and Tiruchirappalli airport is about 60 km away.",
+    "wiki": "Thanjavur",
+    "tips": [
+      "Visit the Big Temple at sunset when the granite glows golden.",
+      "Combine Thanjavur with Darasuram and Gangaikonda Cholapuram to see all three Great Living Chola Temples."
+    ],
+    "attractions": [
+      {
+        "slug": "brihadisvara-temple",
+        "name": "Brihadisvara Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "Built by Raja Raja Chola I and completed in 1010, this granite temple has one of the tallest temple towers in India. It is part of the Great Living Chola Temples UNESCO site.",
+        "highlights": ["Towering vimana", "Giant monolithic Nandi", "Chola frescoes"],
+        "duration": "2 hours",
+        "bestTime": "Late afternoon",
+        "unesco": true,
+        "wiki": "Brihadisvara Temple, Thanjavur"
+      },
+      {
+        "slug": "thanjavur-palace",
+        "name": "Thanjavur Maratha Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A palace complex built by the Nayaks and later the Marathas who ruled Thanjavur. It contains an art gallery of Chola bronzes and a bell tower with views over town.",
+        "highlights": ["Art gallery with Chola bronzes", "Durbar hall", "Bell tower"],
+        "duration": "1.5 hours",
+        "wiki": "Thanjavur Maratha Palace"
+      },
+      {
+        "slug": "saraswathi-mahal-library",
+        "name": "Saraswathi Mahal Library",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "One of the oldest libraries in Asia, inside the palace complex, with palm-leaf manuscripts and rare books in many languages.",
+        "highlights": ["Palm-leaf manuscripts", "Old maps and illustrated books"],
+        "duration": "45 minutes",
+        "wiki": "Saraswathi Mahal Library"
+      },
+      {
+        "slug": "airavatesvara-temple",
+        "name": "Airavatesvara Temple, Darasuram",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A 12th-century Chola temple near Kumbakonam, about 35 km from Thanjavur, known for its fine stone carvings. Its entrance steps are said to produce musical notes.",
+        "highlights": ["Chariot-shaped mandapa", "Miniature carvings", "Musical steps"],
+        "duration": "1.5 hours",
+        "unesco": true,
+        "wiki": "Airavatesvara Temple"
+      },
+      {
+        "slug": "gangaikonda-cholapuram",
+        "name": "Gangaikonda Cholapuram",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "The capital built by Rajendra Chola I, whose great Shiva temple rivals the one at Thanjavur. It is quieter and less visited.",
+        "highlights": ["Curved vimana", "Large Nandi", "Fine sculptures"],
+        "duration": "1.5 hours",
+        "unesco": true,
+        "wiki": "Gangaikonda Cholapuram"
+      }
+    ]
+  },
+  {
+    "slug": "rameswaram",
+    "name": "Rameswaram",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "pilgrimage",
+    "tagline": "Island of the Ramanathaswamy",
+    "about": "Rameswaram is an island town in the Gulf of Mannar and one of the Char Dham pilgrimage sites. It is closely linked with the Ramayana and was the hometown of former President A. P. J. Abdul Kalam.",
+    "interests": ["spiritual", "heritage", "beaches"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Rameswaram railway station is connected to the mainland across the Pamban bridge, and Madurai airport is about 170 km away.",
+    "wiki": "Rameswaram",
+    "tips": [
+      "Pilgrims bathe in the temple's holy wells, so carry a change of clothes.",
+      "Visit Dhanushkodi in daylight; the area is remote and windy."
+    ],
+    "attractions": [
+      {
+        "slug": "ramanathaswamy-temple",
+        "name": "Ramanathaswamy Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A Jyotirlinga shrine to Shiva, believed to have been worshipped by Rama. It is famous for its long pillared corridors and holy wells.",
+        "highlights": ["Long pillared corridors", "22 holy wells (theerthams)", "Jyotirlinga"],
+        "duration": "3 hours",
+        "bestTime": "Early morning",
+        "wiki": "Ramanathaswamy Temple"
+      },
+      {
+        "slug": "pamban-bridge",
+        "name": "Pamban Bridge",
+        "type": "Viewpoint",
+        "interests": ["water", "heritage"],
+        "about": "The rail and road bridges linking Rameswaram island to the mainland across the sea. The drive across the road bridge gives a fine view of the rail bridge and the turquoise strait.",
+        "highlights": ["Sea views from the road bridge", "Trains crossing the sea"],
+        "duration": "30 minutes",
+        "wiki": "Pamban Bridge"
+      },
+      {
+        "slug": "dhanushkodi",
+        "name": "Dhanushkodi",
+        "type": "Beach",
+        "interests": ["beaches", "heritage"],
+        "about": "A ghost town at the tip of the island, destroyed by a cyclone in 1964. A road now runs to Arichal Munai, where the Bay of Bengal meets the Indian Ocean.",
+        "highlights": ["Ruined church and railway station", "Arichal Munai land's end", "Two seas meeting"],
+        "duration": "Half day",
+        "wiki": "Dhanushkodi"
+      },
+      {
+        "slug": "kalam-memorial",
+        "name": "Dr. A. P. J. Abdul Kalam Memorial",
+        "type": "Museum",
+        "interests": ["culture"],
+        "about": "A memorial at Pei Karumbu honouring the former President and scientist, with exhibits on his life and India's space and missile programmes.",
+        "highlights": ["Personal belongings", "Missile and rocket models"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "kanyakumari",
+    "name": "Kanyakumari",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Where three seas meet",
+    "about": "Kanyakumari sits at the southern tip of mainland India, where the Arabian Sea, Bay of Bengal and Indian Ocean meet. It is one of the few places where you can watch the sun both rise and set over the sea.",
+    "interests": ["spiritual", "beaches", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Kanyakumari has its own railway station, and Thiruvananthapuram airport is about 90 km away.",
+    "wiki": "Kanyakumari",
+    "tips": [
+      "Ferries to the Vivekananda Rock Memorial can have long queues; go early.",
+      "Find a spot on the shore before dawn for the sunrise."
+    ],
+    "attractions": [
+      {
+        "slug": "vivekananda-rock-memorial",
+        "name": "Vivekananda Rock Memorial",
+        "type": "Monument",
+        "interests": ["spiritual", "heritage"],
+        "about": "A memorial on a rock island where Swami Vivekananda is believed to have meditated in 1892. It is reached by ferry.",
+        "highlights": ["Meditation hall", "Shripada Mandapam", "Views back to the mainland"],
+        "duration": "2 hours",
+        "wiki": "Vivekananda Rock Memorial"
+      },
+      {
+        "slug": "thiruvalluvar-statue",
+        "name": "Thiruvalluvar Statue",
+        "type": "Monument",
+        "interests": ["culture", "heritage"],
+        "about": "A 133-foot stone statue of the Tamil poet Thiruvalluvar on an islet beside the Vivekananda Rock. The height matches the 133 chapters of his Thirukkural.",
+        "highlights": ["Giant stone statue", "Sea views"],
+        "duration": "1 hour",
+        "wiki": "Thiruvalluvar Statue"
+      },
+      {
+        "slug": "kumari-amman-temple",
+        "name": "Kumari Amman Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "An ancient shrine on the shore dedicated to the goddess Kanya Kumari, after whom the town is named.",
+        "highlights": ["Seaside temple", "Diamond nose ring of the goddess"],
+        "duration": "1 hour",
+        "goodToKnow": ["Men are expected to remove their shirts before entering."]
+      },
+      {
+        "slug": "padmanabhapuram-palace",
+        "name": "Padmanabhapuram Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "The former palace of the Travancore rulers, about 35 km away, and a fine example of traditional Kerala wooden architecture. It lies in Tamil Nadu but is maintained by the Kerala government.",
+        "highlights": ["Carved wooden ceilings", "Mica windows", "Murals"],
+        "duration": "2 hours",
+        "goodToKnow": ["It is closed on Mondays."],
+        "wiki": "Padmanabhapuram Palace"
+      }
+    ]
+  },
+  {
+    "slug": "ooty",
+    "name": "Ooty",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "hill station",
+    "tagline": "Queen of the Nilgiris",
+    "about": "Udhagamandalam was the summer retreat of the Madras Presidency, and colonial cottages, gardens and tea estates still define it. The toy train climbing up from Mettupalayam is a highlight in itself.",
+    "interests": ["mountains", "nature", "heritage"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Coimbatore airport is about 90 km away; Mettupalayam station connects with the Nilgiri Mountain Railway up to Ooty.",
+    "wiki": "Ooty",
+    "tips": [
+      "Book the Nilgiri Mountain Railway well in advance, especially in summer.",
+      "May is the busiest month because of the flower show; expect crowds and traffic."
+    ],
+    "attractions": [
+      {
+        "slug": "nilgiri-mountain-railway",
+        "name": "Nilgiri Mountain Railway",
+        "type": "Experience",
+        "interests": ["heritage", "mountains"],
+        "about": "A metre-gauge rack railway that climbs from Mettupalayam to Ooty through tunnels, bridges and forests. It is part of the Mountain Railways of India UNESCO site.",
+        "highlights": ["Rack-and-pinion section", "Tunnels and viaducts", "Coonoor station"],
+        "duration": "About 5 hours uphill",
+        "unesco": true,
+        "wiki": "Nilgiri Mountain Railway"
+      },
+      {
+        "slug": "botanical-garden-ooty",
+        "name": "Government Botanical Garden",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "Terraced gardens laid out in the 19th century on the slopes of Doddabetta, home to the annual flower show in May.",
+        "highlights": ["Fossilised tree trunk", "Italian garden", "Annual flower show"],
+        "duration": "2 hours",
+        "wiki": "Government Botanical Garden, Udhagamandalam"
+      },
+      {
+        "slug": "doddabetta",
+        "name": "Doddabetta Peak",
+        "type": "Viewpoint",
+        "interests": ["mountains"],
+        "about": "The highest peak in the Nilgiris, with a viewing tower overlooking the hills and valleys.",
+        "highlights": ["Telescope house", "Nilgiri views"],
+        "duration": "1.5 hours",
+        "bestTime": "Morning",
+        "wiki": "Doddabetta"
+      },
+      {
+        "slug": "ooty-lake",
+        "name": "Ooty Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "An artificial lake built in the 1820s and lined with eucalyptus trees. It is a popular spot for boating.",
+        "highlights": ["Rowing and pedal boats", "Lakeside walk"],
+        "duration": "1.5 hours",
+        "wiki": "Ooty Lake"
+      },
+      {
+        "slug": "pykara",
+        "name": "Pykara",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A river, waterfall and lake about 20 km from Ooty, surrounded by grasslands and pine forests.",
+        "highlights": ["Pykara Falls", "Boat house on Pykara Lake", "Pine forest on the way"],
+        "duration": "Half day",
+        "wiki": "Pykara"
+      }
+    ]
+  },
+  {
+    "slug": "auroville",
+    "name": "Auroville",
+    "state": "Tamil Nadu",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Experimental township near Puducherry",
+    "about": "Auroville is an experimental township founded in 1968 by Mirra Alfassa, known as The Mother, as a place for people from all nations to live together. It lies a few kilometres north of Puducherry, mostly within Tamil Nadu.",
+    "interests": ["spiritual", "culture", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Auroville is about 10 km from Puducherry railway station, and Chennai airport is about 150 km away.",
+    "offbeat": true,
+    "wiki": "Auroville",
+    "tips": [
+      "Start at the Visitors Centre to understand the township and get a viewing pass for the Matrimandir.",
+      "Inner-chamber visits to the Matrimandir must be booked in advance and are limited."
+    ],
+    "attractions": [
+      {
+        "slug": "matrimandir",
+        "name": "Matrimandir",
+        "type": "Monument",
+        "interests": ["spiritual"],
+        "about": "A large golden sphere at the centre of Auroville used as a space for silent concentration. It is surrounded by gardens and a huge banyan tree.",
+        "highlights": ["Golden discs on the sphere", "Viewing point", "Banyan tree"],
+        "duration": "2 hours",
+        "wiki": "Matrimandir"
+      },
+      {
+        "slug": "auroville-visitors-centre",
+        "name": "Visitors Centre",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "The starting point for visitors, with an exhibition on Auroville's history and ideals, a short film, cafes and shops selling local products.",
+        "highlights": ["Introductory film", "Exhibition", "Handmade products"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "savitri-bhavan",
+        "name": "Savitri Bhavan",
+        "type": "Museum",
+        "interests": ["spiritual", "culture"],
+        "about": "A centre dedicated to Sri Aurobindo's epic poem Savitri, with exhibitions and a library.",
+        "highlights": ["Exhibitions on Savitri", "Quiet reading spaces"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "auroville-beach",
+        "name": "Auroville Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A relaxed stretch of coast near the township, popular with locals and visitors in the evenings.",
+        "highlights": ["Sunrise", "Beach cafes"],
+        "duration": "1.5 hours",
+        "goodToKnow": ["Currents can be strong; swim with care."]
+      }
+    ]
+  },
+  {
+    "slug": "hyderabad",
+    "name": "Hyderabad",
+    "state": "Telangana",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Nizams, pearls and biryani",
+    "about": "Founded by the Qutb Shahi dynasty and later ruled by the Nizams, Hyderabad blends Deccani heritage with a modern tech city. It is famous for biryani, haleem, pearls and the bazaars around the Charminar.",
+    "interests": ["heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Rajiv Gandhi International Airport at Shamshabad is about 30 km from the old city, and Secunderabad, Hyderabad (Nampally) and Kacheguda are the main railway stations.",
+    "iconic": true,
+    "wiki": "Hyderabad",
+    "themes": ["charminar", "golconda-fort", "salar-jung-museum"],
+    "tips": [
+      "During Ramzan, the old city's night markets serve haleem and other specialities.",
+      "Salar Jung Museum is closed on Fridays."
+    ],
+    "attractions": [
+      {
+        "slug": "charminar",
+        "name": "Charminar",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "Built in 1591 by Muhammad Quli Qutb Shah, this four-minareted monument is the symbol of Hyderabad. Busy bazaars spread out around it.",
+        "highlights": ["Four minarets", "Mecca Masjid next door", "Old city bazaars"],
+        "duration": "1.5 hours",
+        "bestTime": "Morning or evening",
+        "wiki": "Charminar"
+      },
+      {
+        "slug": "golconda-fort",
+        "name": "Golconda Fort",
+        "type": "Fort",
+        "interests": ["heritage", "adventure"],
+        "about": "A hilltop fort that was the Qutb Shahi capital and centre of a famous diamond trade. A clap at the entrance gate can be heard at the top of the fort.",
+        "highlights": ["Acoustic clapping at Fateh Darwaza", "Climb to the Baradari", "Evening light and sound show"],
+        "duration": "3 hours",
+        "bestTime": "Late afternoon",
+        "wiki": "Golconda Fort"
+      },
+      {
+        "slug": "salar-jung-museum",
+        "name": "Salar Jung Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "One of the largest museums in India, built around the collection of Salar Jung III. It holds art and objects from India, Europe and Asia.",
+        "highlights": ["Veiled Rebecca marble statue", "Musical clock", "Jade and ivory collections"],
+        "duration": "3 hours",
+        "goodToKnow": ["Closed on Fridays."],
+        "wiki": "Salar Jung Museum"
+      },
+      {
+        "slug": "chowmahalla-palace",
+        "name": "Chowmahalla Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "The seat of the Asaf Jahi Nizams, where they held ceremonial functions. It has restored courtyards, a grand durbar hall and vintage cars.",
+        "highlights": ["Khilwat durbar hall with chandeliers", "Vintage car collection", "Courtyard gardens"],
+        "duration": "1.5 hours",
+        "wiki": "Chowmahalla Palace"
+      },
+      {
+        "slug": "qutb-shahi-tombs",
+        "name": "Qutb Shahi Tombs",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "The domed tombs of the Qutb Shahi rulers in a landscaped garden near Golconda, recently restored.",
+        "highlights": ["Domed tombs", "Restored stepwells", "Gardens"],
+        "duration": "1.5 hours",
+        "wiki": "Qutb Shahi tombs"
+      },
+      {
+        "slug": "laad-bazaar",
+        "name": "Laad Bazaar",
+        "type": "Market",
+        "interests": ["culture", "food"],
+        "about": "An old market lane leading from the Charminar, famous for lac bangles studded with stones. The surrounding area is also a hub for pearls.",
+        "highlights": ["Lac bangles", "Pearls", "Street food"],
+        "duration": "1.5 hours",
+        "bestTime": "Evening",
+        "wiki": "Laad Bazaar"
+      }
+    ]
+  },
+  {
+    "slug": "warangal",
+    "name": "Warangal",
+    "state": "Telangana",
+    "region": "south",
+    "kind": "city",
+    "tagline": "Kakatiya stone and temples",
+    "about": "Warangal was the capital of the Kakatiya dynasty, whose craftsmen left exquisite stone temples and gateways. The nearby Ramappa Temple is a UNESCO World Heritage Site.",
+    "interests": ["heritage", "spiritual", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Warangal and Kazipet are on major rail routes, and Hyderabad airport is about 160 km away by road.",
+    "offbeat": true,
+    "wiki": "Warangal",
+    "tips": [
+      "Hire a car for a day to cover Ramappa Temple and Laknavaram Lake together.",
+      "Carry water and a hat; there is little shade at the fort ruins."
+    ],
+    "attractions": [
+      {
+        "slug": "ramappa-temple",
+        "name": "Ramappa Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A 13th-century Kakatiya temple at Palampet, about 65 km from Warangal, named after its sculptor. It is known for its detailed carvings and bracket figures.",
+        "highlights": ["Madanika bracket figures", "Carved pillars", "Lightweight bricks used in the tower"],
+        "duration": "2 hours",
+        "unesco": true,
+        "wiki": "Ramappa Temple"
+      },
+      {
+        "slug": "warangal-fort",
+        "name": "Warangal Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "The ruins of the Kakatiya capital, with four huge stone gateways called Kakatiya Kala Thoranam. The gateway has become a well-known symbol of Telangana.",
+        "highlights": ["Kakatiya Kala Thoranam gateways", "Scattered sculptures", "Khush Mahal"],
+        "duration": "2 hours",
+        "bestTime": "Morning",
+        "wiki": "Warangal Fort"
+      },
+      {
+        "slug": "thousand-pillar-temple",
+        "name": "Thousand Pillar Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A star-shaped Kakatiya temple in Hanamkonda with shrines to Shiva, Vishnu and Surya, and many richly carved pillars.",
+        "highlights": ["Star-shaped plan", "Carved pillars", "Monolithic Nandi"],
+        "duration": "1 hour",
+        "wiki": "Thousand Pillar Temple"
+      },
+      {
+        "slug": "laknavaram-lake",
+        "name": "Laknavaram Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A lake among forested hills, known for its suspension bridge connecting small islands. It is a peaceful stop on the way to or from Ramappa.",
+        "highlights": ["Suspension bridge", "Island views", "Boating"],
+        "duration": "2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "tirupati",
+    "name": "Tirupati and Tirumala",
+    "state": "Andhra Pradesh",
+    "region": "south",
+    "kind": "pilgrimage",
+    "tagline": "Abode of Lord Venkateswara",
+    "about": "The hill shrine of Lord Venkateswara at Tirumala is one of the most visited pilgrimage sites in the world. Tirupati town below has more temples and serves as the base for the climb.",
+    "interests": ["spiritual", "heritage", "nature"],
+    "bestMonths": [9, 10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Tirupati airport at Renigunta is about 15 km from town, and Tirupati railway station is well connected; Tirumala is about 20 km uphill by road.",
+    "wiki": "Tirupati",
+    "tips": [
+      "Book darshan slots and accommodation through the official Tirumala Tirupati Devasthanams (TTD) website.",
+      "Traditional dress is required for darshan, and phones are not allowed inside the temple."
+    ],
+    "attractions": [
+      {
+        "slug": "venkateswara-temple",
+        "name": "Sri Venkateswara Temple, Tirumala",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The hill temple of Lord Venkateswara, among the richest and busiest temples in the world. Many pilgrims offer their hair as a vow.",
+        "highlights": ["Ananda Nilayam gold vimana", "Tirupati laddu prasadam", "Annual Brahmotsavam festival"],
+        "duration": "Half day or more",
+        "wiki": "Venkateswara Temple, Tirumala"
+      },
+      {
+        "slug": "alipiri-footpath",
+        "name": "Alipiri Footpath",
+        "type": "Trek",
+        "interests": ["spiritual", "adventure"],
+        "about": "The traditional stepped footpath from Tirupati up to Tirumala, climbed by pilgrims as an act of devotion. It is covered for most of its length.",
+        "highlights": ["Thousands of steps through the hills", "Shrines along the way"],
+        "duration": "4 to 5 hours",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "padmavathi-temple",
+        "name": "Sri Padmavathi Ammavari Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A temple at Tiruchanur, about 5 km from Tirupati, dedicated to Goddess Padmavathi, consort of Lord Venkateswara. Pilgrims traditionally visit after Tirumala.",
+        "highlights": ["Temple of the goddess", "Temple tank"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "silathoranam",
+        "name": "Silathoranam",
+        "type": "Monument",
+        "interests": ["nature", "heritage"],
+        "about": "A natural rock arch at Tirumala, a rare geological formation and a protected national geological monument.",
+        "highlights": ["Natural stone arch", "Small garden"],
+        "duration": "30 minutes"
+      },
+      {
+        "slug": "kapila-theertham",
+        "name": "Kapila Theertham",
+        "type": "Waterfall",
+        "interests": ["spiritual", "water"],
+        "about": "A Shiva temple at the foot of the Tirumala hills, with a waterfall that tumbles into a temple tank after the rains.",
+        "highlights": ["Waterfall into the temple tank", "Shiva shrine"],
+        "duration": "1 hour",
+        "wiki": "Kapila Theertham"
+      }
+    ]
+  },
+  {
+    "slug": "araku-valley",
+    "name": "Araku Valley",
+    "state": "Andhra Pradesh",
+    "region": "south",
+    "kind": "valley",
+    "tagline": "Coffee, caves and tribal hills",
+    "about": "Araku is a valley in the Eastern Ghats, home to tribal communities and coffee plantations. The train ride from Visakhapatnam winds through tunnels and gorges.",
+    "interests": ["nature", "mountains", "culture", "adventure"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Visakhapatnam airport and railway station are about 115 km away; trains run from Visakhapatnam to Araku station through the hills.",
+    "wiki": "Araku Valley",
+    "tips": [
+      "Take the train up for the views and return by road to stop at Borra Caves and viewpoints.",
+      "Book Vistadome glass-roof coaches early; they fill up fast."
+    ],
+    "attractions": [
+      {
+        "slug": "borra-caves",
+        "name": "Borra Caves",
+        "type": "Cave",
+        "interests": ["nature", "adventure"],
+        "about": "Large limestone caves with stalactites and stalagmites, among the deepest caves in India. They lie on the route between Visakhapatnam and Araku.",
+        "highlights": ["Stalactite and stalagmite formations", "Huge cave chambers"],
+        "duration": "1.5 hours",
+        "wiki": "Borra Caves"
+      },
+      {
+        "slug": "araku-train-ride",
+        "name": "Train Ride from Visakhapatnam",
+        "type": "Experience",
+        "interests": ["mountains", "nature"],
+        "about": "The railway line climbs into the Eastern Ghats through dozens of tunnels and over bridges, with views of forested gorges and waterfalls.",
+        "highlights": ["Tunnels and bridges", "Ghat views", "Vistadome coaches"],
+        "duration": "About 4 to 5 hours"
+      },
+      {
+        "slug": "tribal-museum",
+        "name": "Tribal Museum",
+        "type": "Museum",
+        "interests": ["culture"],
+        "about": "A museum in Araku showing the life, crafts and customs of the tribal communities of the Eastern Ghats.",
+        "highlights": ["Life-size displays of tribal life", "Handicrafts"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "araku-coffee",
+        "name": "Coffee Museum and Plantations",
+        "type": "Experience",
+        "interests": ["food", "nature"],
+        "about": "Araku coffee is grown largely by tribal farmers. The coffee museum and nearby plantations explain its story, and you can taste and buy local brews.",
+        "highlights": ["Coffee tasting", "Coffee-based chocolates", "Plantation walks"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "ananthagiri-hills",
+        "name": "Ananthagiri Hills",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "Coffee-clad hills on the road to Araku with viewpoints and small waterfalls, good for a stop on the drive.",
+        "highlights": ["Coffee estates", "Valley viewpoints"],
+        "duration": "1 to 2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "gandikota",
+    "name": "Gandikota",
+    "state": "Andhra Pradesh",
+    "region": "south",
+    "kind": "town",
+    "tagline": "India's grand canyon",
+    "about": "Gandikota is a fortified village above a deep red gorge cut by the Penna river. Its dramatic canyon views, old fort and temples make it a rewarding offbeat stop.",
+    "interests": ["adventure", "heritage", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 1,
+    "gettingThere": "Jammalamadugu, about 15 km away, is the nearest town, and Kadapa airport is the closest airport.",
+    "offbeat": true,
+    "wiki": "Gandikota",
+    "tips": [
+      "Stay overnight or camp to see the canyon at sunrise and sunset.",
+      "Facilities are basic, so carry water and snacks."
+    ],
+    "attractions": [
+      {
+        "slug": "gandikota-canyon",
+        "name": "Penna River Gorge",
+        "type": "Viewpoint",
+        "interests": ["nature", "adventure"],
+        "about": "The Penna river has carved a deep gorge through red granite here, often compared to the Grand Canyon. The cliff edges offer sweeping views.",
+        "highlights": ["Sunrise over the gorge", "Red cliff walls", "Camping near the edge"],
+        "duration": "2 hours",
+        "bestTime": "Sunrise or sunset",
+        "goodToKnow": ["There are no railings at the cliff edge; stay well back."]
+      },
+      {
+        "slug": "gandikota-fort",
+        "name": "Gandikota Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A fort with long walls and bastions overlooking the gorge, which changed hands between several dynasties over the centuries.",
+        "highlights": ["Fort walls and gateways", "Granary", "Old reservoirs"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "madhavaraya-temple",
+        "name": "Madhavaraya Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A Vijayanagara-era temple inside the fort with a tall gopuram and carved pillars.",
+        "highlights": ["Gopuram", "Carved pillars"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "jamia-masjid-gandikota",
+        "name": "Jamia Masjid",
+        "type": "Mosque",
+        "interests": ["heritage"],
+        "about": "A mosque inside the fort with twin minarets, a reminder of the fort's later Qutb Shahi period.",
+        "highlights": ["Twin minarets", "Arched prayer hall"],
+        "duration": "30 minutes"
+      },
+      {
+        "slug": "belum-caves",
+        "name": "Belum Caves",
+        "type": "Cave",
+        "interests": ["nature", "adventure"],
+        "about": "One of the longest cave systems open to the public in the Indian plains, within a couple of hours' drive of Gandikota. Passages lead to chambers with stalactites and an underground stream.",
+        "highlights": ["Patalganga underground stream", "Stalactite formations"],
+        "duration": "2 hours",
+        "wiki": "Belum Caves"
+      }
+    ]
+  },
+  {
+    "slug": "puducherry",
+    "name": "Puducherry",
+    "state": "Puducherry",
+    "region": "south",
+    "kind": "city",
+    "tagline": "French lanes by the sea",
+    "about": "Puducherry was the capital of French India until 1954, and its French Quarter still has yellow villas, bougainvillea and street names in French. It is also home to the Sri Aurobindo Ashram and a relaxed seafront promenade.",
+    "interests": ["heritage", "beaches", "spiritual", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Puducherry railway station has trains via Villupuram, and Chennai airport is about 150 km away by road.",
+    "wiki": "Pondicherry",
+    "tips": [
+      "Rent a bicycle to explore the French Quarter in the cool morning.",
+      "Goubert Avenue is closed to vehicles in the evenings, making it pleasant for walks."
+    ],
+    "attractions": [
+      {
+        "slug": "french-quarter",
+        "name": "French Quarter (White Town)",
+        "type": "Experience",
+        "interests": ["heritage", "food"],
+        "about": "A grid of quiet streets with colonial villas, churches and cafes between the canal and the sea. Many old houses are now heritage hotels and restaurants.",
+        "highlights": ["Colonial villas", "French street names", "Bakeries and cafes"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "promenade-beach",
+        "name": "Promenade Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A rocky seafront along Goubert Avenue, lined with the Gandhi statue, war memorial and old lighthouse.",
+        "highlights": ["Gandhi statue", "Old lighthouse", "Sunrise walk"],
+        "duration": "1.5 hours",
+        "bestTime": "Sunrise or evening",
+        "wiki": "Promenade Beach"
+      },
+      {
+        "slug": "sri-aurobindo-ashram",
+        "name": "Sri Aurobindo Ashram",
+        "type": "Ashram",
+        "interests": ["spiritual"],
+        "about": "The spiritual community founded around Sri Aurobindo and The Mother. Visitors can pay respects at the flower-covered samadhi in the courtyard.",
+        "highlights": ["Samadhi of Sri Aurobindo and The Mother", "Silent courtyard"],
+        "duration": "1 hour",
+        "goodToKnow": ["Silence is expected inside, and photography is not allowed."],
+        "wiki": "Sri Aurobindo Ashram"
+      },
+      {
+        "slug": "manakula-vinayagar-temple",
+        "name": "Manakula Vinayagar Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A centuries-old Ganesha temple in the heart of the French Quarter, with painted ceilings and gold-plated decoration.",
+        "highlights": ["Painted ceilings", "Temple elephant"],
+        "duration": "45 minutes",
+        "wiki": "Manakula Vinayagar Temple"
+      },
+      {
+        "slug": "paradise-beach",
+        "name": "Paradise Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A sandy beach near Chunnambar, reached by a short boat ride through the backwaters. It is cleaner and quieter than the city seafront.",
+        "highlights": ["Backwater boat ride", "Sandy beach"],
+        "duration": "Half day"
+      }
+    ]
+  },
+  {
+    "slug": "karaikal",
+    "name": "Karaikal",
+    "state": "Puducherry",
+    "region": "south",
+    "kind": "town",
+    "tagline": "Quiet coast of shrines",
+    "about": "Karaikal is a former French enclave of Puducherry on the Tamil Nadu coast. It is known for the Saneeswaran temple at Thirunallar and is close to the pilgrim towns of Nagore and Velankanni.",
+    "interests": ["spiritual", "beaches", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Karaikal has its own railway station, and Tiruchirappalli airport is about 150 km away.",
+    "offbeat": true,
+    "wiki": "Karaikal",
+    "tips": [
+      "Saturdays are very crowded at Thirunallar, as the day is dedicated to Lord Shani.",
+      "Combine Karaikal with Nagore and Velankanni in a single day."
+    ],
+    "attractions": [
+      {
+        "slug": "thirunallar-temple",
+        "name": "Thirunallar Saneeswaran Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The Dharbaranyeswarar Temple at Thirunallar, famous for its shrine to Lord Shani (Saturn). Devotees bathe in the Nala Theertham tank before worship.",
+        "highlights": ["Shani shrine", "Nala Theertham tank"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "karaikal-beach",
+        "name": "Karaikal Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A quiet beach where the Arasalar river meets the Bay of Bengal, popular with locals in the evenings.",
+        "highlights": ["River mouth", "Evening walks"],
+        "duration": "1 hour",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "nagore-dargah",
+        "name": "Nagore Dargah",
+        "type": "Shrine",
+        "interests": ["spiritual", "heritage"],
+        "about": "The shrine of the Sufi saint Shahul Hamid, about 12 km from Karaikal, visited by people of all faiths. It has five tall minarets.",
+        "highlights": ["Five minarets", "Kandoori festival"],
+        "duration": "1 hour",
+        "wiki": "Nagore Dargah"
+      },
+      {
+        "slug": "velankanni-basilica",
+        "name": "Basilica of Our Lady of Good Health, Velankanni",
+        "type": "Church",
+        "interests": ["spiritual", "heritage"],
+        "about": "A major Catholic pilgrimage church about 35 km south of Karaikal, drawing devotees of all faiths. Its annual feast in late August and early September attracts huge crowds.",
+        "highlights": ["Gothic-style basilica", "Shrine museum", "Beach nearby"],
+        "duration": "2 hours",
+        "wiki": "Basilica of Our Lady of Good Health"
+      }
+    ]
+  },
+  {
+    "slug": "sri-vijaya-puram",
+    "name": "Sri Vijaya Puram (Port Blair)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "islands",
+    "kind": "city",
+    "tagline": "Gateway to the Andamans",
+    "about": "The capital of the Andaman and Nicobar Islands, renamed from Port Blair in 2024, is where most trips begin. Its history centres on the Cellular Jail, where freedom fighters were imprisoned under British rule.",
+    "interests": ["heritage", "beaches", "water"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Veer Savarkar International Airport has direct flights from Chennai, Kolkata, Delhi, Bengaluru and other cities; ships also sail from Chennai and Kolkata.",
+    "wiki": "Sri Vijaya Puram",
+    "tips": [
+      "Book inter-island ferries to Swaraj Dweep and Shaheed Dweep in advance during peak season.",
+      "Some islands and tribal reserve areas are restricted; check current permit rules before planning."
+    ],
+    "attractions": [
+      {
+        "slug": "cellular-jail",
+        "name": "Cellular Jail",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "A colonial prison, known as Kala Pani, where many Indian freedom fighters including V. D. Savarkar were held in solitary cells. It is now a national memorial.",
+        "highlights": ["Radial cell wings", "Museum and gallery", "Evening light and sound show"],
+        "duration": "2 hours",
+        "wiki": "Cellular Jail"
+      },
+      {
+        "slug": "ross-island",
+        "name": "Netaji Subhas Chandra Bose Dweep (Ross Island)",
+        "type": "Island",
+        "interests": ["heritage", "nature"],
+        "about": "The former British administrative headquarters of the islands, now ruins overgrown by tree roots. Deer and peacocks roam freely.",
+        "highlights": ["Ruined church and buildings", "Roots-covered walls", "Friendly deer"],
+        "duration": "2 to 3 hours"
+      },
+      {
+        "slug": "north-bay-island",
+        "name": "North Bay Island",
+        "type": "Island",
+        "interests": ["water", "beaches"],
+        "about": "A short boat ride from the city, popular for snorkelling, glass-bottom boat rides and sea walking over coral reefs. Its lighthouse appears on the old twenty-rupee note.",
+        "highlights": ["Snorkelling", "Glass-bottom boats", "Lighthouse"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "chidiya-tapu",
+        "name": "Chidiya Tapu",
+        "type": "Viewpoint",
+        "interests": ["nature", "beaches"],
+        "about": "A forested headland at the southern tip of South Andaman, known for birdwatching and sunsets.",
+        "highlights": ["Sunset point", "Birdwatching", "Munda Pahar trek"],
+        "duration": "Half day",
+        "bestTime": "Afternoon to sunset"
+      },
+      {
+        "slug": "samudrika-museum",
+        "name": "Samudrika Naval Marine Museum",
+        "type": "Museum",
+        "interests": ["water", "culture"],
+        "about": "A museum run by the Indian Navy covering the islands' geography, tribes and marine life, with an aquarium and shell collection.",
+        "highlights": ["Coral and shell displays", "Aquarium", "Tribal heritage gallery"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "havelock",
+    "name": "Swaraj Dweep (Havelock)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "islands",
+    "kind": "island",
+    "tagline": "White sand and coral reefs",
+    "about": "Swaraj Dweep, formerly Havelock Island, is the most popular island in the Andamans. It is known for white-sand beaches, clear turquoise water and some of India's best scuba diving.",
+    "interests": ["beaches", "water", "adventure", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "idealDays": 3,
+    "gettingThere": "Government and private ferries run from Sri Vijaya Puram, taking roughly 1.5 to 2.5 hours.",
+    "iconic": true,
+    "wiki": "Swaraj Dweep",
+    "themes": ["radhanagar-beach", "elephant-beach", "scuba-diving"],
+    "tips": [
+      "Dive only with certified operators and follow their briefings.",
+      "ATMs and mobile data can be unreliable; carry some cash."
+    ],
+    "attractions": [
+      {
+        "slug": "radhanagar-beach",
+        "name": "Radhanagar Beach",
+        "type": "Beach",
+        "interests": ["beaches", "nature"],
+        "about": "A long curve of white sand backed by tall forest, often ranked among the best beaches in Asia. Sunsets here are memorable.",
+        "highlights": ["Sunset", "Forest-backed shore", "Calm water for swimming in season"],
+        "duration": "Half day",
+        "bestTime": "Late afternoon",
+        "goodToKnow": ["Swim only in the flagged area watched by lifeguards."],
+        "wiki": "Radhanagar Beach"
+      },
+      {
+        "slug": "elephant-beach",
+        "name": "Elephant Beach",
+        "type": "Beach",
+        "interests": ["water", "adventure"],
+        "about": "A beach reached by boat or a forest trek, known for shallow coral reefs close to shore. Water sports are offered here.",
+        "highlights": ["Snorkelling over coral", "Forest trek", "Sea walking"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "scuba-diving",
+        "name": "Scuba Diving",
+        "type": "Experience",
+        "interests": ["water", "adventure"],
+        "about": "Havelock is the diving hub of the Andamans, with dive sites suitable for beginners and certified divers. Expect reef fish, turtles and corals.",
+        "highlights": ["Discover scuba dives for beginners", "Open-water certification courses", "Coral reefs and turtles"],
+        "duration": "Half day",
+        "bestTime": "Morning"
+      },
+      {
+        "slug": "kalapathar-beach",
+        "name": "Kalapathar Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A quiet beach lined with black rocks on the east coast of the island, good for sunrise.",
+        "highlights": ["Sunrise", "Black rocks against turquoise water"],
+        "duration": "1.5 hours",
+        "bestTime": "Sunrise"
+      }
+    ]
+  },
+  {
+    "slug": "neil-island",
+    "name": "Shaheed Dweep (Neil Island)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "islands",
+    "kind": "island",
+    "tagline": "Slow island life",
+    "about": "Shaheed Dweep, formerly Neil Island, is a small, laid-back island of villages, farms and quiet beaches. It is easy to explore by bicycle in a day or two.",
+    "interests": ["beaches", "water", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Ferries connect Shaheed Dweep with Sri Vijaya Puram and Swaraj Dweep, each about 1 to 2 hours away.",
+    "offbeat": true,
+    "wiki": "Shaheed Dweep",
+    "tips": [
+      "Rent a bicycle or scooter; distances are short.",
+      "Check tide timings before visiting the natural rock bridge; it is best seen at low tide."
+    ],
+    "attractions": [
+      {
+        "slug": "natural-rock-bridge",
+        "name": "Natural Rock Bridge",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "A natural arch of coral rock on the shore near Laxmanpur, revealed at low tide along with rock pools full of marine life.",
+        "highlights": ["Coral rock arch", "Rock pools at low tide"],
+        "duration": "1 hour",
+        "bestTime": "Low tide"
+      },
+      {
+        "slug": "bharatpur-beach",
+        "name": "Bharatpur Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A beach with calm, clear water near the jetty, good for swimming, snorkelling and glass-bottom boat rides.",
+        "highlights": ["Glass-bottom boats", "Snorkelling", "Calm shallow water"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "laxmanpur-beach",
+        "name": "Laxmanpur Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A wide beach on the island's western side, best known for its sunsets.",
+        "highlights": ["Sunset", "Shells on the shore"],
+        "duration": "1.5 hours",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "sitapur-beach",
+        "name": "Sitapur Beach",
+        "type": "Beach",
+        "interests": ["beaches", "nature"],
+        "about": "A quiet beach at the eastern tip of the island, facing the open sea, known for sunrise.",
+        "highlights": ["Sunrise", "Open-sea views"],
+        "duration": "1 hour",
+        "bestTime": "Sunrise"
+      }
+    ]
+  },
+  {
+    "slug": "agatti",
+    "name": "Agatti",
+    "state": "Lakshadweep",
+    "region": "islands",
+    "kind": "island",
+    "tagline": "Lagoon gateway to Lakshadweep",
+    "about": "Agatti is a narrow coral island with a turquoise lagoon and the only airport in Lakshadweep. It is the usual entry point for trips to the islands.",
+    "interests": ["beaches", "water", "adventure"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 3,
+    "gettingThere": "Agatti airport has flights from Kochi, and passenger ships also sail from Kochi to Lakshadweep.",
+    "offbeat": true,
+    "wiki": "Agatti Island",
+    "tips": [
+      "An entry permit from the Lakshadweep administration is required for all visitors who are not residents; arrange it before booking.",
+      "Alcohol is not permitted on most of the islands."
+    ],
+    "attractions": [
+      {
+        "slug": "agatti-lagoon",
+        "name": "Agatti Lagoon",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A wide, shallow lagoon on the island's western side, with clear water ideal for wading and swimming.",
+        "highlights": ["Turquoise shallow water", "White sand"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "snorkelling-agatti",
+        "name": "Snorkelling and Diving",
+        "type": "Experience",
+        "interests": ["water", "adventure"],
+        "about": "Coral reefs around the island are home to reef fish, turtles and rays. Local operators run snorkelling trips and scuba dives.",
+        "highlights": ["Coral reefs", "Sea turtles", "Reef fish"],
+        "duration": "Half day",
+        "bestTime": "Morning"
+      },
+      {
+        "slug": "kayaking-agatti",
+        "name": "Kayaking in the Lagoon",
+        "type": "Experience",
+        "interests": ["water", "adventure"],
+        "about": "Calm lagoon waters are well suited to kayaking, offering views of the reef and the island's coconut-lined shore.",
+        "highlights": ["Calm water", "Coconut-lined shore"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "agatti-village",
+        "name": "Island Village Walk",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "A walk through the island's village shows daily life built around fishing and coconuts, with mosques and coral-stone homes.",
+        "highlights": ["Fishing boats", "Coconut groves", "Local food"],
+        "duration": "1.5 hours"
+      }
+    ]
+  },
+  {
+    "slug": "bangaram",
+    "name": "Bangaram",
+    "state": "Lakshadweep",
+    "region": "islands",
+    "kind": "island",
+    "tagline": "Teardrop atoll in the sea",
+    "about": "Bangaram is a small, uninhabited-feeling atoll island ringed by a lagoon and coral reef, close to Agatti. It is one of the most idyllic spots in Lakshadweep for beaches and snorkelling.",
+    "interests": ["beaches", "water", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Bangaram is reached by boat from Agatti, which has the nearest airport.",
+    "offbeat": true,
+    "wiki": "Bangaram Atoll",
+    "tips": [
+      "Stays are very limited; book through approved tour operators along with your Lakshadweep permit.",
+      "Carry reef-safe sunscreen and avoid touching coral."
+    ],
+    "attractions": [
+      {
+        "slug": "bangaram-beach",
+        "name": "Bangaram Island Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "Soft white sand runs all around this small coconut-covered island, and you can walk its full circuit.",
+        "highlights": ["Walk around the island", "Coconut palms", "Sunset"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "bangaram-snorkelling",
+        "name": "Lagoon Snorkelling",
+        "type": "Experience",
+        "interests": ["water", "nature"],
+        "about": "The atoll's lagoon has calm, clear water over coral, with reef fish visible in the shallows.",
+        "highlights": ["Coral gardens", "Reef fish", "Clear shallow water"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "scuba-diving-bangaram",
+        "name": "Scuba Diving",
+        "type": "Experience",
+        "interests": ["water", "adventure"],
+        "about": "Dive sites on the outer reef include coral walls and, at some sites, old shipwrecks. Operators offer try-dives and courses.",
+        "highlights": ["Outer reef walls", "Turtles and rays"],
+        "duration": "Half day",
+        "bestTime": "Morning"
+      },
+      {
+        "slug": "thinnakara-island",
+        "name": "Thinnakara Island",
+        "type": "Island",
+        "interests": ["beaches", "water"],
+        "about": "A neighbouring island in the same atoll, reached by a short boat ride, with quiet beaches and lagoon views.",
+        "highlights": ["Boat ride across the lagoon", "Quiet beaches"],
+        "duration": "Half day"
+      }
+    ]
+  }
+]

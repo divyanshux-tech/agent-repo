@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import chat, trips, bookings, voice, destination_agent, travel, hotels, activity, expense, optimizer, itinerary, companion, panorama, history, guide, agent
+from routers import chat, trips, bookings, voice, destination_agent, travel, hotels, activity, expense, optimizer, itinerary, companion, panorama, history, guide, agent, live
 import os
 import logging
 from services.rag_service import load_embeddings_at_startup
@@ -51,3 +51,4 @@ app.include_router(panorama.router, prefix="/api/panorama", tags=["Panorama"])
 app.include_router(history.router)
 app.include_router(guide.router, prefix="/api/v2/guide")
 app.include_router(agent.router, prefix="/api/v2/agent")
+app.include_router(live.router, prefix="/api/v2/live")

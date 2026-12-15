@@ -76,12 +76,18 @@ async def fetch_json(
     headers: Optional[Dict[str, str]] = None,
     provider: str = "provider",
     timeout: Optional[float] = None,
+    json_body: Any = None,
 ) -> Any:
-    """GET/POST and decode JSON, turning every failure into ProviderUnavailable."""
+    """GET/POST and decode JSON, turning every failure into ProviderUnavailable.
+    POST sends `data` as a form, or `json_body` as JSON."""
     try:
         client = get_client()
         if method == "POST":
-            res = await client.post(url, params=params, data=data, headers=headers, timeout=timeout or DEFAULT_TIMEOUT)
+            if json_body is not None:
+                res = await client.post(url, params=params, json=json_body, headers=headers,
+                                        timeout=timeout or DEFAULT_TIMEOUT)
+            else:
+                res = await client.post(url, params=params, data=data, headers=headers, timeout=timeout or DEFAULT_TIMEOUT)
         else:
             res = await client.get(url, params=params, headers=headers, timeout=timeout or DEFAULT_TIMEOUT)
         if res.status_code == 429:

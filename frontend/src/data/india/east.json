@@ -1,0 +1,2309 @@
+[
+  {
+    "slug": "bodh-gaya",
+    "name": "Bodh Gaya",
+    "state": "Bihar",
+    "region": "east",
+    "kind": "pilgrimage",
+    "tagline": "Where the Buddha attained enlightenment",
+    "about": "Bodh Gaya is the place where Siddhartha Gautama is believed to have attained enlightenment under the Bodhi tree, making it the most sacred site in Buddhism. Monasteries built by Buddhist countries from Thailand to Bhutan and Japan line its streets, and pilgrims from across Asia gather here in the winter months.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Gaya Airport is about 10 km away and Gaya Junction railway station about 15 km away.",
+    "iconic": true,
+    "wiki": "Bodh Gaya",
+    "themes": ["mahabodhi-temple", "bodhi-tree", "great-buddha-statue"],
+    "tips": [
+      "Winter is pilgrimage season, so book rooms early for December and January.",
+      "Dress modestly and remove shoes where asked inside the temple complex.",
+      "Combine your visit with Rajgir and Nalanda, about two hours away by road."
+    ],
+    "attractions": [
+      {
+        "slug": "mahabodhi-temple",
+        "name": "Mahabodhi Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The Mahabodhi Temple marks the spot of the Buddha's enlightenment and is one of the earliest brick temples still standing in India. Its tall pyramidal tower rises over a complex of stupas, shrines and meditation gardens where monks chant through the day.",
+        "highlights": ["The 55 m main tower and its gilded Buddha image", "Vajrasana, the diamond throne", "Stone railings from the early centuries BCE", "Evening chanting and butter lamps"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning or around sunset",
+        "unesco": true,
+        "wiki": "Mahabodhi Temple"
+      },
+      {
+        "slug": "bodhi-tree",
+        "name": "Bodhi Tree",
+        "type": "Sacred site",
+        "interests": ["spiritual"],
+        "about": "Behind the Mahabodhi Temple stands the sacred fig tree, a descendant of the tree under which the Buddha meditated. Pilgrims sit beneath its branches to meditate and tie prayer flags nearby.",
+        "highlights": ["Meditating pilgrims from many countries", "The Vajrasana platform at its base", "Fallen leaves treasured as keepsakes"],
+        "duration": "1 hour",
+        "unesco": true,
+        "wiki": "Bodhi Tree"
+      },
+      {
+        "slug": "great-buddha-statue",
+        "name": "Great Buddha Statue",
+        "type": "Monument",
+        "interests": ["spiritual", "culture"],
+        "about": "This 80-foot statue of the Buddha seated in meditation was unveiled in 1989 and blessed by the Dalai Lama. It is built of sandstone blocks and red granite and is surrounded by smaller statues of the Buddha's disciples.",
+        "highlights": ["The seated Buddha in dhyana mudra", "Ten disciple statues along the path", "Quiet gardens around the base"],
+        "duration": "45 minutes",
+        "wiki": "Great Buddha Statue"
+      },
+      {
+        "slug": "international-monasteries",
+        "name": "International Monasteries",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "Buddhist countries have built monasteries in Bodh Gaya in their own national styles. Walking between them is like a short tour of Buddhist architecture across Asia.",
+        "highlights": ["The Thai temple with its sloping golden roof", "Bhutanese and Tibetan monasteries with murals", "The Japanese temple and its calm interiors"],
+        "duration": "Half a day",
+        "goodToKnow": ["Most monasteries close for a break around midday."]
+      },
+      {
+        "slug": "sujata-stupa",
+        "name": "Sujata Stupa",
+        "type": "Stupa",
+        "interests": ["heritage", "spiritual"],
+        "about": "Across the Niranjana (Phalgu) river lies a large brick stupa linked to Sujata, the village woman who is said to have offered the Buddha a bowl of milk-rice before his enlightenment. The village setting gives a glimpse of rural Bihar.",
+        "highlights": ["Excavated brick stupa", "Views over fields and the river bed", "Village lanes of Bakraur"],
+        "duration": "1 to 2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "rajgir-nalanda",
+    "name": "Rajgir & Nalanda",
+    "state": "Bihar",
+    "region": "east",
+    "kind": "town",
+    "tagline": "Ancient capital and great monastic university",
+    "about": "Rajgir was the first capital of the Magadha kingdom and is sacred to both Buddhists and Jains, ringed by forested hills with hot springs at their foot. A short drive away are the ruins of Nalanda, one of the world's earliest residential universities, which drew scholars from across Asia for centuries.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Rajgir has its own railway station; the nearest major airport is Patna, about 100 km away, and Gaya airport is about 80 km away.",
+    "wiki": "Rajgir",
+    "tips": [
+      "Nalanda and Rajgir are about 15 km apart, so base yourself in Rajgir and visit both.",
+      "Carry water and a hat for the open ruins at Nalanda, which have little shade.",
+      "Hire a guide at Nalanda to make sense of the monasteries and temples."
+    ],
+    "attractions": [
+      {
+        "slug": "nalanda-mahavihara",
+        "name": "Nalanda Mahavihara",
+        "type": "Archaeological site",
+        "interests": ["heritage", "culture"],
+        "about": "The excavated remains of Nalanda show monasteries, temples and lecture halls of a great Buddhist centre of learning that flourished from around the 5th to the 12th century. The Chinese pilgrim Xuanzang studied and taught here.",
+        "highlights": ["The massive Sariputta stupa (Temple 3)", "Rows of monk cells around courtyards", "Brick stairways and stucco sculptures"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Morning, before the midday heat",
+        "unesco": true,
+        "wiki": "Nalanda mahavihara"
+      },
+      {
+        "slug": "vishwa-shanti-stupa",
+        "name": "Vishwa Shanti Stupa",
+        "type": "Stupa",
+        "interests": ["spiritual", "mountains"],
+        "about": "This white Peace Pagoda sits on top of Ratnagiri hill and is reached by a ropeway. It holds four golden statues of the Buddha representing birth, enlightenment, teaching and death.",
+        "highlights": ["Ropeway ride over the hills", "Four golden Buddha statues", "Views over Rajgir's valley"],
+        "duration": "2 hours",
+        "wiki": "Vishwa Shanti Stupa"
+      },
+      {
+        "slug": "vulture-peak",
+        "name": "Gridhakuta (Vulture's Peak)",
+        "type": "Sacred site",
+        "interests": ["spiritual", "heritage"],
+        "about": "The Buddha is said to have delivered several important sermons on this rocky hill, and it remains a favourite place for pilgrims to meditate. A paved path climbs past small caves to a brick platform at the top.",
+        "highlights": ["Rock formation that resembles a vulture", "Small meditation caves", "Pilgrims chanting at the summit"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Early morning or late afternoon",
+        "wiki": "Vulture Peak"
+      },
+      {
+        "slug": "venu-vana",
+        "name": "Venu Vana",
+        "type": "Garden",
+        "interests": ["spiritual", "nature"],
+        "about": "This bamboo grove was gifted to the Buddha by King Bimbisara and is considered the first monastery offered to the Buddhist order. Today it is a quiet landscaped garden with a pond.",
+        "highlights": ["Shaded bamboo groves", "Karanda tank", "A calm spot for a short walk"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "rajgir-hot-springs",
+        "name": "Brahmakund Hot Springs",
+        "type": "Sacred site",
+        "interests": ["spiritual", "water"],
+        "about": "Natural hot springs at the foot of Vaibhar hill are considered holy and attract Hindu bathers throughout the year. The water flows through spouts into bathing tanks around a temple complex.",
+        "highlights": ["Warm spring-fed bathing tanks", "Lakshmi Narayan temple", "Busy pilgrim scene, especially in winter"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "xuanzang-memorial-hall",
+        "name": "Xuanzang Memorial Hall",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Built near the Nalanda ruins in honour of the 7th-century Chinese monk and traveller Xuanzang, this hall tells the story of his journey to India and his years at Nalanda.",
+        "highlights": ["Chinese-style architecture", "Murals of Xuanzang's travels", "A short walk from Nalanda"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "patna",
+    "name": "Patna",
+    "state": "Bihar",
+    "region": "east",
+    "kind": "city",
+    "tagline": "Ancient Pataliputra on the Ganga",
+    "about": "Patna stands on the site of Pataliputra, capital of the Maurya and Gupta empires, and stretches along the southern bank of the Ganga. It is the birthplace of Guru Gobind Singh and a good base for Bihar's Buddhist and Jain circuits.",
+    "interests": ["heritage", "spiritual", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Jay Prakash Narayan International Airport is in the city, and Patna Junction is a major railway station.",
+    "wiki": "Patna",
+    "tips": [
+      "Try litti chokha and the city's winter sweets like tilkut.",
+      "Bihar Museum deserves at least half a day; it is one of India's best modern museums."
+    ],
+    "attractions": [
+      {
+        "slug": "bihar-museum",
+        "name": "Bihar Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "This modern museum tells Bihar's story from prehistory through the Maurya and Gupta eras to the present. Its spacious galleries and courtyards make it one of the finest museums in the country.",
+        "highlights": ["The Didarganj Yakshi sculpture", "Maurya and Gupta era galleries", "Children's museum and open courtyards"],
+        "duration": "3 to 4 hours",
+        "wiki": "Bihar Museum"
+      },
+      {
+        "slug": "takht-sri-patna-sahib",
+        "name": "Takht Sri Patna Sahib",
+        "type": "Gurdwara",
+        "interests": ["spiritual", "heritage"],
+        "about": "One of the five takhts, the seats of authority in Sikhism, this gurdwara marks the birthplace of Guru Gobind Singh, the tenth Sikh guru. Pilgrims come to see relics associated with the Guru and share a meal at the langar.",
+        "highlights": ["White marble shrine in old Patna City", "Relics of Guru Gobind Singh", "Community langar"],
+        "duration": "1 to 2 hours",
+        "goodToKnow": ["Cover your head and remove shoes before entering."],
+        "wiki": "Takht Sri Patna Sahib"
+      },
+      {
+        "slug": "golghar",
+        "name": "Golghar",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "This beehive-shaped granary was built by the British in 1786 after a severe famine. Spiral steps wind up the outside to the top, which looks out over the Ganga and Gandhi Maidan.",
+        "highlights": ["Unusual pillarless dome", "Spiral outer staircase", "View of the Ganga"],
+        "duration": "1 hour",
+        "wiki": "Golghar"
+      },
+      {
+        "slug": "patna-museum",
+        "name": "Patna Museum",
+        "type": "Museum",
+        "interests": ["heritage"],
+        "about": "Housed in an Indo-Saracenic building from the colonial era, the Patna Museum holds archaeological finds, bronzes and natural history collections from Bihar.",
+        "highlights": ["Indo-Saracenic architecture", "Buddhist and Hindu sculptures", "Historic collections"],
+        "duration": "1 to 2 hours",
+        "wiki": "Patna Museum"
+      },
+      {
+        "slug": "mahavir-mandir",
+        "name": "Mahavir Mandir",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "Next to Patna Junction, this Hanuman temple is one of the most visited in north India. It is known for its naivedyam laddoos offered to devotees.",
+        "highlights": ["Crowds on Tuesdays and Saturdays", "Naivedyam laddoo prasad", "Central location by the station"],
+        "duration": "1 hour",
+        "wiki": "Mahavir Mandir"
+      }
+    ]
+  },
+  {
+    "slug": "ranchi",
+    "name": "Ranchi",
+    "state": "Jharkhand",
+    "region": "east",
+    "kind": "city",
+    "tagline": "City of waterfalls and plateaus",
+    "about": "Jharkhand's capital sits on the Chota Nagpur plateau and is surrounded by forested hills and dramatic waterfalls. It is a gentle introduction to the state's tribal culture and landscapes.",
+    "interests": ["nature", "water", "culture"],
+    "bestMonths": [7, 8, 9, 10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Birsa Munda Airport is about 7 km from the city centre, and Ranchi Junction is well connected by train.",
+    "wiki": "Ranchi",
+    "tips": [
+      "Waterfalls are at their fullest just after the monsoon, from August to October.",
+      "Many falls involve hundreds of steps down and back up, so wear good shoes.",
+      "Avoid swimming at the falls; currents and rocks are dangerous."
+    ],
+    "attractions": [
+      {
+        "slug": "hundru-falls",
+        "name": "Hundru Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "The Subarnarekha river plunges nearly 100 m off the edge of the plateau at Hundru, one of the highest falls in Jharkhand. Steps lead down to a rocky pool at the base.",
+        "highlights": ["The main drop of the Subarnarekha", "Rock pools at the bottom", "Forest views from the top"],
+        "duration": "Half a day",
+        "bestTime": "August to October",
+        "wiki": "Hundru Falls"
+      },
+      {
+        "slug": "dassam-falls",
+        "name": "Dassam Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "The Kanchi river drops about 44 m at Dassam Falls in a wide curtain of water. It is a popular picnic spot about 40 km from Ranchi.",
+        "highlights": ["Wide horseshoe-shaped falls", "Viewpoints from the top", "Picnic spots nearby"],
+        "duration": "Half a day",
+        "wiki": "Dassam Falls"
+      },
+      {
+        "slug": "jonha-falls",
+        "name": "Jonha Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Also called Gautamdhara, Jonha Falls is a hanging valley waterfall with a small Buddhist shrine nearby. A long flight of steps leads down to the base.",
+        "highlights": ["Gautam Buddha temple at the top", "Steps down to the pool", "Quieter than Hundru"],
+        "duration": "2 to 3 hours",
+        "wiki": "Jonha Falls"
+      },
+      {
+        "slug": "jagannath-temple-ranchi",
+        "name": "Jagannath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "Built in 1691 on a hillock on the city's outskirts, this temple follows the style of the Jagannath Temple in Puri. It hosts its own Rath Yatra each year with a large fair.",
+        "highlights": ["Hilltop setting", "Puri-style architecture", "Rath Yatra fair"],
+        "duration": "1 hour",
+        "wiki": "Jagannath Temple, Ranchi"
+      },
+      {
+        "slug": "tagore-hill",
+        "name": "Tagore Hill",
+        "type": "Viewpoint",
+        "interests": ["heritage", "nature"],
+        "about": "This hill is linked to the Tagore family; Jyotirindranath Tagore, Rabindranath's elder brother, lived here. A short climb leads to a pavilion with views over the city.",
+        "highlights": ["Brahmo prayer pavilion", "City views at sunset", "Ramakrishna Mission campus nearby"],
+        "duration": "1 hour",
+        "wiki": "Tagore Hill"
+      }
+    ]
+  },
+  {
+    "slug": "netarhat",
+    "name": "Netarhat",
+    "state": "Jharkhand",
+    "region": "east",
+    "kind": "hill station",
+    "tagline": "Sunrises over the Chota Nagpur plateau",
+    "about": "Netarhat is a quiet hill station on a high plateau in Latehar district, often called the Queen of Chota Nagpur. Pine and sal forests, cool evenings and sweeping sunrise and sunset points make it a peaceful escape from the plains.",
+    "interests": ["nature", "mountains", "water"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Ranchi, about 150 km away, has the nearest airport and major railway station; the drive takes about four hours.",
+    "offbeat": true,
+    "wiki": "Netarhat",
+    "tips": [
+      "Accommodation is limited, so book ahead for weekends and holidays.",
+      "Carry warm layers; winter nights on the plateau get cold."
+    ],
+    "attractions": [
+      {
+        "slug": "sunrise-point",
+        "name": "Sunrise Point",
+        "type": "Viewpoint",
+        "interests": ["nature", "mountains"],
+        "about": "A short drive from town, this open ridge faces east over layers of forested hills. Sunrise here is the main reason many people come to Netarhat.",
+        "highlights": ["Sun rising over rolling hills", "Mist in the valleys in winter", "Quiet early-morning walk"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Just before sunrise"
+      },
+      {
+        "slug": "magnolia-point",
+        "name": "Magnolia Point",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "This sunset viewpoint sits at the edge of the plateau and is tied to a local legend of a British girl named Magnolia. The views over the valleys are wide and dramatic.",
+        "highlights": ["Sunset over the valleys", "Plateau edge views", "Local legend"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Late afternoon to sunset"
+      },
+      {
+        "slug": "upper-ghaghri-falls",
+        "name": "Upper and Lower Ghaghri Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Two waterfalls on the Ghaghri stream lie close to Netarhat, the upper one an easy outing and the lower one reached by a forest walk. Both are best after the monsoon.",
+        "highlights": ["Forest walk to the lower falls", "Rock pools", "Birdlife in the woods"],
+        "duration": "Half a day"
+      },
+      {
+        "slug": "lodh-falls",
+        "name": "Lodh Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Lodh Falls, the highest waterfall in Jharkhand, drops around 140 m on the Burha river in deep forest. It makes a long day trip from Netarhat.",
+        "highlights": ["Tallest falls in the state", "Thick forest approach", "Thundering flow after the rains"],
+        "duration": "Full day",
+        "wiki": "Lodh Falls"
+      }
+    ]
+  },
+  {
+    "slug": "deoghar",
+    "name": "Deoghar",
+    "state": "Jharkhand",
+    "region": "east",
+    "kind": "pilgrimage",
+    "tagline": "Home of Baba Baidyanath Jyotirlinga",
+    "about": "Deoghar is one of India's great Shiva pilgrimage towns, home to the Baidyanath Jyotirlinga. During the month of Shravan, lakhs of kanwariyas walk here carrying Ganga water from Sultanganj to offer to the deity.",
+    "interests": ["spiritual", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 7, 8],
+    "idealDays": 2,
+    "gettingThere": "Deoghar Airport is close to town, and Jasidih Junction railway station is about 7 km away.",
+    "wiki": "Deoghar",
+    "tips": [
+      "Expect very large crowds during Shravan (July to August) and on Mahashivratri.",
+      "Visit Basukinath, about 45 km away; pilgrims traditionally pair it with Baidyanath."
+    ],
+    "attractions": [
+      {
+        "slug": "baidyanath-temple",
+        "name": "Baidyanath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The Baba Baidyanath Dham complex holds one of the twelve Jyotirlingas of Shiva along with over twenty smaller temples. It is also counted among the Shakti Peethas.",
+        "highlights": ["The main Jyotirlinga shrine", "Smaller temples within the complex", "Shravani Mela crowds and kanwariyas"],
+        "duration": "2 to 4 hours, depending on crowds",
+        "bestTime": "Early morning on weekdays",
+        "wiki": "Baidyanath Temple"
+      },
+      {
+        "slug": "trikut-parvat",
+        "name": "Trikut Parvat",
+        "type": "Viewpoint",
+        "interests": ["nature", "spiritual"],
+        "about": "This three-peaked hill about 16 km from Deoghar has a temple, forest trails and views over the plains. It is a pleasant half-day outing from town.",
+        "highlights": ["Trikutachal Mahadev temple", "Walking trails", "Monkeys and forest"],
+        "duration": "Half a day"
+      },
+      {
+        "slug": "naulakha-mandir",
+        "name": "Naulakha Mandir",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "This tall temple dedicated to Radha and Krishna resembles the Ramakrishna temple at Belur Math. Its name comes from the nine lakh rupees it is said to have cost to build.",
+        "highlights": ["Tall shikhara visible from afar", "Radha-Krishna idols", "Peaceful grounds"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "basukinath",
+        "name": "Basukinath Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "Basukinath in Dumka district is an important Shiva temple that pilgrims visit after Baidyanath. It draws huge crowds during Shravan.",
+        "highlights": ["Shiva and Parvati shrines facing each other", "Pilgrim bazaar", "Shravan crowds"],
+        "duration": "Half a day including travel",
+        "wiki": "Basukinath"
+      }
+    ]
+  },
+  {
+    "slug": "puri",
+    "name": "Puri",
+    "state": "Odisha",
+    "region": "east",
+    "kind": "beach town",
+    "tagline": "Lord Jagannath and the Bay of Bengal",
+    "about": "Puri is one of the four Char Dham pilgrimage sites, home to the Jagannath Temple and the world-famous Rath Yatra. It is also a lively seaside town, with a long beach, sand art and fresh seafood.",
+    "interests": ["spiritual", "beaches", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Biju Patnaik International Airport in Bhubaneswar is about 60 km away, and Puri has its own railway station with direct trains from many cities.",
+    "iconic": true,
+    "wiki": "Puri",
+    "themes": ["jagannath-temple", "puri-beach", "raghurajpur"],
+    "tips": [
+      "Non-Hindus are not allowed inside the Jagannath Temple; the Raghunandan Library roof opposite offers a view.",
+      "Phones, cameras and leather items are not allowed inside the temple, so leave them at your hotel.",
+      "Book well ahead if you plan to visit during Rath Yatra in June or July."
+    ],
+    "attractions": [
+      {
+        "slug": "jagannath-temple",
+        "name": "Jagannath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The 12th-century Jagannath Temple is one of the holiest shrines in Hinduism, dedicated to Jagannath, Balabhadra and Subhadra. Its kitchen is among the largest in the world and prepares the Mahaprasad offered to thousands each day.",
+        "highlights": ["The towering main shikhara", "Ananda Bazaar, where Mahaprasad is sold", "The flag changed daily atop the temple"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning",
+        "goodToKnow": ["Entry is restricted to Hindus.", "Mobile phones and cameras are not permitted inside."],
+        "wiki": "Jagannath Temple, Puri"
+      },
+      {
+        "slug": "rath-yatra",
+        "name": "Rath Yatra",
+        "type": "Festival",
+        "interests": ["spiritual", "culture"],
+        "about": "Every year in June or July, the three deities are taken out on huge wooden chariots and pulled by devotees along the Grand Road to the Gundicha Temple. It is one of India's largest religious gatherings.",
+        "highlights": ["Three newly built chariots", "Crowds pulling ropes along Bada Danda", "Return journey, Bahuda Yatra, about nine days later"],
+        "duration": "Full day",
+        "bestTime": "Ashadha month, usually June or July",
+        "wiki": "Ratha Yatra"
+      },
+      {
+        "slug": "puri-beach",
+        "name": "Puri Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "Puri's long golden beach is busy with pilgrims, families and fishermen, especially in the evenings. Sand sculptures and food stalls line the promenade near Swargadwar.",
+        "highlights": ["Sunrise over the sea", "Sand art on the beach", "Fishing boats returning in the morning"],
+        "duration": "2 hours",
+        "bestTime": "Sunrise or evening",
+        "goodToKnow": ["The sea has strong currents; swim only where lifeguards are present."],
+        "wiki": "Puri Beach"
+      },
+      {
+        "slug": "raghurajpur",
+        "name": "Raghurajpur Heritage Village",
+        "type": "Craft village",
+        "interests": ["culture"],
+        "about": "About 14 km from Puri, every house in Raghurajpur is an artist's workshop for pattachitra cloth paintings, palm-leaf engravings and masks. The village is also linked to the Gotipua dance tradition.",
+        "highlights": ["Pattachitra artists at work", "Painted house walls", "Palm-leaf etchings"],
+        "duration": "2 to 3 hours",
+        "wiki": "Raghurajpur"
+      },
+      {
+        "slug": "gundicha-temple",
+        "name": "Gundicha Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "This temple at the end of the Grand Road is where the deities stay for about a week during the Rath Yatra. Its large garden setting is calmer than the main temple for most of the year.",
+        "highlights": ["Rath Yatra destination", "Garden compound", "Walk along the Grand Road"],
+        "duration": "1 hour",
+        "wiki": "Gundicha Temple"
+      }
+    ]
+  },
+  {
+    "slug": "konark",
+    "name": "Konark",
+    "state": "Odisha",
+    "region": "east",
+    "kind": "town",
+    "tagline": "The great Sun Temple chariot",
+    "about": "Konark is home to the 13th-century Sun Temple, built as a colossal stone chariot for the Sun god with carved wheels and horses. The town lies on the coast between Puri and Bhubaneswar and is easy to visit as a day trip.",
+    "interests": ["heritage", "culture", "beaches"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Bhubaneswar airport is about 65 km away and Puri railway station about 35 km away by the coastal road.",
+    "iconic": true,
+    "wiki": "Konark",
+    "themes": ["konark-sun-temple", "chandrabhaga-beach", "konark-dance-festival"],
+    "tips": [
+      "Hire an ASI-approved guide at the gate to understand the carvings.",
+      "The Puri-Konark marine drive is a scenic road worth doing in daylight."
+    ],
+    "attractions": [
+      {
+        "slug": "konark-sun-temple",
+        "name": "Konark Sun Temple",
+        "type": "Temple",
+        "interests": ["heritage", "culture"],
+        "about": "Built in the 13th century under King Narasimhadeva I of the Eastern Ganga dynasty, the temple is designed as the chariot of Surya, with 24 carved stone wheels pulled by seven horses. Though the main tower has collapsed, the surviving audience hall and sculpture are masterpieces of Kalinga architecture.",
+        "highlights": ["Wheels that work as sundials", "Carved horses and elephants", "Dancing hall (Natya Mandap)", "Stone friezes of daily life"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning or late afternoon light",
+        "unesco": true,
+        "wiki": "Konark Sun Temple"
+      },
+      {
+        "slug": "chandrabhaga-beach",
+        "name": "Chandrabhaga Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "About 3 km from the temple, this beach is known for its sunrise and for the Magha Saptami festival when pilgrims bathe in the sea. It is quieter than Puri's beach for most of the year.",
+        "highlights": ["Sunrise over the Bay of Bengal", "Fishing villages nearby", "Magha Saptami bathing"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Sunrise",
+        "wiki": "Chandrabhaga Beach"
+      },
+      {
+        "slug": "konark-archaeological-museum",
+        "name": "Konark Archaeological Museum",
+        "type": "Museum",
+        "interests": ["heritage"],
+        "about": "Run by the Archaeological Survey of India, this small museum near the temple displays sculptures and fragments that fell from the Sun Temple.",
+        "highlights": ["Fallen temple sculptures up close", "Context for the temple's design", "Quick visit before the temple"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "konark-dance-festival",
+        "name": "Konark Dance Festival",
+        "type": "Festival",
+        "interests": ["culture"],
+        "about": "Each December, leading classical dancers perform on an open-air stage with the Sun Temple as the backdrop. Odissi is the highlight, alongside other Indian classical forms.",
+        "highlights": ["Odissi performances", "Temple backdrop at night", "Crafts fair alongside"],
+        "duration": "An evening",
+        "bestTime": "Early December",
+        "wiki": "Konark Dance Festival"
+      }
+    ]
+  },
+  {
+    "slug": "bhubaneswar",
+    "name": "Bhubaneswar",
+    "state": "Odisha",
+    "region": "east",
+    "kind": "city",
+    "tagline": "The temple city of India",
+    "about": "Odisha's capital once had hundreds of temples around the Bindu Sagar lake, and many of the finest examples of Kalinga architecture still stand in its old town. Ancient Jain caves, Ashoka's rock edicts at Dhauli and a modern planned city sit side by side.",
+    "interests": ["heritage", "spiritual", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Biju Patnaik International Airport is about 4 km from the city centre, and Bhubaneswar railway station is a major stop on the Howrah-Chennai line.",
+    "wiki": "Bhubaneswar",
+    "tips": [
+      "Non-Hindus cannot enter the Lingaraja Temple; a viewing platform outside gives a good look.",
+      "Bhubaneswar, Puri and Konark form the Golden Triangle; plan three to four days for all three.",
+      "Try a dalma and pakhala meal for local Odia flavours."
+    ],
+    "attractions": [
+      {
+        "slug": "lingaraja-temple",
+        "name": "Lingaraja Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The 11th-century Lingaraja Temple is the largest and most important temple in Bhubaneswar, dedicated to Shiva as Harihara. Its 55 m tower dominates the old town.",
+        "highlights": ["Soaring deul tower", "Over 100 smaller shrines in the compound", "Bindu Sagar lake nearby"],
+        "duration": "1 to 2 hours",
+        "goodToKnow": ["Entry is restricted to Hindus."],
+        "wiki": "Lingaraja Temple"
+      },
+      {
+        "slug": "mukteshvara-temple",
+        "name": "Mukteshvara Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "This small 10th-century temple is often called the gem of Odishan architecture for its finely carved arched gateway (torana) and detailed sculpture.",
+        "highlights": ["The carved stone torana", "Sculpted ascetics and nagas", "Parasurameswara Temple close by"],
+        "duration": "45 minutes",
+        "wiki": "Mukteshvara Temple, Bhubaneswar"
+      },
+      {
+        "slug": "rajarani-temple",
+        "name": "Rajarani Temple",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "Built of a reddish-gold sandstone the locals call rajarani, this 11th-century temple has no presiding deity and is admired purely for its sculpture.",
+        "highlights": ["Graceful female figures", "Guardian deities of the eight directions", "Landscaped lawns"],
+        "duration": "45 minutes",
+        "wiki": "Rajarani Temple"
+      },
+      {
+        "slug": "udayagiri-khandagiri-caves",
+        "name": "Udayagiri and Khandagiri Caves",
+        "type": "Caves",
+        "interests": ["heritage", "culture"],
+        "about": "These twin hills hold rock-cut chambers carved for Jain monks, many dating to the time of King Kharavela in the 1st century BCE. The Hathigumpha inscription here records his reign.",
+        "highlights": ["Rani Gumpha's two-storey carved cave", "Hathigumpha inscription", "Jain temple atop Khandagiri"],
+        "duration": "2 hours",
+        "bestTime": "Morning",
+        "wiki": "Udayagiri and Khandagiri Caves"
+      },
+      {
+        "slug": "dhauli",
+        "name": "Dhauli",
+        "type": "Sacred site",
+        "interests": ["heritage", "spiritual"],
+        "about": "Dhauli hill overlooks the plains where the Kalinga war is believed to have been fought. Ashoka's rock edicts are carved here, and a white Peace Pagoda crowns the hill.",
+        "highlights": ["Ashokan rock edicts", "Elephant carved from the rock", "Shanti Stupa and views of the Daya river"],
+        "duration": "1 to 2 hours",
+        "wiki": "Dhauli"
+      },
+      {
+        "slug": "odisha-state-museum",
+        "name": "Odisha State Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "The state museum has a fine collection of sculpture, coins, tribal artefacts and a notable gallery of palm-leaf manuscripts.",
+        "highlights": ["Palm-leaf manuscripts", "Temple sculpture", "Tribal and folk art"],
+        "duration": "2 hours",
+        "wiki": "Odisha State Museum"
+      }
+    ]
+  },
+  {
+    "slug": "chilika",
+    "name": "Chilika Lake",
+    "state": "Odisha",
+    "region": "east",
+    "kind": "lake",
+    "tagline": "Dolphins and migratory birds",
+    "about": "Chilika is Asia's largest brackish water lagoon, separated from the Bay of Bengal by a narrow sand bar. In winter it hosts huge flocks of migratory birds, and Irrawaddy dolphins can be seen near the lagoon mouth.",
+    "interests": ["wildlife", "water", "nature"],
+    "bestMonths": [11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Balugaon and Rambha stations on the Howrah-Chennai line sit on the lake's shore; Bhubaneswar airport is about 100 km from Barkul.",
+    "wiki": "Chilika Lake",
+    "tips": [
+      "Satapada is the easiest base for dolphin boat trips and is about 50 km from Puri.",
+      "For birdwatching, go early in the morning with a local boatman-guide.",
+      "Carry binoculars and sun protection; boats are open."
+    ],
+    "attractions": [
+      {
+        "slug": "satapada-dolphins",
+        "name": "Dolphin Spotting at Satapada",
+        "type": "Experience",
+        "interests": ["wildlife", "water"],
+        "about": "Boats from Satapada head towards the lagoon mouth, where Irrawaddy dolphins surface in the shallow channels. The trip usually continues to Rajhans island and the sea mouth.",
+        "highlights": ["Irrawaddy dolphins", "Sandbar where lagoon meets sea", "Fishing life on the water"],
+        "duration": "3 to 4 hours",
+        "bestTime": "Morning"
+      },
+      {
+        "slug": "nalabana-bird-sanctuary",
+        "name": "Nalabana Bird Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["wildlife", "nature"],
+        "about": "This island in the middle of the lagoon is the core of Chilika's bird habitat. In winter it fills with flamingos, ducks, waders and other migratory birds.",
+        "highlights": ["Flamingos and pelicans", "Ducks from Central Asia and Siberia", "Boat trips from Barkul or Rambha"],
+        "duration": "Half a day",
+        "bestTime": "December to February"
+      },
+      {
+        "slug": "mangalajodi",
+        "name": "Mangalajodi Wetlands",
+        "type": "Wetland",
+        "interests": ["wildlife", "nature"],
+        "about": "On the northern edge of Chilika, Mangalajodi is a community-protected wetland where former bird hunters now guide visitors by punt boat through reed channels.",
+        "highlights": ["Close-up birding from small boats", "Community conservation story", "Excellent photography at dawn"],
+        "duration": "3 hours",
+        "bestTime": "Sunrise, November to February"
+      },
+      {
+        "slug": "kalijai-temple",
+        "name": "Kalijai Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "water"],
+        "about": "This island temple to the goddess Kalijai is reached by boat from Barkul or Balugaon. A fair is held here during Makar Sankranti.",
+        "highlights": ["Boat ride across the lagoon", "Island shrine", "Makar Sankranti fair"],
+        "duration": "2 to 3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "kolkata",
+    "name": "Kolkata",
+    "state": "West Bengal",
+    "region": "east",
+    "kind": "city",
+    "tagline": "City of joy, books and Durga Puja",
+    "about": "The former capital of British India, Kolkata is India's cultural heart, known for its literature, cinema, colonial architecture and passion for food and football. Trams, the Hooghly river and grand Durga Puja celebrations give it a character all its own.",
+    "interests": ["heritage", "culture", "food", "spiritual"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 3,
+    "gettingThere": "Netaji Subhas Chandra Bose International Airport is about 15 km from the centre, and Howrah and Sealdah are the main railway stations.",
+    "iconic": true,
+    "wiki": "Kolkata",
+    "themes": ["victoria-memorial", "howrah-bridge", "dakshineswar-kali-temple"],
+    "tips": [
+      "Durga Puja in October is spectacular but crowded; book stays well in advance.",
+      "Use the Metro and ferries across the Hooghly to beat road traffic.",
+      "Try kathi rolls, phuchka, mishti doi and sandesh from old sweet shops."
+    ],
+    "attractions": [
+      {
+        "slug": "victoria-memorial",
+        "name": "Victoria Memorial",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "This white marble memorial, completed in 1921, is Kolkata's best-known landmark and now a museum of the city's colonial history. Its large gardens are a favourite place for evening walks.",
+        "highlights": ["White Makrana marble dome", "Galleries of paintings and artefacts", "Gardens and reflecting pools"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Late afternoon into evening",
+        "goodToKnow": ["The museum is closed on Mondays."],
+        "wiki": "Victoria Memorial, Kolkata"
+      },
+      {
+        "slug": "howrah-bridge",
+        "name": "Howrah Bridge",
+        "type": "Landmark",
+        "interests": ["heritage"],
+        "about": "Opened in 1943, this giant cantilever bridge over the Hooghly is one of the busiest bridges in the world. Seeing it from a ferry or the riverside ghats is the classic Kolkata view.",
+        "highlights": ["Cantilever steel span", "Mullick Ghat flower market below", "Ferry views at dusk"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Early morning for the flower market",
+        "wiki": "Howrah Bridge"
+      },
+      {
+        "slug": "dakshineswar-kali-temple",
+        "name": "Dakshineswar Kali Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "Built in 1855 by Rani Rashmoni on the banks of the Hooghly, this temple is closely linked with the saint Ramakrishna Paramahamsa. Its nine-spired main shrine is dedicated to Bhavatarini Kali.",
+        "highlights": ["Navaratna main temple", "Twelve Shiva shrines along the river", "Ramakrishna's room"],
+        "duration": "2 hours",
+        "wiki": "Dakshineswar Kali Temple"
+      },
+      {
+        "slug": "belur-math",
+        "name": "Belur Math",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "The headquarters of the Ramakrishna Math and Mission, founded by Swami Vivekananda, sits on the opposite bank of the Hooghly. Its main temple blends Hindu, Christian and Islamic architectural styles.",
+        "highlights": ["Universal temple architecture", "Evening aarti", "Riverside lawns"],
+        "duration": "2 hours",
+        "goodToKnow": ["A ferry links Belur Math and Dakshineswar."],
+        "wiki": "Belur Math"
+      },
+      {
+        "slug": "indian-museum",
+        "name": "Indian Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Founded in 1814, the Indian Museum is the oldest and one of the largest museums in India. It holds the Bharhut stupa railings, Gandhara sculpture, an Egyptian mummy and natural history galleries.",
+        "highlights": ["Bharhut gallery", "Gandhara Buddhist sculpture", "Egyptian mummy"],
+        "duration": "3 hours",
+        "wiki": "Indian Museum"
+      },
+      {
+        "slug": "kumortuli",
+        "name": "Kumortuli",
+        "type": "Craft quarter",
+        "interests": ["culture"],
+        "about": "In this potters' quarter in north Kolkata, artisans shape clay idols of Durga and other deities in narrow workshops. Visit in the weeks before Durga Puja to see the idols taking shape.",
+        "highlights": ["Idol makers at work", "Straw and clay frameworks", "Lanes near the river"],
+        "duration": "1 to 2 hours",
+        "bestTime": "August to early October",
+        "wiki": "Kumortuli"
+      }
+    ]
+  },
+  {
+    "slug": "darjeeling",
+    "name": "Darjeeling",
+    "state": "West Bengal",
+    "region": "east",
+    "kind": "hill station",
+    "tagline": "Tea gardens and Kanchenjunga views",
+    "about": "Darjeeling sits on a ridge at about 2,000 m in the eastern Himalaya, with views of Kanchenjunga, the world's third-highest peak. Famous for its tea and its toy train, it mixes colonial heritage with Nepali, Tibetan and Lepcha cultures.",
+    "interests": ["mountains", "nature", "heritage", "culture"],
+    "bestMonths": [3, 4, 5, 10, 11, 12],
+    "idealDays": 3,
+    "gettingThere": "Bagdogra Airport is about 70 km away and New Jalpaiguri (NJP) railway station about 75 km; the drive takes around three hours.",
+    "iconic": true,
+    "wiki": "Darjeeling",
+    "themes": ["tiger-hill", "darjeeling-himalayan-railway", "happy-valley-tea-estate"],
+    "tips": [
+      "October to December usually gives the clearest mountain views.",
+      "Book toy train joyrides in advance during holiday seasons.",
+      "Carry warm clothes even in summer; evenings get cold."
+    ],
+    "attractions": [
+      {
+        "slug": "tiger-hill",
+        "name": "Tiger Hill",
+        "type": "Viewpoint",
+        "interests": ["mountains"],
+        "about": "Tiger Hill, about 11 km from town, is famous for sunrise over Kanchenjunga, when the snow peaks turn pink and gold. On very clear days, Everest is visible in the distance.",
+        "highlights": ["Sunrise on Kanchenjunga", "Glimpse of Everest on clear days", "Observation deck"],
+        "duration": "3 hours including the drive",
+        "bestTime": "Before sunrise on a clear morning",
+        "wiki": "Tiger Hill, Darjeeling"
+      },
+      {
+        "slug": "darjeeling-himalayan-railway",
+        "name": "Darjeeling Himalayan Railway",
+        "type": "Heritage railway",
+        "interests": ["heritage", "mountains"],
+        "about": "The narrow-gauge toy train, running since 1881, climbs from the plains through loops and zigzags to Darjeeling. Short joyrides run between Darjeeling and Ghum with a stop at Batasia Loop.",
+        "highlights": ["Steam and diesel joyrides", "Ghum, among the highest stations in India", "Trains running through bazaars"],
+        "duration": "2 hours for the joyride",
+        "unesco": true,
+        "wiki": "Darjeeling Himalayan Railway"
+      },
+      {
+        "slug": "batasia-loop",
+        "name": "Batasia Loop",
+        "type": "Viewpoint",
+        "interests": ["heritage", "mountains"],
+        "about": "This spiral of track lets the toy train lose height gently between Ghum and Darjeeling. Gardens in the middle hold a war memorial to Gorkha soldiers and offer views of Kanchenjunga.",
+        "highlights": ["Toy train looping around", "Gorkha War Memorial", "Mountain views"],
+        "duration": "45 minutes",
+        "wiki": "Batasia Loop"
+      },
+      {
+        "slug": "happy-valley-tea-estate",
+        "name": "Happy Valley Tea Estate",
+        "type": "Tea estate",
+        "interests": ["nature", "food"],
+        "about": "One of Darjeeling's oldest tea gardens, established in 1854, spreads down the hillside just below town. Visitors can walk the slopes and see how the famous tea is processed.",
+        "highlights": ["Steep tea terraces", "Factory processing", "Tasting Darjeeling tea"],
+        "duration": "1 to 2 hours",
+        "bestTime": "March to May during the first flush",
+        "wiki": "Happy Valley Tea Estate"
+      },
+      {
+        "slug": "himalayan-mountaineering-institute",
+        "name": "Himalayan Mountaineering Institute",
+        "type": "Museum",
+        "interests": ["mountains", "adventure"],
+        "about": "Founded in 1954 after the first ascent of Everest, with Tenzing Norgay as its first director of field training, the institute runs a museum on Himalayan climbing. It shares a campus with the Padmaja Naidu Himalayan Zoological Park.",
+        "highlights": ["Everest Museum", "Tenzing Norgay memorial", "Red pandas and snow leopards at the zoo"],
+        "duration": "2 to 3 hours",
+        "wiki": "Himalayan Mountaineering Institute"
+      },
+      {
+        "slug": "ghum-monastery",
+        "name": "Ghum Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "Yiga Choeling, known as Ghum Monastery, was founded in 1850 and houses a large statue of Maitreya, the future Buddha. It is near Ghum station on the toy train route.",
+        "highlights": ["Maitreya Buddha statue", "Old Buddhist manuscripts", "Prayer wheels"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "sundarbans",
+    "name": "Sundarbans",
+    "state": "West Bengal",
+    "region": "east",
+    "kind": "national park",
+    "tagline": "Mangroves and Royal Bengal tigers",
+    "about": "The Sundarbans is the world's largest mangrove forest, spread across the delta of the Ganga, Brahmaputra and Meghna. Explored by boat through tidal creeks, it is home to Royal Bengal tigers, estuarine crocodiles and rich birdlife.",
+    "interests": ["wildlife", "nature", "water"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Canning is the nearest railway station; most boats leave from Godkhali jetty, about 100 km (three hours) by road from Kolkata.",
+    "wiki": "Sundarbans National Park",
+    "tips": [
+      "Visit with a registered operator; entry needs forest department permits, which operators arrange.",
+      "Tiger sightings are rare; enjoy the birds, crocodiles and mangroves.",
+      "Never step off the boat or watchtower areas; tigers here are known to attack people."
+    ],
+    "attractions": [
+      {
+        "slug": "boat-safari",
+        "name": "Mangrove Boat Safari",
+        "type": "Experience",
+        "interests": ["wildlife", "water"],
+        "about": "Boat cruises through narrow creeks are the only way to explore the core forest. Guides watch the mud banks for tiger pugmarks, crocodiles basking and kingfishers darting through the roots.",
+        "highlights": ["Estuarine crocodiles", "Kingfishers and egrets", "Spotted deer at the water's edge"],
+        "duration": "Full day",
+        "unesco": true
+      },
+      {
+        "slug": "sajnekhali-watchtower",
+        "name": "Sajnekhali Watchtower",
+        "type": "Watchtower",
+        "interests": ["wildlife"],
+        "about": "Sajnekhali is the main entry point to the reserve and has a watchtower overlooking a sweet-water pond that draws animals. It also hosts a mangrove interpretation centre.",
+        "highlights": ["Watchtower over a waterhole", "Mangrove interpretation centre", "Birdlife around the compound"],
+        "duration": "1 to 2 hours",
+        "unesco": true
+      },
+      {
+        "slug": "sudhanyakhali-watchtower",
+        "name": "Sudhanyakhali Watchtower",
+        "type": "Watchtower",
+        "interests": ["wildlife"],
+        "about": "This watchtower is considered one of the better places for a chance tiger sighting. It overlooks a freshwater pond in the mangroves.",
+        "highlights": ["Chance of tiger sightings", "Deer and wild boar", "Tall mangrove canopy"],
+        "duration": "1 hour",
+        "unesco": true
+      },
+      {
+        "slug": "dobanki-canopy-walk",
+        "name": "Dobanki Canopy Walk",
+        "type": "Watchtower",
+        "interests": ["wildlife", "nature"],
+        "about": "A raised, fenced walkway about half a kilometre long runs through the mangroves at Dobanki, letting you see the forest from above.",
+        "highlights": ["Elevated walk through mangroves", "Spotted deer below", "Birds at eye level"],
+        "duration": "1 hour",
+        "unesco": true
+      }
+    ]
+  },
+  {
+    "slug": "kalimpong",
+    "name": "Kalimpong",
+    "state": "West Bengal",
+    "region": "east",
+    "kind": "hill station",
+    "tagline": "Monasteries, nurseries and Teesta views",
+    "about": "Kalimpong is a relaxed hill town above the Teesta river, once a trading post on the route to Tibet. It is known for its flower nurseries, monasteries, colonial schools and views of Kanchenjunga.",
+    "interests": ["mountains", "nature", "spiritual"],
+    "bestMonths": [3, 4, 5, 10, 11, 12],
+    "idealDays": 2,
+    "gettingThere": "Bagdogra Airport is about 75 km away and NJP railway station about 70 km; the drive takes around three hours.",
+    "wiki": "Kalimpong",
+    "tips": [
+      "Kalimpong is quieter than Darjeeling and makes a good base for Lava, Lolegaon and Rishop.",
+      "Look out for local cheese and lollipops, a Kalimpong speciality."
+    ],
+    "attractions": [
+      {
+        "slug": "deolo-hill",
+        "name": "Deolo Hill",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "The highest point in Kalimpong offers views over the town, the Teesta valley and, on clear days, Kanchenjunga. There is a park at the top and paragliding is offered nearby in season.",
+        "highlights": ["Teesta valley views", "Kanchenjunga on clear mornings", "Paragliding"],
+        "duration": "2 hours",
+        "bestTime": "Morning"
+      },
+      {
+        "slug": "zang-dhok-palri-phodang",
+        "name": "Zang Dhok Palri Phodang",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "This monastery on Durpin Hill was consecrated by the Dalai Lama in 1976 and holds rare Buddhist scriptures brought from Tibet. Its murals and quiet hilltop setting make it a highlight.",
+        "highlights": ["Colourful murals", "Rare Tibetan scriptures", "Durpin Hill views"],
+        "duration": "1 hour",
+        "wiki": "Zang Dhok Palri Phodang"
+      },
+      {
+        "slug": "dr-grahams-homes",
+        "name": "Dr. Graham's Homes",
+        "type": "Heritage campus",
+        "interests": ["heritage"],
+        "about": "Founded in 1900 by Reverend John Anderson Graham as a home for underprivileged children, this school's hillside campus has cottages, a chapel and gardens.",
+        "highlights": ["Stone chapel", "Cottage-style buildings", "Views from the top of the campus"],
+        "duration": "1 hour",
+        "wiki": "Dr. Graham's Homes"
+      },
+      {
+        "slug": "kalimpong-nurseries",
+        "name": "Flower Nurseries",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "Kalimpong is one of India's major centres for orchids, cacti and other ornamental plants. Several nurseries welcome visitors to see their greenhouses.",
+        "highlights": ["Orchids", "Cactus collections", "Gladioli and bulbs"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Spring"
+      }
+    ]
+  },
+  {
+    "slug": "shantiniketan",
+    "name": "Shantiniketan",
+    "state": "West Bengal",
+    "region": "east",
+    "kind": "town",
+    "tagline": "Tagore's open-air university town",
+    "about": "Shantiniketan is the town where Rabindranath Tagore founded Visva-Bharati, a university built around learning in nature. Its red earth, sal groves, art and seasonal festivals like Basanta Utsav and Poush Mela make it a cultural pilgrimage.",
+    "interests": ["culture", "heritage", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Bolpur Shantiniketan railway station is about 160 km from Kolkata, a three-hour train ride from Howrah; the nearest airport is Kolkata.",
+    "offbeat": true,
+    "wiki": "Santiniketan",
+    "tips": [
+      "Poush Mela in December and Basanta Utsav at Holi draw big crowds; book early.",
+      "Rent a cycle or toto to move between the campus, Sonajhuri and Kopai river."
+    ],
+    "attractions": [
+      {
+        "slug": "visva-bharati",
+        "name": "Visva-Bharati",
+        "type": "Heritage campus",
+        "interests": ["culture", "heritage"],
+        "about": "Tagore's university began as an open-air school in 1901, with classes held under trees. The campus still holds sculptures by Ramkinkar Baij and murals by Nandalal Bose and Benode Behari Mukherjee.",
+        "highlights": ["Open-air classrooms", "Ramkinkar Baij sculptures", "Kala Bhavana art school"],
+        "duration": "Half a day",
+        "unesco": true,
+        "wiki": "Visva-Bharati University"
+      },
+      {
+        "slug": "uttarayan-complex",
+        "name": "Uttarayan Complex and Rabindra Bhavana",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "The Uttarayan complex includes the houses Tagore lived in, each in a different style. The Rabindra Bhavana museum displays his manuscripts, paintings and personal belongings.",
+        "highlights": ["Tagore's five homes", "Manuscripts and paintings", "Gardens around Udayan"],
+        "duration": "2 hours",
+        "unesco": true
+      },
+      {
+        "slug": "sonajhuri-haat",
+        "name": "Sonajhuri Haat",
+        "type": "Market",
+        "interests": ["culture"],
+        "about": "This weekly craft market is held in the Sonajhuri forest on the edge of town. Local artisans sell handloom, kantha work, dokra metal craft and more, while Baul singers perform.",
+        "highlights": ["Baul folk music", "Kantha and handloom", "Sonajhuri trees"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Saturday afternoon"
+      },
+      {
+        "slug": "poush-mela",
+        "name": "Poush Mela",
+        "type": "Festival",
+        "interests": ["culture"],
+        "about": "This annual fair, started in the time of Debendranath Tagore, marks the harvest season with folk music, Baul songs, crafts and food. It begins on the 7th day of the Bengali month of Poush, in late December.",
+        "highlights": ["Baul singers", "Handicraft stalls", "Rural Bengal food"],
+        "duration": "A day",
+        "bestTime": "Late December",
+        "wiki": "Poush Mela"
+      }
+    ]
+  },
+  {
+    "slug": "guwahati",
+    "name": "Guwahati",
+    "state": "Assam",
+    "region": "northeast",
+    "kind": "city",
+    "tagline": "Gateway to the Northeast on the Brahmaputra",
+    "about": "Guwahati is the largest city in the Northeast, spread along the banks of the mighty Brahmaputra. It is home to the Kamakhya Temple and is the starting point for trips across Assam and the neighbouring states.",
+    "interests": ["spiritual", "water", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Lokpriya Gopinath Bordoloi International Airport is about 20 km from the city, and Guwahati railway station is the region's main rail hub.",
+    "wiki": "Guwahati",
+    "tips": [
+      "Kamakhya is very crowded during Ambubachi Mela in June; plan around it unless you want to join.",
+      "Try an Assamese thali with fish tenga and pitha.",
+      "Pobitora, with a dense one-horned rhino population, is an easy day trip."
+    ],
+    "attractions": [
+      {
+        "slug": "kamakhya-temple",
+        "name": "Kamakhya Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "On Nilachal Hill, Kamakhya is one of the most important Shakti Peethas and a major centre of Tantric worship. Its beehive-shaped domes are a distinctive style of temple architecture.",
+        "highlights": ["Beehive-shaped shikharas", "Cave sanctum", "Ambubachi Mela in June"],
+        "duration": "2 to 4 hours, depending on queues",
+        "bestTime": "Early morning",
+        "wiki": "Kamakhya Temple"
+      },
+      {
+        "slug": "umananda-temple",
+        "name": "Umananda Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "water"],
+        "about": "This Shiva temple sits on Peacock Island, one of the smallest inhabited river islands, in the middle of the Brahmaputra. A short ferry ride gets you there.",
+        "highlights": ["Ferry across the Brahmaputra", "River island setting", "Golden langurs sometimes seen"],
+        "duration": "2 hours",
+        "wiki": "Umananda Temple"
+      },
+      {
+        "slug": "brahmaputra-cruise",
+        "name": "Brahmaputra Sunset Cruise",
+        "type": "Experience",
+        "interests": ["water"],
+        "about": "Evening cruises on the Brahmaputra show the river at its widest and the city lights coming on. Many include music and Assamese snacks.",
+        "highlights": ["Sunset over the river", "Saraighat bridge views", "Cultural performances on some boats"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "srimanta-sankardev-kalakshetra",
+        "name": "Srimanta Sankardev Kalakshetra",
+        "type": "Cultural centre",
+        "interests": ["culture"],
+        "about": "This cultural complex celebrates the arts of Assam and the Northeast, with a museum, art gallery, heritage park and open-air theatre. It is named after the 15th-century saint-reformer Srimanta Sankardev.",
+        "highlights": ["Museum of tribal cultures", "Replica traditional houses", "Performances in the evenings"],
+        "duration": "2 hours",
+        "wiki": "Srimanta Sankardev Kalakshetra"
+      },
+      {
+        "slug": "assam-state-museum",
+        "name": "Assam State Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Next to Dighalipukhuri tank, the state museum holds sculpture, inscriptions, textiles and ethnographic collections from across Assam.",
+        "highlights": ["Medieval sculpture", "Tribal village reconstructions", "Textiles and crafts"],
+        "duration": "1 to 2 hours",
+        "wiki": "Assam State Museum"
+      },
+      {
+        "slug": "pobitora-wildlife-sanctuary",
+        "name": "Pobitora Wildlife Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["wildlife"],
+        "about": "About 50 km from Guwahati, this small sanctuary has one of the highest densities of Indian one-horned rhinoceros in the world. Jeep safaris cover its grasslands and wetlands.",
+        "highlights": ["One-horned rhinos at close range", "Wetland birds", "Easy day trip"],
+        "duration": "Half a day",
+        "bestTime": "November to March",
+        "wiki": "Pobitora Wildlife Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "kaziranga",
+    "name": "Kaziranga",
+    "state": "Assam",
+    "region": "northeast",
+    "kind": "national park",
+    "tagline": "Home of the one-horned rhino",
+    "about": "Kaziranga National Park on the Brahmaputra floodplains holds about two-thirds of the world's Indian one-horned rhinoceros. Its tall grasslands and wetlands are also home to elephants, wild water buffalo, swamp deer, tigers and hundreds of bird species.",
+    "interests": ["wildlife", "nature"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Jorhat Airport is about 95 km from Kohora, the park's main gateway, and Guwahati about 200 km; Furkating is the nearest major railway station.",
+    "iconic": true,
+    "wiki": "Kaziranga National Park",
+    "themes": ["central-range-safari", "eastern-range", "western-range"],
+    "tips": [
+      "The park's safari ranges are generally closed during the monsoon, roughly May to October.",
+      "Book jeep safaris through your lodge or the forest department a day ahead.",
+      "Do a morning and an afternoon safari in different ranges to see more."
+    ],
+    "attractions": [
+      {
+        "slug": "central-range-safari",
+        "name": "Central (Kohora) Range",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "The Central Range near Kohora is the most visited zone, with open grasslands where rhinos, wild buffalo and elephants are commonly seen. It is the most accessible range for first-time visitors.",
+        "highlights": ["One-horned rhinos", "Wild water buffalo", "Watchtowers over wetlands"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning",
+        "unesco": true
+      },
+      {
+        "slug": "western-range",
+        "name": "Western (Bagori) Range",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "The Western Range has a high density of rhinos and large wetlands. It is a good choice for photographers.",
+        "highlights": ["Dense rhino population", "Swamp deer", "Water birds"],
+        "duration": "2 to 3 hours",
+        "unesco": true
+      },
+      {
+        "slug": "eastern-range",
+        "name": "Eastern (Agaratoli) Range",
+        "type": "Safari",
+        "interests": ["wildlife", "nature"],
+        "about": "The Eastern Range is the quietest and best for birding, with large water bodies attracting pelicans, storks and migratory ducks.",
+        "highlights": ["Spot-billed pelicans", "Migratory waterfowl", "Fewer vehicles"],
+        "duration": "3 hours",
+        "unesco": true
+      },
+      {
+        "slug": "elephant-safari",
+        "name": "Elephant Safari",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "Short early-morning elephant rides go into the tall grass of the Central and Western ranges, bringing visitors close to rhinos. Places are limited and fill quickly.",
+        "highlights": ["Close views of rhinos", "Morning mist over grasslands", "Tall elephant grass"],
+        "duration": "1 hour",
+        "bestTime": "Dawn",
+        "unesco": true
+      },
+      {
+        "slug": "hollongapar-gibbon-sanctuary",
+        "name": "Hollongapar Gibbon Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["wildlife", "nature"],
+        "about": "This forest near Jorhat is home to the hoolock gibbon, India's only ape, along with other primates. Guided walks through the forest are the way to explore it.",
+        "highlights": ["Hoolock gibbons calling", "Rainforest walk", "Other primates like capped langurs"],
+        "duration": "Half a day",
+        "wiki": "Hollongapar Gibbon Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "majuli",
+    "name": "Majuli",
+    "state": "Assam",
+    "region": "northeast",
+    "kind": "island",
+    "tagline": "River island of satras",
+    "about": "Majuli, in the Brahmaputra, is one of the largest river islands in the world and the centre of Assam's Vaishnavite culture. Its satras (monasteries) preserve dance, music and mask-making traditions, and Mising villages stand on stilts among the paddy fields.",
+    "interests": ["culture", "spiritual", "nature", "water"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Ferries run from Neamati Ghat, about 15 km from Jorhat, which has the nearest airport and railway station.",
+    "offbeat": true,
+    "wiki": "Majuli",
+    "tips": [
+      "Check ferry timings in advance; the last boats leave in the afternoon.",
+      "Visit during the Raas festival in November to see satra performances.",
+      "Stay in a bamboo homestay to experience Mising village life."
+    ],
+    "attractions": [
+      {
+        "slug": "auniati-satra",
+        "name": "Auniati Satra",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "Founded in the 17th century, Auniati is one of Majuli's most important satras. Its museum holds old utensils, jewellery and handicrafts associated with the Ahom kings.",
+        "highlights": ["Satra museum", "Paalnaam festival", "Prayer hall (namghar)"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "kamalabari-satra",
+        "name": "Kamalabari Satra",
+        "type": "Monastery",
+        "interests": ["culture", "spiritual"],
+        "about": "Kamalabari is a centre of art and culture where monks practise Sattriya dance, music and theatre. Visitors may catch rehearsals in the courtyard.",
+        "highlights": ["Sattriya dance practice", "Monk-artists", "Boat-making traditions nearby"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "samaguri-satra",
+        "name": "Samaguri Satra",
+        "type": "Craft centre",
+        "interests": ["culture"],
+        "about": "Samaguri is famous for mask-making, used in the bhaona plays based on the epics. Artisans craft large masks from bamboo, clay and cloth.",
+        "highlights": ["Giant mythological masks", "Live mask-making", "Bhaona theatre tradition"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "mising-villages",
+        "name": "Mising Villages",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "The Mising people live in stilted bamboo houses (chang ghar) built to withstand floods. Cycling through their villages shows weaving, fishing and rice farming at close range.",
+        "highlights": ["Stilted bamboo homes", "Handloom weaving", "Rice beer and local food"],
+        "duration": "Half a day"
+      },
+      {
+        "slug": "majuli-sunset",
+        "name": "Brahmaputra Riverbank Sunset",
+        "type": "Viewpoint",
+        "interests": ["water", "nature"],
+        "about": "Majuli's sandbanks and wetlands are beautiful at sunset, with fishermen at work and migratory birds in winter.",
+        "highlights": ["Wide river views", "Winter birdlife", "Fishermen at dusk"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Sunset"
+      }
+    ]
+  },
+  {
+    "slug": "tawang",
+    "name": "Tawang",
+    "state": "Arunachal Pradesh",
+    "region": "northeast",
+    "kind": "town",
+    "tagline": "High monastery town near Bhutan",
+    "about": "Tawang lies at about 3,000 m in western Arunachal Pradesh, close to the borders with Bhutan and Tibet. It is home to India's largest Buddhist monastery and is reached across the high Sela Pass, with high-altitude lakes all around.",
+    "interests": ["mountains", "spiritual", "adventure", "culture"],
+    "bestMonths": [3, 4, 5, 9, 10, 11],
+    "idealDays": 4,
+    "gettingThere": "Tezpur, about 320 km away, has the nearest airport and railhead; most travellers drive from Guwahati over two days with a night at Dirang or Bomdila.",
+    "wiki": "Tawang",
+    "tips": [
+      "Indian visitors need an Inner Line Permit (ILP) for Arunachal Pradesh; apply online before you go.",
+      "Roads can close due to snow or landslides; keep a buffer day.",
+      "Acclimatise and stay hydrated; Sela Pass is above 4,000 m."
+    ],
+    "attractions": [
+      {
+        "slug": "tawang-monastery",
+        "name": "Tawang Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "Founded in the 17th century, Tawang Monastery is the largest monastery in India and one of the largest in the world. It houses a tall gilded Buddha statue and a library of old scriptures.",
+        "highlights": ["Gilded Buddha statue in the main hall", "Valley views", "Torgya festival with masked dances"],
+        "duration": "2 hours",
+        "bestTime": "Morning prayers",
+        "wiki": "Tawang Monastery"
+      },
+      {
+        "slug": "sela-pass",
+        "name": "Sela Pass",
+        "type": "Mountain pass",
+        "interests": ["mountains", "adventure"],
+        "about": "At about 4,170 m, Sela Pass is the gateway to Tawang, with a sacred lake and snow for much of the year. A colourful gate and prayer flags mark the top.",
+        "highlights": ["Sela Lake", "Snow-covered slopes", "Prayer flags at the pass"],
+        "duration": "1 hour stop",
+        "wiki": "Sela Pass"
+      },
+      {
+        "slug": "madhuri-lake",
+        "name": "Sangetsar (Madhuri) Lake",
+        "type": "Lake",
+        "interests": ["water", "mountains"],
+        "about": "This high-altitude lake with dead tree trunks standing in it was formed by an earthquake. It became popularly known as Madhuri Lake after a Bollywood film was shot here.",
+        "highlights": ["Tree stumps rising from the water", "Mountain reflections", "Route past many small lakes"],
+        "duration": "Full day trip",
+        "goodToKnow": ["The route lies in a border area; local permits are arranged through tour operators or authorities."]
+      },
+      {
+        "slug": "tawang-war-memorial",
+        "name": "Tawang War Memorial",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "This stupa-style memorial honours the Indian soldiers who died in the 1962 India-China war. An evening light and sound show tells the story.",
+        "highlights": ["Stupa-shaped memorial", "Names of fallen soldiers", "Light and sound show"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "nuranang-falls",
+        "name": "Nuranang Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Also called Jang Falls, this roughly 100 m waterfall is on the road between Sela Pass and Tawang. It is a short walk from the parking area.",
+        "highlights": ["Powerful cascade", "Mist and spray", "Easy roadside stop"],
+        "duration": "1 hour",
+        "wiki": "Nuranang Falls"
+      }
+    ]
+  },
+  {
+    "slug": "ziro",
+    "name": "Ziro",
+    "state": "Arunachal Pradesh",
+    "region": "northeast",
+    "kind": "valley",
+    "tagline": "Apatani rice fields and pine hills",
+    "about": "Ziro is a wide, green valley at about 1,500 m, home to the Apatani people, known for their sustainable paddy-cum-fish farming. Pine-clad hills, bamboo villages and the Ziro Festival of Music make it a favourite with slow travellers.",
+    "interests": ["culture", "nature", "mountains"],
+    "bestMonths": [3, 4, 5, 9, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Naharlagun, near Itanagar, is the nearest major railway station, about 100 km away by road; Donyi Polo Airport at Itanagar is a little farther.",
+    "offbeat": true,
+    "wiki": "Ziro",
+    "tips": [
+      "An Inner Line Permit (ILP) is required for Indian visitors.",
+      "Stay in an Apatani homestay to learn about local food and customs.",
+      "The Ziro Festival of Music is held in late September; book stays early."
+    ],
+    "attractions": [
+      {
+        "slug": "apatani-villages",
+        "name": "Apatani Villages",
+        "type": "Village",
+        "interests": ["culture"],
+        "about": "Villages like Hong, Hari and Hija have traditional bamboo houses packed closely together. The Apatani are known for their community farming and traditional customs.",
+        "highlights": ["Hong, one of the largest villages in the region", "Babo ritual poles", "Elders with traditional facial tattoos"],
+        "duration": "Half a day"
+      },
+      {
+        "slug": "paddy-fields",
+        "name": "Paddy-cum-Fish Fields",
+        "type": "Landscape",
+        "interests": ["nature", "culture"],
+        "about": "The valley floor is a patchwork of terraced rice fields where fish are also raised in the water, an old and sustainable system. The fields turn bright green in summer and golden before harvest.",
+        "highlights": ["Patchwork fields", "Bamboo irrigation channels", "Cycling the valley"],
+        "duration": "2 to 3 hours",
+        "bestTime": "June to September for green fields"
+      },
+      {
+        "slug": "talley-valley",
+        "name": "Talley Valley Wildlife Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["wildlife", "nature", "adventure"],
+        "about": "This high-altitude sanctuary of fir, bamboo and orchids lies beyond Ziro. It is home to clouded leopards and rich birdlife and is visited on guided treks.",
+        "highlights": ["Silver fir forests", "Orchids", "Remote treks"],
+        "duration": "Full day or longer",
+        "wiki": "Talley Valley Wildlife Sanctuary"
+      },
+      {
+        "slug": "ziro-festival-of-music",
+        "name": "Ziro Festival of Music",
+        "type": "Festival",
+        "interests": ["culture"],
+        "about": "This outdoor independent music festival is held among the paddy fields each autumn. Its bamboo stages and eco-friendly approach have made it one of India's best-known music festivals.",
+        "highlights": ["Bamboo stages", "Indie and folk acts", "Camping in the valley"],
+        "duration": "Four days",
+        "bestTime": "Late September",
+        "wiki": "Ziro Festival of Music"
+      }
+    ]
+  },
+  {
+    "slug": "shillong",
+    "name": "Shillong",
+    "state": "Meghalaya",
+    "region": "northeast",
+    "kind": "hill station",
+    "tagline": "Pine hills and rock music",
+    "about": "Meghalaya's capital is a pine-covered hill town at about 1,500 m, known for its music scene, cafes and colonial-era charm. It is the base for exploring the Khasi Hills, from Sohra's waterfalls to the clear rivers near Dawki.",
+    "interests": ["nature", "culture", "water", "food"],
+    "bestMonths": [3, 4, 5, 10, 11],
+    "idealDays": 2,
+    "gettingThere": "Guwahati airport is about 120 km (three to four hours) away; Shillong Airport at Umroi, about 30 km out, has limited flights.",
+    "iconic": true,
+    "wiki": "Shillong",
+    "themes": ["umiam-lake", "shillong-peak", "elephant-falls"],
+    "tips": [
+      "Traffic in town can be slow; start day trips early.",
+      "Try Khasi food such as jadoh and dohneiiong.",
+      "Carry a rain jacket; showers are common even outside the monsoon."
+    ],
+    "attractions": [
+      {
+        "slug": "umiam-lake",
+        "name": "Umiam Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "This large reservoir, on the road from Guwahati about 15 km before Shillong, is ringed by pine-covered hills. Viewpoints and water sports make it a popular stop.",
+        "highlights": ["Sunset over the lake", "Kayaking and boating", "Pine-covered islands"],
+        "duration": "2 hours",
+        "bestTime": "Late afternoon",
+        "wiki": "Umiam Lake"
+      },
+      {
+        "slug": "shillong-peak",
+        "name": "Shillong Peak",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "The highest point around Shillong, at about 1,960 m, gives a panoramic view of the city and surrounding hills. It lies within an Indian Air Force area, so ID is checked at the gate.",
+        "highlights": ["Panoramic city views", "Telescope viewing deck", "Clouds rolling over hills"],
+        "duration": "1 to 2 hours",
+        "goodToKnow": ["Carry photo ID for the Air Force checkpoint."],
+        "wiki": "Shillong Peak"
+      },
+      {
+        "slug": "elephant-falls",
+        "name": "Elephant Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "A short drive from the city, this three-tiered waterfall drops through ferns and rocks. The British named it after a rock that looked like an elephant, which was later destroyed in an earthquake.",
+        "highlights": ["Three tiers of falls", "Steps down through the ferns", "Lush greenery after rain"],
+        "duration": "1 hour",
+        "wiki": "Elephant Falls"
+      },
+      {
+        "slug": "wards-lake",
+        "name": "Ward's Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "This horseshoe-shaped lake in the heart of Shillong dates back to the British era. Paths, a wooden bridge and boating make it a pleasant city escape.",
+        "highlights": ["Wooden bridge", "Paddle boats", "Gardens"],
+        "duration": "1 hour",
+        "wiki": "Ward's Lake"
+      },
+      {
+        "slug": "don-bosco-museum",
+        "name": "Don Bosco Museum",
+        "type": "Museum",
+        "interests": ["culture"],
+        "about": "This seven-storey museum is devoted to the cultures of Northeast India, with galleries on tribes, crafts, costumes and music. A skywalk on the roof offers city views.",
+        "highlights": ["Galleries on Northeast tribes", "Traditional costumes and weapons", "Rooftop skywalk"],
+        "duration": "2 to 3 hours"
+      },
+      {
+        "slug": "police-bazaar",
+        "name": "Police Bazaar",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "Shillong's busiest shopping area is full of street food, local handicrafts and shops selling warm wear. It comes alive in the evenings.",
+        "highlights": ["Street momos and snacks", "Khasi handicrafts", "Evening crowds"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Evening"
+      }
+    ]
+  },
+  {
+    "slug": "sohra",
+    "name": "Sohra (Cherrapunji)",
+    "state": "Meghalaya",
+    "region": "northeast",
+    "kind": "town",
+    "tagline": "Living root bridges and giant waterfalls",
+    "about": "Sohra, long known as Cherrapunji, is one of the wettest places on Earth and sits on a plateau above deep gorges. It is famous for living root bridges grown by Khasi villagers, towering waterfalls and limestone caves.",
+    "interests": ["nature", "water", "adventure"],
+    "bestMonths": [3, 4, 5, 6, 10, 11],
+    "idealDays": 2,
+    "gettingThere": "Sohra is about 55 km (around 1.5 hours) from Shillong by road; Guwahati airport is the nearest major airport.",
+    "wiki": "Sohra",
+    "tips": [
+      "The trek to the double-decker root bridge involves about 3,500 steps each way; start early.",
+      "Waterfalls are fullest in the monsoon, but views can be lost in fog; October and November are a good compromise.",
+      "Stay overnight in Nongriat village to break the trek."
+    ],
+    "attractions": [
+      {
+        "slug": "double-decker-root-bridge",
+        "name": "Double Decker Living Root Bridge",
+        "type": "Trek",
+        "interests": ["adventure", "nature"],
+        "about": "In Nongriat village, the roots of rubber fig trees have been guided across a stream to form a two-level living bridge. The trek down through forest and villages is as memorable as the bridge itself.",
+        "highlights": ["Two-tier root bridge", "Natural blue pools nearby", "Rainbow Falls further on"],
+        "duration": "Full day",
+        "bestTime": "Start by 8 am",
+        "wiki": "Living root bridge"
+      },
+      {
+        "slug": "nohkalikai-falls",
+        "name": "Nohkalikai Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "At around 340 m, Nohkalikai is the tallest plunge waterfall in India. It drops into a green pool from the edge of the plateau and is seen from a viewpoint above.",
+        "highlights": ["Single plunge drop", "Turquoise pool in winter", "Local legend behind the name"],
+        "duration": "1 hour",
+        "wiki": "Nohkalikai Falls"
+      },
+      {
+        "slug": "mawsmai-cave",
+        "name": "Mawsmai Cave",
+        "type": "Caves",
+        "interests": ["adventure", "nature"],
+        "about": "This lit limestone cave has a short walking route with stalactites and stalagmites. Some sections need squeezing through narrow gaps.",
+        "highlights": ["Limestone formations", "Narrow passages", "Easy, short route"],
+        "duration": "1 hour",
+        "wiki": "Mawsmai Cave"
+      },
+      {
+        "slug": "seven-sisters-falls",
+        "name": "Seven Sisters Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Known locally as Nohsngithiang Falls, this waterfall splits into seven streams over a limestone cliff during the monsoon. Views stretch towards the plains of Bangladesh.",
+        "highlights": ["Seven parallel streams", "Views of Bangladesh plains", "Sunset light on the falls"],
+        "duration": "1 hour",
+        "bestTime": "Monsoon and just after",
+        "wiki": "Nohsngithiang Falls"
+      },
+      {
+        "slug": "arwah-cave",
+        "name": "Arwah Cave",
+        "type": "Caves",
+        "interests": ["adventure", "nature"],
+        "about": "A paved forest path leads to this cave, where fossils of marine life can be seen in the rock. It is less crowded than Mawsmai.",
+        "highlights": ["Fossils in the rock", "Forest walk to the entrance", "Valley views"],
+        "duration": "1 to 2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "mawlynnong-dawki",
+    "name": "Mawlynnong & Dawki",
+    "state": "Meghalaya",
+    "region": "northeast",
+    "kind": "town",
+    "tagline": "Clean village and crystal river",
+    "about": "Near the Bangladesh border, Mawlynnong is a tidy Khasi village celebrated for its cleanliness and community spirit. Nearby Dawki is known for the Umngot river, so clear in winter that boats seem to float in mid-air.",
+    "interests": ["nature", "water", "culture"],
+    "bestMonths": [11, 12, 1, 2, 3, 4],
+    "idealDays": 2,
+    "gettingThere": "Both are about 80 to 95 km from Shillong, a drive of around three hours; Guwahati airport is the nearest major airport.",
+    "offbeat": true,
+    "wiki": "Mawlynnong",
+    "tips": [
+      "The Umngot is clearest from November to April; in the monsoon it turns muddy.",
+      "Weekends get busy at Dawki; go on a weekday morning for calm water.",
+      "Stay at Shnongpdeng riverside camps to enjoy the river after the crowds leave."
+    ],
+    "attractions": [
+      {
+        "slug": "umngot-river",
+        "name": "Umngot River Boat Ride",
+        "type": "Experience",
+        "interests": ["water"],
+        "about": "Boatmen row visitors across the transparent green waters of the Umngot at Dawki, where you can see the riverbed several metres below. The suspension bridge above was built in the British era.",
+        "highlights": ["Glass-clear water", "Boats appearing to float", "Old suspension bridge"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Late morning in winter",
+        "wiki": "Dawki"
+      },
+      {
+        "slug": "shnongpdeng",
+        "name": "Shnongpdeng",
+        "type": "Village",
+        "interests": ["adventure", "water"],
+        "about": "This village upstream of Dawki is the hub for riverside camping, snorkelling, kayaking and cliff jumping in the Umngot.",
+        "highlights": ["Riverside camping", "Kayaking and snorkelling", "Hanging bridge"],
+        "duration": "Half a day or overnight"
+      },
+      {
+        "slug": "mawlynnong-village",
+        "name": "Mawlynnong Village",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "Bamboo dustbins, flower-lined paths and neat houses make Mawlynnong a model of community cleanliness. Villagers run homestays and small eateries.",
+        "highlights": ["Flower-lined lanes", "Bamboo dustbins", "Church of the Epiphany"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "riwai-root-bridge",
+        "name": "Riwai Living Root Bridge",
+        "type": "Bridge",
+        "interests": ["nature"],
+        "about": "A short walk from Mawlynnong, this single-level root bridge is one of the easiest to reach in Meghalaya, crossing a stream in thick forest.",
+        "highlights": ["Living roots spanning a stream", "Short forest walk", "Good for families"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "sky-view",
+        "name": "Sky View",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "A tall bamboo platform at the edge of Mawlynnong lets you look out over the forest towards the plains of Bangladesh.",
+        "highlights": ["Bamboo watchtower", "Views of Bangladesh plains", "Treetop perspective"],
+        "duration": "30 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "imphal",
+    "name": "Imphal",
+    "state": "Manipur",
+    "region": "northeast",
+    "kind": "city",
+    "tagline": "Kangla Fort and the mothers' market",
+    "about": "Manipur's capital sits in an oval valley ringed by hills. It is known for Kangla Fort, the women-run Ima Keithel market, Manipuri dance and its role in the Second World War battles of 1944.",
+    "interests": ["heritage", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Bir Tikendrajit International Airport is about 8 km from the city centre; the nearest major railway station is Dimapur in Nagaland, about 215 km away.",
+    "wiki": "Imphal",
+    "tips": [
+      "Indian visitors from outside the state need an Inner Line Permit (ILP) for Manipur.",
+      "Check current travel advisories before planning a trip.",
+      "The Sangai Festival in late November showcases the state's dance, crafts and food."
+    ],
+    "attractions": [
+      {
+        "slug": "kangla-fort",
+        "name": "Kangla Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "Kangla was the seat of Manipur's rulers for centuries and is sacred to the Meitei people. The grounds hold ruins, rebuilt gates, temples and the twin Kangla Sha dragon-lion statues.",
+        "highlights": ["Kangla Sha statues", "Moats and old gateways", "Museum within the grounds"],
+        "duration": "2 hours",
+        "wiki": "Kangla Fort"
+      },
+      {
+        "slug": "ima-keithel",
+        "name": "Ima Keithel",
+        "type": "Market",
+        "interests": ["culture", "food"],
+        "about": "Ima Keithel, the mothers' market, is a large market run entirely by women and is said to be one of the biggest of its kind in Asia. Thousands of vendors sell textiles, fish, vegetables and local produce.",
+        "highlights": ["All-women vendors", "Phanek and handloom", "Fermented fish and local produce"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Morning",
+        "wiki": "Ima Keithel"
+      },
+      {
+        "slug": "shree-govindajee-temple",
+        "name": "Shree Govindajee Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "This Vaishnavite temple next to the old royal palace has twin golden domes and a large prayer hall. It is a centre of Manipuri devotional dance and music.",
+        "highlights": ["Twin golden domes", "Evening aarti", "Manipuri devotional performances"],
+        "duration": "1 hour",
+        "wiki": "Shree Govindajee Temple"
+      },
+      {
+        "slug": "imphal-war-cemetery",
+        "name": "Imphal War Cemetery",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "Maintained by the Commonwealth War Graves Commission, this peaceful cemetery holds graves of soldiers who died in the Battle of Imphal in 1944.",
+        "highlights": ["Well-kept rows of graves", "Personal inscriptions", "Quiet garden setting"],
+        "duration": "45 minutes",
+        "wiki": "Imphal War Cemetery"
+      },
+      {
+        "slug": "manipur-state-museum",
+        "name": "Manipur State Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "The state museum displays tribal costumes, weapons, royal artefacts and a royal boat, giving context to Manipur's many communities.",
+        "highlights": ["Royal hiyang hiren boat", "Tribal costumes", "Polo history"],
+        "duration": "1 hour",
+        "wiki": "Manipur State Museum"
+      }
+    ]
+  },
+  {
+    "slug": "loktak-lake",
+    "name": "Loktak Lake",
+    "state": "Manipur",
+    "region": "northeast",
+    "kind": "lake",
+    "tagline": "Floating islands and the dancing deer",
+    "about": "Loktak is the largest freshwater lake in Northeast India, famous for its phumdis, floating mats of vegetation. On its southern side is Keibul Lamjao, the world's only floating national park and home of the endangered sangai deer.",
+    "interests": ["water", "wildlife", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Moirang, on the lake's edge, is about 45 km from Imphal and its airport.",
+    "offbeat": true,
+    "wiki": "Loktak Lake",
+    "tips": [
+      "Visit Keibul Lamjao early in the morning for the best chance of seeing sangai.",
+      "Combine the lake with the INA memorial at Moirang."
+    ],
+    "attractions": [
+      {
+        "slug": "keibul-lamjao-national-park",
+        "name": "Keibul Lamjao National Park",
+        "type": "National park",
+        "interests": ["wildlife", "nature"],
+        "about": "This park on floating phumdis is the last natural home of the sangai, or brow-antlered deer, Manipur's state animal. Watchtowers overlook the marshy grasslands.",
+        "highlights": ["Sangai deer", "Floating grasslands", "Watchtower views"],
+        "duration": "2 to 3 hours",
+        "bestTime": "Early morning",
+        "wiki": "Keibul Lamjao National Park"
+      },
+      {
+        "slug": "sendra-island",
+        "name": "Sendra Island",
+        "type": "Viewpoint",
+        "interests": ["water", "nature"],
+        "about": "This hillock island gives a sweeping view of the lake and its circular phumdis, which fishermen shape into enclosures called athaphums.",
+        "highlights": ["Ring-shaped phumdis", "Fishermen's huts", "Sunset views"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Late afternoon"
+      },
+      {
+        "slug": "loktak-boat-ride",
+        "name": "Boat Ride on Loktak",
+        "type": "Experience",
+        "interests": ["water", "culture"],
+        "about": "Local boatmen take visitors past the floating islands and phumdi huts where fishing families live. Some phumdis now host homestays.",
+        "highlights": ["Floating huts", "Fishing life", "Water birds"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "ina-memorial-moirang",
+        "name": "INA Memorial, Moirang",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "In 1944 the Indian National Army raised the Indian flag at Moirang, one of the first places it held on Indian soil. A memorial complex and museum mark the event.",
+        "highlights": ["Statue of Netaji Subhas Chandra Bose", "INA museum", "Wartime photos and letters"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "aizawl",
+    "name": "Aizawl",
+    "state": "Mizoram",
+    "region": "northeast",
+    "kind": "city",
+    "tagline": "Ridge-top capital of Mizoram",
+    "about": "Aizawl spreads along steep ridges at around 1,100 m, its houses stacked down the hillsides. It is a clean, orderly city known for its churches, music and the warm Mizo culture.",
+    "interests": ["culture", "nature", "mountains"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Lengpui Airport is about 30 km from the city, with flights from Kolkata, Guwahati and other cities.",
+    "offbeat": true,
+    "wiki": "Aizawl",
+    "tips": [
+      "Indian visitors from outside the state need an Inner Line Permit (ILP), available on arrival at Lengpui Airport or online.",
+      "Many shops close on Sundays, which are kept for church and rest.",
+      "Chapchar Kut, the spring festival in March, is a lively time to visit."
+    ],
+    "attractions": [
+      {
+        "slug": "solomons-temple",
+        "name": "Solomon's Temple",
+        "type": "Church",
+        "interests": ["spiritual", "heritage"],
+        "about": "This large white church on the outskirts of the city is one of Aizawl's best-known landmarks. Its grand architecture and grounds draw visitors of all faiths.",
+        "highlights": ["Large white church building", "Landscaped grounds", "Christmas celebrations"],
+        "duration": "1 hour",
+        "wiki": "Solomon's Temple, Aizawl"
+      },
+      {
+        "slug": "bara-bazar",
+        "name": "Bara Bazar",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "Aizawl's main market runs along a steep street, selling Mizo handloom, local produce and household goods. It is the best place to see daily city life.",
+        "highlights": ["Puan handloom shawls", "Local vegetables and snacks", "Hillside shopping street"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "durtlang-hills",
+        "name": "Durtlang Hills",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "The hills north of the city give wide views over Aizawl's ridges and the surrounding valleys.",
+        "highlights": ["City views", "Rolling hills", "Morning mist"],
+        "duration": "1 to 2 hours"
+      },
+      {
+        "slug": "reiek",
+        "name": "Reiek",
+        "type": "Viewpoint",
+        "interests": ["nature", "culture"],
+        "about": "About 30 km from Aizawl, Reiek mountain has a model traditional Mizo village and short walks to a viewpoint over forested hills.",
+        "highlights": ["Traditional Mizo houses", "Ridge-top views", "Short nature walk"],
+        "duration": "Half a day"
+      },
+      {
+        "slug": "vantawng-falls",
+        "name": "Vantawng Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "Mizoram's highest waterfall plunges in two tiers through thick forest near Thenzawl, south of Aizawl. It is viewed from a point across the valley.",
+        "highlights": ["Two-tier falls", "Bamboo forests", "Handloom town of Thenzawl"],
+        "duration": "Full day trip",
+        "wiki": "Vantawng Falls"
+      }
+    ]
+  },
+  {
+    "slug": "kohima",
+    "name": "Kohima",
+    "state": "Nagaland",
+    "region": "northeast",
+    "kind": "hill station",
+    "tagline": "Naga heritage and the Hornbill Festival",
+    "about": "Nagaland's capital is a hill town best known for the Battle of Kohima of 1944 and the Hornbill Festival, which brings together all of Nagaland's tribes every December. Nearby Khonoma is a pioneering green village.",
+    "interests": ["culture", "heritage", "mountains"],
+    "bestMonths": [10, 11, 12, 3, 4, 5],
+    "idealDays": 3,
+    "gettingThere": "Dimapur, about 70 km away, has the nearest airport and railway station; the drive takes around three hours.",
+    "wiki": "Kohima",
+    "tips": [
+      "Indian visitors from outside the state need an Inner Line Permit (ILP) for Nagaland.",
+      "Book accommodation months in advance for the Hornbill Festival (1 to 10 December).",
+      "Try smoked pork with bamboo shoot and axone in a local eatery."
+    ],
+    "attractions": [
+      {
+        "slug": "kohima-war-cemetery",
+        "name": "Kohima War Cemetery",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "This cemetery is on the slopes of Garrison Hill, where some of the fiercest fighting of the Battle of Kohima took place, including around the tennis court. Its epitaph, 'When you go home, tell them of us and say...', is famous worldwide.",
+        "highlights": ["Tennis court markings", "Kohima Epitaph", "Terraced gardens"],
+        "duration": "1 hour",
+        "wiki": "Kohima War Cemetery"
+      },
+      {
+        "slug": "hornbill-festival",
+        "name": "Hornbill Festival",
+        "type": "Festival",
+        "interests": ["culture", "food"],
+        "about": "Held at Kisama Heritage Village every December, the Hornbill Festival showcases the dances, songs, crafts, games and food of Nagaland's tribes. Each tribe has its own morung (traditional house) at the venue.",
+        "highlights": ["Tribal dances in full attire", "Morungs of each tribe", "Naga food stalls"],
+        "duration": "1 to 3 days",
+        "bestTime": "1 to 10 December",
+        "wiki": "Hornbill Festival"
+      },
+      {
+        "slug": "khonoma",
+        "name": "Khonoma Village",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "About 20 km from Kohima, this Angami village is known for its fortified hilltop settlement, terraced fields and community-led conservation that ended hunting in the surrounding forests.",
+        "highlights": ["Terraced rice fields", "Stone gateways and morungs", "Homestays"],
+        "duration": "Half a day",
+        "wiki": "Khonoma"
+      },
+      {
+        "slug": "nagaland-state-museum",
+        "name": "Nagaland State Museum",
+        "type": "Museum",
+        "interests": ["culture", "heritage"],
+        "about": "The museum showcases the costumes, jewellery, weapons and traditions of the Naga tribes, along with a model of a morung.",
+        "highlights": ["Tribal textiles", "Ornaments and headgear", "Log drum"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "dzukou-valley",
+    "name": "Dzükou Valley",
+    "state": "Nagaland",
+    "region": "northeast",
+    "kind": "valley",
+    "tagline": "Rolling meadows on the Nagaland-Manipur border",
+    "about": "Dzükou Valley lies at about 2,400 m on the border of Nagaland and Manipur, a sweep of rolling green hills covered in dwarf bamboo and seasonal flowers. Reached only on foot, it is one of the Northeast's most loved treks.",
+    "interests": ["adventure", "nature", "mountains"],
+    "bestMonths": [6, 7, 8, 9, 10, 11],
+    "idealDays": 2,
+    "gettingThere": "The trailheads at Viswema and Zakhama are about 20 to 25 km from Kohima; Dimapur is the nearest airport and railway station.",
+    "offbeat": true,
+    "wiki": "Dzüko Valley",
+    "tips": [
+      "Spend a night at the rest house or campsite to see sunrise over the valley.",
+      "Carry warm layers, rain gear and food; facilities in the valley are basic.",
+      "Leave no litter; local communities manage the valley."
+    ],
+    "attractions": [
+      {
+        "slug": "viswema-trail",
+        "name": "Viswema Trail",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "The more popular route starts with a steep climb through forest before levelling out along a ridge with views over the valley. It takes about four to five hours from the road head.",
+        "highlights": ["Steep forest climb", "Ridge walk", "First view of the valley"],
+        "duration": "4 to 5 hours one way"
+      },
+      {
+        "slug": "zakhama-trail",
+        "name": "Zakhama Trail",
+        "type": "Trek",
+        "interests": ["adventure", "nature"],
+        "about": "This steeper route is often used for the descent. It passes through dense forest and is shorter but harder on the knees.",
+        "highlights": ["Dense forest", "Shorter route", "Good for descent"],
+        "duration": "3 to 4 hours"
+      },
+      {
+        "slug": "dzukou-lily",
+        "name": "Dzükou Lily Season",
+        "type": "Experience",
+        "interests": ["nature"],
+        "about": "The valley is known for the Dzükou lily, a pink lily found here, which blooms in the early monsoon. Rhododendrons and other wildflowers add colour through the year.",
+        "highlights": ["Pink Dzükou lilies", "Rhododendrons", "Green summer meadows"],
+        "duration": "Overnight stay recommended",
+        "bestTime": "June and July"
+      },
+      {
+        "slug": "dzukou-streams",
+        "name": "Valley Floor and Streams",
+        "type": "Landscape",
+        "interests": ["nature", "water"],
+        "about": "Clear streams wind through the valley floor between the rounded hills. Walking down from the rest house to explore them is a highlight of an overnight stay.",
+        "highlights": ["Meandering streams", "Natural caves", "Sunrise mist"],
+        "duration": "2 to 3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "gangtok",
+    "name": "Gangtok",
+    "state": "Sikkim",
+    "region": "northeast",
+    "kind": "hill station",
+    "tagline": "Monasteries and Kanchenjunga views",
+    "about": "Sikkim's capital is a clean, lively hill town on a ridge at about 1,650 m, with views of Kanchenjunga on clear days. It is the base for high-altitude trips to Tsomgo Lake, Nathu La and North Sikkim.",
+    "interests": ["mountains", "spiritual", "culture", "food"],
+    "bestMonths": [3, 4, 5, 10, 11, 12],
+    "idealDays": 3,
+    "gettingThere": "Bagdogra Airport is about 125 km away (four to five hours by road); Pakyong Airport is about 30 km away but has limited flights, and NJP is the nearest major railway station.",
+    "iconic": true,
+    "wiki": "Gangtok",
+    "themes": ["tsomgo-lake", "rumtek-monastery", "mg-marg"],
+    "tips": [
+      "Permits for Tsomgo Lake and Nathu La are arranged through registered tour operators; carry photo ID and photos.",
+      "Smoking and littering in public places are banned on MG Marg.",
+      "Try momos, thukpa and sel roti at local eateries."
+    ],
+    "attractions": [
+      {
+        "slug": "tsomgo-lake",
+        "name": "Tsomgo Lake",
+        "type": "Lake",
+        "interests": ["mountains", "water"],
+        "about": "This glacial lake at about 3,750 m, also called Changu Lake, is about 40 km from Gangtok on the road to Nathu La. It freezes in winter and is surrounded by snowy slopes for much of the year.",
+        "highlights": ["Frozen lake in winter", "Yak rides by the shore", "Snow-covered slopes"],
+        "duration": "Half a day",
+        "goodToKnow": ["A permit is needed, arranged through tour operators."],
+        "wiki": "Tsongmo Lake"
+      },
+      {
+        "slug": "rumtek-monastery",
+        "name": "Rumtek Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "About 24 km from Gangtok, Rumtek is the largest monastery in Sikkim and the seat in exile of the Karmapa of the Karma Kagyu lineage. Its main hall is richly painted and decorated.",
+        "highlights": ["Painted main prayer hall", "Golden stupa", "Monks at prayer"],
+        "duration": "2 to 3 hours",
+        "goodToKnow": ["Carry ID; there is a security check at the gate."],
+        "wiki": "Rumtek Monastery"
+      },
+      {
+        "slug": "mg-marg",
+        "name": "MG Marg",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "Gangtok's pedestrian-only main street is lined with shops, cafes and benches. It is the social centre of the town, especially in the evenings.",
+        "highlights": ["Car-free promenade", "Cafes and bakeries", "Evening lights"],
+        "duration": "1 to 2 hours",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "nathu-la",
+        "name": "Nathu La",
+        "type": "Mountain pass",
+        "interests": ["mountains", "adventure"],
+        "about": "This high pass at about 4,300 m lies on the India-China border along the old Silk Route. Visitors can see the border fence and the Baba Harbhajan Singh memorial nearby.",
+        "highlights": ["Border viewpoint", "Baba Harbhajan Singh Mandir", "High-altitude snowscapes"],
+        "duration": "Full day with Tsomgo",
+        "goodToKnow": ["Open only to Indian nationals, with a permit arranged through tour operators."],
+        "wiki": "Nathu La"
+      },
+      {
+        "slug": "namgyal-institute-of-tibetology",
+        "name": "Namgyal Institute of Tibetology",
+        "type": "Museum",
+        "interests": ["culture", "spiritual"],
+        "about": "Founded in 1958, this research institute houses a museum of Buddhist icons, thangkas and rare manuscripts in a traditional Tibetan-style building.",
+        "highlights": ["Thangka paintings", "Rare manuscripts", "Tibetan architecture"],
+        "duration": "1 hour",
+        "wiki": "Namgyal Institute of Tibetology"
+      },
+      {
+        "slug": "enchey-monastery",
+        "name": "Enchey Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual"],
+        "about": "This monastery of the Nyingma order sits on a hilltop in Gangtok, surrounded by pine trees. It is known for its masked Chaam dances held in winter.",
+        "highlights": ["Pine-forest setting", "Chaam dances", "Prayer wheels"],
+        "duration": "45 minutes",
+        "wiki": "Enchey Monastery"
+      }
+    ]
+  },
+  {
+    "slug": "pelling",
+    "name": "Pelling",
+    "state": "Sikkim",
+    "region": "northeast",
+    "kind": "hill station",
+    "tagline": "Front-row seat to Kanchenjunga",
+    "about": "Pelling in west Sikkim has some of the closest views of Kanchenjunga from any town. It sits near Pemayangtse Monastery and the ruins of Rabdentse, the second capital of the Sikkim kingdom.",
+    "interests": ["mountains", "spiritual", "heritage"],
+    "bestMonths": [3, 4, 5, 10, 11, 12],
+    "idealDays": 2,
+    "gettingThere": "NJP railway station and Bagdogra Airport are about 140 km away, a drive of around five to six hours.",
+    "wiki": "Pelling",
+    "tips": [
+      "Get up for sunrise; Kanchenjunga is often clearest at dawn.",
+      "Combine Pelling with Yuksom, the starting point of the Goecha La trek."
+    ],
+    "attractions": [
+      {
+        "slug": "pemayangtse-monastery",
+        "name": "Pemayangtse Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "One of Sikkim's oldest and most important monasteries, Pemayangtse belongs to the Nyingma order. Its upper floor holds a remarkable carved wooden model of the heavenly palace of Guru Rinpoche.",
+        "highlights": ["Zangdok Palri wooden model", "Kanchenjunga views", "Old murals"],
+        "duration": "1 to 2 hours",
+        "wiki": "Pemayangtse Monastery"
+      },
+      {
+        "slug": "rabdentse-ruins",
+        "name": "Rabdentse Ruins",
+        "type": "Ruins",
+        "interests": ["heritage"],
+        "about": "Rabdentse was the capital of the Kingdom of Sikkim from the late 17th century until the late 18th century. A forest walk leads to the stone ruins of the palace, with views of the mountains.",
+        "highlights": ["Palace ruins", "Forest walk", "Mountain backdrop"],
+        "duration": "1 to 2 hours",
+        "wiki": "Rabdentse"
+      },
+      {
+        "slug": "khecheopalri-lake",
+        "name": "Khecheopalri Lake",
+        "type": "Lake",
+        "interests": ["spiritual", "water"],
+        "about": "This sacred lake, held holy by Buddhists and Hindus, lies in a forest bowl. It is said that birds keep its surface free of leaves.",
+        "highlights": ["Prayer flags along the jetty", "Still forest lake", "Village homestays nearby"],
+        "duration": "1 to 2 hours",
+        "wiki": "Khecheopalri Lake"
+      },
+      {
+        "slug": "pelling-skywalk",
+        "name": "Pelling Skywalk and Chenrezig Statue",
+        "type": "Viewpoint",
+        "interests": ["spiritual", "mountains"],
+        "about": "A glass-floored skywalk leads to a tall statue of Chenrezig, the Bodhisattva of compassion, on a hilltop near Sangachoeling. The views take in Pelling and the mountains.",
+        "highlights": ["Glass skywalk", "Chenrezig statue", "Panoramic views"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "kanchenjunga-falls",
+        "name": "Kanchenjunga Falls",
+        "type": "Waterfall",
+        "interests": ["water", "nature"],
+        "about": "This roadside waterfall on the way to Yuksom drops through a forested gorge and is especially strong after the monsoon.",
+        "highlights": ["Tall cascade", "Roadside access", "Monsoon flow"],
+        "duration": "30 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "north-sikkim",
+    "name": "Lachung & Yumthang",
+    "state": "Sikkim",
+    "region": "northeast",
+    "kind": "valley",
+    "tagline": "Rhododendron valleys and high lakes",
+    "about": "North Sikkim's mountain villages of Lachung and Lachen are bases for some of the highest, most dramatic landscapes in India. Yumthang Valley blooms with rhododendrons in spring, and Gurudongmar Lake lies at over 5,000 m near the Tibetan plateau.",
+    "interests": ["mountains", "nature", "adventure"],
+    "bestMonths": [4, 5, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Lachung is about 120 km from Gangtok, a drive of six to seven hours on mountain roads.",
+    "offbeat": true,
+    "wiki": "Lachung",
+    "tips": [
+      "Permits are required and are arranged only through registered tour operators in Gangtok.",
+      "Roads are prone to landslides; check the current status before booking.",
+      "Rest a night at Gangtok first; the altitude rises quickly."
+    ],
+    "attractions": [
+      {
+        "slug": "yumthang-valley",
+        "name": "Yumthang Valley",
+        "type": "Valley",
+        "interests": ["nature", "mountains"],
+        "about": "At about 3,500 m, this broad valley of meadows and pine is called the Valley of Flowers of Sikkim. Hot springs and a river run through it.",
+        "highlights": ["Rhododendron bloom in spring", "Hot springs", "Grazing yaks"],
+        "duration": "Half a day",
+        "bestTime": "April and May",
+        "wiki": "Yumthang Valley"
+      },
+      {
+        "slug": "shingba-rhododendron-sanctuary",
+        "name": "Shingba Rhododendron Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["nature"],
+        "about": "On the way to Yumthang, this sanctuary protects many species of rhododendron, which colour the hillsides in spring.",
+        "highlights": ["Rhododendron forests", "Spring colours", "Mountain birds"],
+        "duration": "1 hour stop",
+        "wiki": "Shingba Rhododendron Sanctuary"
+      },
+      {
+        "slug": "zero-point",
+        "name": "Zero Point (Yumesamdong)",
+        "type": "Viewpoint",
+        "interests": ["mountains", "adventure"],
+        "about": "Beyond Yumthang the road climbs to Yumesamdong, a snowy landscape at around 4,700 m where the civilian road ends.",
+        "highlights": ["Snowfields", "Stark high-altitude landscape", "End of the road"],
+        "duration": "Half a day with Yumthang",
+        "goodToKnow": ["Access depends on weather and permits."]
+      },
+      {
+        "slug": "gurudongmar-lake",
+        "name": "Gurudongmar Lake",
+        "type": "Lake",
+        "interests": ["mountains", "water", "spiritual"],
+        "about": "At about 5,400 m, Gurudongmar is one of the highest lakes in the world and is sacred to Buddhists, Sikhs and Hindus. It is visited from Lachen in an early-morning drive.",
+        "highlights": ["Turquoise high-altitude lake", "Snow peaks all around", "Sacred site of several faiths"],
+        "duration": "Full day from Lachen",
+        "bestTime": "Leave Lachen before dawn",
+        "goodToKnow": ["The altitude is extreme; limit your time at the lake and avoid it if unwell."],
+        "wiki": "Gurudongmar Lake"
+      }
+    ]
+  },
+  {
+    "slug": "agartala",
+    "name": "Agartala",
+    "state": "Tripura",
+    "region": "northeast",
+    "kind": "city",
+    "tagline": "Royal palaces of Tripura",
+    "about": "Tripura's capital lies close to the Bangladesh border and was the seat of the Manikya kings. Its white Ujjayanta Palace, the lake palace of Neermahal and the Tripura Sundari temple make it a rewarding, little-visited destination.",
+    "interests": ["heritage", "culture", "spiritual"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Maharaja Bir Bikram Airport is about 12 km from the city, and Agartala railway station is linked to Guwahati and Kolkata.",
+    "offbeat": true,
+    "wiki": "Agartala",
+    "tips": [
+      "Neermahal and Tripura Sundari Temple can be combined in a long day trip.",
+      "Visit the Akhaura border to watch the evening flag ceremony."
+    ],
+    "attractions": [
+      {
+        "slug": "ujjayanta-palace",
+        "name": "Ujjayanta Palace",
+        "type": "Palace",
+        "interests": ["heritage", "culture"],
+        "about": "Built in 1901 by Maharaja Radha Kishore Manikya, this white palace with Mughal-style gardens now houses the Tripura State Museum. The name is said to have been given by Rabindranath Tagore.",
+        "highlights": ["White domed facade", "State museum galleries", "Gardens and fountains"],
+        "duration": "2 hours",
+        "wiki": "Ujjayanta Palace"
+      },
+      {
+        "slug": "neermahal",
+        "name": "Neermahal",
+        "type": "Palace",
+        "interests": ["heritage", "water"],
+        "about": "This water palace in the middle of Rudrasagar Lake, about 50 km from Agartala, was built as a royal summer residence in the 1930s. It blends Hindu and Mughal styles and is reached by boat.",
+        "highlights": ["Boat ride across Rudrasagar", "Palace reflected in the lake", "Light and sound show"],
+        "duration": "Half a day",
+        "bestTime": "Winter, when migratory birds visit the lake",
+        "wiki": "Neermahal"
+      },
+      {
+        "slug": "tripura-sundari-temple",
+        "name": "Tripura Sundari Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "In Udaipur, about 55 km from Agartala, this 16th-century temple is one of the 51 Shakti Peethas. Its shape resembles a tortoise, so it is also called Kurma Peeth.",
+        "highlights": ["Tortoise-shaped hillock", "Kalyan Sagar lake with fish and turtles", "Diwali fair"],
+        "duration": "2 hours",
+        "wiki": "Tripura Sundari Temple"
+      },
+      {
+        "slug": "sepahijala-wildlife-sanctuary",
+        "name": "Sepahijala Wildlife Sanctuary",
+        "type": "Wildlife sanctuary",
+        "interests": ["wildlife", "nature"],
+        "about": "This forest about 25 km from Agartala is known for the spectacled langur (Phayre's leaf monkey) and a clouded leopard enclosure. It also has a lake and botanical garden.",
+        "highlights": ["Spectacled langurs", "Clouded leopard park", "Boating lake"],
+        "duration": "Half a day",
+        "wiki": "Sepahijala Wildlife Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "unakoti",
+    "name": "Unakoti",
+    "state": "Tripura",
+    "region": "northeast",
+    "kind": "pilgrimage",
+    "tagline": "Giant rock carvings in the forest",
+    "about": "Unakoti, in the forested hills of North Tripura, is a Shaivite pilgrimage site with huge rock-cut reliefs and stone images, thought to date from around the 7th to 9th centuries. Legend says one less than a crore (una-koti) images were carved here.",
+    "interests": ["heritage", "spiritual", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Unakoti is near Kailashahar, about 180 km from Agartala; Kumarghat and Dharmanagar are the nearest railway stations.",
+    "offbeat": true,
+    "wiki": "Unakoti",
+    "tips": [
+      "Wear good shoes; the site has steep steps down to the carvings.",
+      "Ashokastami Mela in March or April brings large crowds of pilgrims.",
+      "Combine with Jampui Hills, known for orange orchards and views."
+    ],
+    "attractions": [
+      {
+        "slug": "unakotishvara-kal-bhairava",
+        "name": "Unakotiswara Kal Bhairava",
+        "type": "Rock carving",
+        "interests": ["heritage", "spiritual"],
+        "about": "The central relief is a giant head of Shiva, about 30 feet high, carved into the rock face, with an elaborate headdress. Figures of Durga and Ganga flank it.",
+        "highlights": ["Massive Shiva head", "Detailed headdress", "Flanking goddess figures"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "ganesha-carvings",
+        "name": "Ganesha Reliefs",
+        "type": "Rock carving",
+        "interests": ["heritage"],
+        "about": "Near a stream, three large Ganesha images are carved into the rock, one of them with four tusks and eight arms.",
+        "highlights": ["Unusual four-tusked Ganesha", "Stream-side setting", "Smaller carvings nearby"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "unakoti-forest-trail",
+        "name": "Unakoti Forest Trail",
+        "type": "Trail",
+        "interests": ["nature", "heritage"],
+        "about": "Steps and paths through the forest link the many carvings, waterfalls and pools of the site, making it as much a nature walk as a heritage visit.",
+        "highlights": ["Small waterfalls", "Scattered stone images", "Shady forest"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "jampui-hills",
+        "name": "Jampui Hills",
+        "type": "Hill range",
+        "interests": ["nature", "mountains"],
+        "about": "Tripura's highest hill range, near the Mizoram border, has Mizo villages, orange orchards and views over the valleys. It is especially pleasant in winter.",
+        "highlights": ["Orange orchards", "Betlingchhip peak", "Mizo villages"],
+        "duration": "Overnight trip",
+        "bestTime": "November, during orange season",
+        "wiki": "Jampui Hills"
+      }
+    ]
+  }
+]
