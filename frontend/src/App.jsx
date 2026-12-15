@@ -15,6 +15,8 @@ import { InterestPage, SavedPage } from './pages/explore/CollectionPages';
 import DestinationsPage from './pages/site/DestinationsPage';
 import GuidePage from './pages/site/GuidePage';
 import Tours360Page from './pages/site/Tours360Page';
+import ChecklistPage from './pages/site/ChecklistPage';
+import LocalInsightsPage from './pages/site/LocalInsightsPage';
 import VoiceAgentPage from './pages/site/VoiceAgentPage';
 import FeaturesPage from './pages/site/FeaturesPage';
 import SafetyPage from './pages/site/SafetyPage';
@@ -48,6 +50,8 @@ function App() {
           <Route path="/destinations" element={<DestinationsPage />} />
           <Route path="/360-guide" element={<GuidePage />} />
           <Route path="/360" element={<Tours360Page />} />
+          <Route path="/checklist" element={<ChecklistPage />} />
+          <Route path="/local-insights" element={<LocalInsightsPage />} />
           <Route path="/voice-agent" element={<VoiceAgentPage />} />
           <Route path="/features" element={<FeaturesPage />} />
           {/* hidden gems shared by travellers (also read by the chat + voice agents) */}

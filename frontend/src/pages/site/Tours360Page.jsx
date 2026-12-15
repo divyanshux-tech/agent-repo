@@ -454,6 +454,13 @@ export default function Tours360Page() {
     if (t) openTour(t);
   }, [deep, tours]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ?mode=street&q=Hampi stands you on that street straight away (from the map and the agents)
+  const wantStreet = mode === 'street' ? params.get('q') : null;
+  useEffect(() => {
+    if (!wantStreet) return;
+    geocode(wantStreet).then((p) => p && setPlace(p)).catch(() => {});
+  }, [wantStreet]);
+
   const closePlayer = useCallback(() => {
     setPlayer(null);
     setParams((p) => { const n = new URLSearchParams(p); n.delete('tour'); return n; }, { replace: true });

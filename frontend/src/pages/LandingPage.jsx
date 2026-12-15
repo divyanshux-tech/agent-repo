@@ -30,6 +30,8 @@ const NAV = [
   { href: '/safety', label: 'Safety & SOS' },
   { href: '/safarnama', label: 'Safarnama' },
   { href: '/360', label: '360° tours', more: true },
+  { href: '/local-insights', label: 'Local insights', more: true },
+  { href: '/checklist', label: 'Trip checklist', more: true },
   { href: '/voice-agent', label: 'Voice' },
   { href: '/features', label: 'Features', more: true },
 ];

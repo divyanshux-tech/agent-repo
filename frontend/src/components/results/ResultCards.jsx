@@ -438,6 +438,10 @@ const Checklist = ({ data, attribution }) => {
       <a href="/vault" target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-brass-300 hover:text-brass-200">
         <Lock className="h-3.5 w-3.5" /> Keep tickets and IDs in your document vault
       </a>
+      <a href={`/checklist?to=${encodeURIComponent(data.destination || '')}${data.days ? `&days=${data.days}` : ''}`} target="_blank" rel="noreferrer"
+        className="mt-1.5 flex items-center gap-1.5 text-[12px] text-brass-300 hover:text-brass-200">
+        <ListChecks className="h-3.5 w-3.5" /> Build the full packing list (weights, quantities, print, WhatsApp)
+      </a>
     </Card>
   );
 };

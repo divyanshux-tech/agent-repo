@@ -154,6 +154,8 @@ export const SITE_NAV = [
   { to: '/safety', label: 'Safety & SOS' },
   { to: '/safarnama', label: 'Safarnama' },
   { to: '/360', label: '360° tours' },
+  { to: '/local-insights', label: 'Local insights' },
+  { to: '/checklist', label: 'Trip checklist' },
   { to: '/voice-agent', label: 'Voice' },
   { to: '/features', label: 'Features' },
 ];
