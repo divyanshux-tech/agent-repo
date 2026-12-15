@@ -29,6 +29,27 @@ class LLMProvider:
         self._configured = True
 
     async def generate_json(self, system_prompt: str, payload: dict[str, Any]) -> Optional[dict[str, Any]]:
+        """Exact repeats come from services.llm_cache (24 h), so the free-tier quota isn't spent twice."""
+        from services import llm_cache
+        k = llm_cache.key("json", system_prompt, payload)
+        hit = llm_cache.get(k)
+        if hit is not None:
+            return hit
+        out = await self._generate_json(system_prompt, payload)
+        llm_cache.put(k, out, 24 * 3600)
+        return out
+
+    async def generate_text(self, system_prompt: str, user_prompt: str) -> Optional[str]:
+        from services import llm_cache
+        k = llm_cache.key("text", system_prompt, user_prompt)
+        hit = llm_cache.get(k)
+        if hit is not None:
+            return hit
+        out = await self._generate_text(system_prompt, user_prompt)
+        llm_cache.put(k, out, 12 * 3600)
+        return out
+
+    async def _generate_json(self, system_prompt: str, payload: dict[str, Any]) -> Optional[dict[str, Any]]:
         groq_key = os.environ.get("GROQ_API_KEY")
         if groq_key:
             try:
@@ -63,7 +84,7 @@ class LLMProvider:
             logger.warning("Gemini JSON generation failed: %s", exc)
             return None
 
-    async def generate_text(self, system_prompt: str, user_prompt: str) -> Optional[str]:
+    async def _generate_text(self, system_prompt: str, user_prompt: str) -> Optional[str]:
         groq_key = os.environ.get("GROQ_API_KEY")
         if groq_key:
             try:

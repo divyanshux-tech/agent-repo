@@ -129,6 +129,9 @@ export default function AttractionPage() {
                 className="btn-zest mt-5 w-full justify-center py-3 text-[15px] font-medium">
                 <MessageSquare size={16} /> Plan with Safar
               </Link>
+              <Link to={`/plan-trip?to=${encodeURIComponent(dest.name)}`} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border border-pine-900/15 py-3 text-[14px] font-medium text-pine-900 hover:border-pine-900/40">
+                Build a day-by-day plan
+              </Link>
               <Link to={linkTo.see360(`${att.name}, ${dest.name}`)} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border border-pine-900/15 py-3 text-[14px] font-medium text-pine-900 hover:border-pine-900/40">
                 <Rotate3d size={15} /> See it in 360° with a guide
               </Link>

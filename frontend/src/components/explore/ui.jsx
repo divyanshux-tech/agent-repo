@@ -147,6 +147,7 @@ export const SearchBox = ({ big = false, autoFocus = false, placeholder = 'Searc
 
 /* every public page shares these links (the homepage nav points here too) */
 export const SITE_NAV = [
+  { to: '/plan-trip', label: 'Plan a trip' },
   { to: '/things-to-do', label: 'Things to do' },
   { to: '/destinations', label: 'Destinations' },
   { to: '/hidden-gems', label: 'Hidden gems' },

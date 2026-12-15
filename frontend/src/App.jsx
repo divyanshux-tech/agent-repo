@@ -17,6 +17,7 @@ import GuidePage from './pages/site/GuidePage';
 import VoiceAgentPage from './pages/site/VoiceAgentPage';
 import FeaturesPage from './pages/site/FeaturesPage';
 import SafetyPage from './pages/site/SafetyPage';
+import PlanTripPage from './pages/site/PlanTripPage';
 import SafarnamaPage from './pages/site/SafarnamaPage';
 import SafarnamaView from './pages/site/SafarnamaView';
 import HiddenGemsPage from './pages/gems/HiddenGemsPage';
@@ -52,6 +53,7 @@ function App() {
           <Route path="/hidden-gems/share" element={<ShareGemPage />} />
           <Route path="/hidden-gems/:slug" element={<GemPage />} />
           <Route path="/safety" element={<SafetyPage />} />
+          <Route path="/plan-trip" element={<PlanTripPage />} />
           <Route path="/safarnama" element={<SafarnamaPage />} />
           <Route path="/safarnama/:id" element={<SafarnamaView />} />
         </Routes>

@@ -119,6 +119,15 @@ Return ONLY the JSON structure, nothing else.
         logger.warning("No Gemini API key — returning fallback itinerary")
         return _fallback_itinerary(destination, days, budget_inr, origin, travellers, known_cards)
 
+    # The same trip asked twice (chat, voice, /plan-trip, a page refresh) reuses the first plan for a week instead of
+    # spending another large Gemini call. Only successful plans are stored; a copy is returned because callers edit it.
+    from services import llm_cache
+    cache_key = llm_cache.key("itinerary", ITINERARY_SYSTEM_PROMPT, user_message)
+    cached = llm_cache.get(cache_key)
+    if cached is not None:
+        logger.info("Itinerary for %s served from cache", destination)
+        return json.loads(json.dumps(cached))
+
     try:
         genai.configure(api_key=api_key)
         model = genai.GenerativeModel(
@@ -160,7 +169,8 @@ Return ONLY the JSON structure, nothing else.
                 slot.setdefault("tips", "")
 
         logger.info(f"✅ Itinerary generated for {destination} ({days}d / ₹{budget_inr:,})")
-        return data
+        llm_cache.put(cache_key, data, 7 * 24 * 3600)
+        return json.loads(json.dumps(data))
 
     except Exception as exc:
         logger.error(f"Itinerary Gemini call failed: {exc}")

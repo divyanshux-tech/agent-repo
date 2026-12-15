@@ -92,3 +92,5 @@ full_schema*.sql
 /backend/data/safety_reviews.json
 /backend/data/travel_diaries.json
 /backend/data/diary_uploads/
+/backend/data/llm_cache.json
+/backend/data/llm_cache.tmp

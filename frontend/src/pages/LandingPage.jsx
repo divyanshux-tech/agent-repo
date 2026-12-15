@@ -23,6 +23,7 @@ const SUGGESTIONS = ['Mujhe Kalpa dekhna hai', '5 days in Kerala under ₹30k', 
 
 // each link opens its own page (the homepage sections are previews of them)
 const NAV = [
+  { href: '/plan-trip', label: 'Plan a trip' },
   { href: '/things-to-do', label: 'Things to do' },
   { href: '/destinations', label: 'Destinations' },
   { href: '/hidden-gems', label: 'Hidden gems' },

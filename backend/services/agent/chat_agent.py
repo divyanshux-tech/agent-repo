@@ -153,7 +153,48 @@ async def _generate(client, contents, config):
     return None
 
 
+# Tools whose answers don't change within hours and aren't personal. A conversation's opening question that only used
+# these (or none) is answered from cache for CHAT_CACHE_S, saving the whole multi-round Gemini exchange.
+CACHEABLE_TOOLS = {
+    "get_weather", "find_places", "find_stays", "plan_route", "bus_routes", "city_guide", "hidden_gems",
+    "hidden_gem_details", "browse_hidden_gems", "best_season", "safety_check", "community_safety", "split_budget",
+    "plan_itinerary", "phrasebook", "discover_places", "city_explorer", "guided_tour", "visit_timing", "local_culture",
+    "train_schedule", "find_train", "find_station", "travel_diary", "show_map", "show_panorama", "explore_place",
+    "place_reviews", "find_experiences", "search_flights", "search_trains", "trip_checklist",
+}
+CHAT_CACHE_S = 6 * 3600
+
+
 async def run_chat(messages: List[Dict[str, str]], memory: str = "") -> AsyncIterator[dict]:
+    """Opening questions with no personal memory (e.g. "Goa mein December mein kya karein?") are cached when every
+    tool used is in CACHEABLE_TOOLS; follow-ups, signed-in memory and live/personal tools always go to the model."""
+    from services import llm_cache
+
+    users = [m for m in messages if (m.get("content") or "").strip()]
+    first = len(users) == 1 and users[0].get("role") == "user" and not (memory or "").strip()
+    k = None
+    if first:
+        text = " ".join(users[0]["content"].lower().split())[:500]
+        k = llm_cache.key("chat-open", text, chat_system_prompt())
+        cached = llm_cache.get(k)
+        if cached:
+            for ev in cached:
+                yield ev
+            return
+
+    events, tools_used = [], set()
+    async for ev in _run_chat(messages, memory):
+        if ev.get("type") == "tool_step":
+            tools_used.add(ev.get("tool"))
+        events.append(ev)
+        yield ev
+    ok = events and events[-1].get("type") == "message" and not any(e.get("type") == "error" for e in events) \
+        and not any(e.get("status") == "error" for e in events)
+    if k and ok and tools_used <= CACHEABLE_TOOLS:
+        llm_cache.put(k, events, CHAT_CACHE_S)
+
+
+async def _run_chat(messages: List[Dict[str, str]], memory: str = "") -> AsyncIterator[dict]:
     """memory: a note about the user's earlier conversations (services.history.recall), or ''."""
     from google.genai import types
 
