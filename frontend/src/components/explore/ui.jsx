@@ -153,7 +153,7 @@ export const SITE_NAV = [
   { to: '/hidden-gems', label: 'Hidden gems' },
   { to: '/safety', label: 'Safety & SOS' },
   { to: '/safarnama', label: 'Safarnama' },
-  { to: '/360-guide', label: '360° guide' },
+  { to: '/360', label: '360° tours' },
   { to: '/voice-agent', label: 'Voice' },
   { to: '/features', label: 'Features' },
 ];

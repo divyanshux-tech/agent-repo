@@ -911,6 +911,11 @@ export const PanoramaTeaser = ({ data, attribution, onOpen }) => {
           <Maximize2 className="h-3.5 w-3.5" /> Enter 360° view
         </span>
       </button>
+      {scene.tour_id && (
+        <a href={`/360?tour=${encodeURIComponent(scene.tour_id)}`} className="mt-2.5 inline-flex items-center gap-1 text-[12px] text-brass-300 hover:text-brass-200">
+          Watch the full VR tour, moving by itself →
+        </a>
+      )}
     </Card>
   );
 };

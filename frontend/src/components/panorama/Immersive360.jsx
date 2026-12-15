@@ -56,7 +56,7 @@ const aboutView = (v) => (v ? {
   ...(v.about ? { about: String(v.about).slice(0, 500) } : {}),
 } : {});
 
-export default function Immersive360({ scene, onHotspot, onVantage, onLook, className = '', controls = true, autoTour = true }) {
+export default function Immersive360({ scene, onHotspot, onVantage, onLook, onReady, viewIndex, className = '', controls = true, autoTour = true }) {
   const hostRef = useRef(null);
   const viewerRef = useRef(null);
   const streetRef = useRef(null);
@@ -85,6 +85,11 @@ export default function Immersive360({ scene, onHotspot, onVantage, onLook, clas
     const t = setTimeout(() => setIndex(index + 1), autoplay * 1000);
     return () => clearTimeout(t);
   }, [autoplay, playing, index, vantages.length, setIndex]);
+  // a page that draws its own viewpoint strip picks the view (viewIndex) and hears when it is on screen (onReady)
+  useEffect(() => {
+    if (viewIndex != null && viewIndex >= 0 && viewIndex < vantages.length && viewIndex !== index) setIndex(viewIndex);
+  }, [viewIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onReady?.(loaded, failed); }, [loaded, failed]); // eslint-disable-line react-hooks/exhaustive-deps
   // a Mapillary capture with a browser token becomes a walkable street, not a still sphere
   const street = Boolean(current?.mapillary_id && MAPILLARY_TOKEN);
   // only true equirectangular 360s go on a sphere; wide and flat photos are shown as photos

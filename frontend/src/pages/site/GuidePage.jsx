@@ -35,7 +35,7 @@ export default function GuidePage() {
       <PageHero eyebrow="360° live guide" title={<>See it before you go, <span className="text-pine-500">with a guide beside you.</span></>}
         sub="Open any place in India in 360° and talk to Safar about what you see. It turns the view when you ask, tells you what that building is, walks you down the lane, and then helps you plan the trip."
         image={IMG.varanasiGhats(1600)} imageAlt="The ghats of Varanasi from the Ganga" credit={CREDITS.varanasiGhats}
-        actions={<><ZestLink to="/voice?place=Varanasi">Try it with Varanasi</ZestLink><GhostLink to="/voice"><Mic size={15} /> Open voice guide</GhostLink></>} />
+        actions={<><ZestLink to="/360">Open the VR tours</ZestLink><GhostLink to="/voice?place=Varanasi">Try it with Varanasi</GhostLink><GhostLink to="/voice"><Mic size={15} /> Open voice guide</GhostLink></>} />
 
       <Band>
         <div className="mb-10 max-w-[680px]">

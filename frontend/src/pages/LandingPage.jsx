@@ -29,7 +29,7 @@ const NAV = [
   { href: '/hidden-gems', label: 'Hidden gems' },
   { href: '/safety', label: 'Safety & SOS' },
   { href: '/safarnama', label: 'Safarnama' },
-  { href: '/360-guide', label: '360° guide', more: true },
+  { href: '/360', label: '360° tours', more: true },
   { href: '/voice-agent', label: 'Voice' },
   { href: '/features', label: 'Features', more: true },
 ];
