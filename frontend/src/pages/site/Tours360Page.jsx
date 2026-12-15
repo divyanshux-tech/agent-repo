@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, Compass, Expand, Globe2, Minus, Pause, Play, Plus, RotateCcw, Search, X,
@@ -32,27 +32,17 @@ const loadTour = async (id) => {
   if (!t) throw new Error('Unknown tour');
   return { ...t.scene, autoplay: undefined };
 };
-// the same day-side and cloud textures the SafarX globe uses (three.js examples, MIT)
-const EARTH = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/planets/earth_atmos_2048.jpg';
-const CLOUDS = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/planets/earth_clouds_1024.png';
 
 /* the planet, slowly turning behind every hero */
+const EarthGlobe = lazy(() => import('../../components/panorama/EarthGlobe'));
+
+/* a real 3D Earth (three.js) rising behind every hero, on a deep-space gradient */
 function EarthBackdrop({ faint }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <style>{`@keyframes safar-earth-spin { to { transform: translateX(-50%); } }`}</style>
-      {/* deep-space footage behind everything (the same clip the SafarX globe sits on) */}
-      <video src="/video/space.mp4" autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover opacity-70" />
-      {/* the planet: an equirectangular texture sliding behind a round mask, so it really turns */}
-      <div className="absolute left-1/2 top-[50%] aspect-square w-[min(1100px,150vw)] -translate-x-1/2 overflow-hidden rounded-full"
-        style={{ opacity: faint ? 0.55 : 0.95, boxShadow: '0 0 120px 30px rgba(110,170,255,0.22), inset 0 0 60px rgba(110,170,255,0.35)' }}>
-        <div className="absolute inset-y-0 left-0 w-[400%]"
-          style={{ backgroundImage: `url(${EARTH})`, backgroundSize: '50% 100%', backgroundRepeat: 'repeat-x', animation: 'safar-earth-spin 120s linear infinite' }} />
-        <div className="absolute inset-y-0 left-0 w-[400%] opacity-60 mix-blend-screen"
-          style={{ backgroundImage: `url(${CLOUDS})`, backgroundSize: '50% 100%', backgroundRepeat: 'repeat-x', animation: 'safar-earth-spin 90s linear infinite' }} />
-        {/* sunlight and the night side, so the flat texture reads as a sphere */}
-        <div className="absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.18), transparent 42%), radial-gradient(circle at 50% 50%, transparent 52%, rgba(2,6,12,0.55) 66%, rgba(2,6,12,0.95) 72%)' }} />
-      </div>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#0d2436_0%,#08120C_55%,#050a07_100%)]">
+      <Suspense fallback={null}>
+        <EarthGlobe className={`absolute left-1/2 top-[40%] aspect-square w-[min(1250px,150vw)] -translate-x-1/2 transition-opacity duration-700 ${faint ? 'opacity-50' : 'opacity-100'}`} />
+      </Suspense>
     </div>
   );
 }
@@ -578,7 +568,7 @@ export default function Tours360Page() {
       <section className="relative overflow-hidden bg-pine-950 px-5 pb-16 pt-10 text-white sm:px-8">
         <EarthBackdrop faint={mode === 'orbit'} />
         <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(215,238,78,0.10),transparent)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/30 via-pine-950/45 to-pine-950" />
+        <div className="absolute inset-0 bg-gradient-to-b from-pine-950/20 via-transparent to-pine-950/90" />
         <div className="relative mx-auto max-w-[1240px]">
           <div className="mx-auto flex w-fit gap-1 rounded-full border border-white/10 bg-white/[0.06] p-1 backdrop-blur-xl">
             {MODES.map((m) => (
