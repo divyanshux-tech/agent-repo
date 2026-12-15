@@ -178,7 +178,7 @@ const ShowcasePanel = () => {
 
         <div aria-hidden="true"
           className="wordmark-ghost pointer-events-none absolute inset-x-0 top-24 select-none text-center font-heading text-[13vw] font-semibold leading-[0.8] tracking-[-0.07em]">
-          NURA
+          SAFAR
         </div>
 
         {/* top bar */}

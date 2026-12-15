@@ -25,7 +25,7 @@ const STATUS = {
   connecting: 'Connecting',
   listening: 'Listening',
   thinking: 'Looking that up',
-  speaking: 'Nura is speaking',
+  speaking: 'Safar is speaking',
 };
 
 const CHIPS = [
@@ -82,7 +82,7 @@ const Picker = ({ value, onChange, options, label, disabled }) => (
   </label>
 );
 
-/* Slide-in list of places, grouped by kind; picking one asks Nura to show it. */
+/* Slide-in list of places, grouped by kind; picking one asks Safar to show it. */
 function PlaceBrowser({ open, onClose, onPick }) {
   const [q, setQ] = useState('');
   const [group, setGroup] = useState('all');
@@ -97,7 +97,7 @@ function PlaceBrowser({ open, onClose, onPick }) {
             <div className="flex items-center justify-between px-5 pb-3 pt-5">
               <div>
                 <div className="text-[15px] font-medium text-white">Where to?</div>
-                <div className="text-[11.5px] text-white/40">Pick a place — Nura opens the view and guides you</div>
+                <div className="text-[11.5px] text-white/40">Pick a place — Safar opens the view and guides you</div>
               </div>
               <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full border border-white/10 text-white/50 hover:text-white" aria-label="Close"><X className="h-4 w-4" /></button>
             </div>
@@ -139,7 +139,7 @@ function PlaceBrowser({ open, onClose, onPick }) {
   );
 }
 
-/* Quick trip form: fills the details Nura needs, then asks her in one sentence. */
+/* Quick trip form: fills the details Safar needs, then asks her in one sentence. */
 function PlanForm({ open, onClose, onSubmit, defaultPlace }) {
   const inAWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   const [f, setF] = useState({ place: '', days: 3, budget: 20000, group: 'solo', people: 1, from: 'Delhi', start: inAWeek });
@@ -163,7 +163,7 @@ function PlanForm({ open, onClose, onSubmit, defaultPlace }) {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <div className="text-[15px] font-medium text-white">Plan a trip</div>
-                <div className="text-[11.5px] text-white/40">Nura builds it day by day — then download the PDF</div>
+                <div className="text-[11.5px] text-white/40">Safar builds it day by day — then download the PDF</div>
               </div>
               <button type="button" onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full border border-white/10 text-white/50 hover:text-white" aria-label="Close"><X className="h-4 w-4" /></button>
             </div>
@@ -225,7 +225,7 @@ export default function VoicePage() {
 
   useEffect(() => { localStorage.setItem('nura.lang', lang); }, [lang]);
   useEffect(() => { localStorage.setItem('nura.voice', voice); }, [voice]);
-  // Nura can press Download PDF for the latest plan
+  // Safar can press Download PDF for the latest plan
   useEffect(() => (plan ? registerHandler('export_itinerary_pdf', () => downloadItineraryPdf(plan)) : undefined), [plan]);
 
   const clientRef = useRef(null);
@@ -376,7 +376,7 @@ export default function VoicePage() {
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-forest-950 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(235,192,95,0.07),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(215,238,78,0.06),transparent_60%)]" />
 
       {/* the stage: 360° / street view, full bleed */}
       <AnimatePresence>
@@ -405,7 +405,7 @@ export default function VoicePage() {
             </button>
             {interpOpen && (
               <div className="absolute right-0 top-full z-40 mt-1.5 w-60 rounded-2xl border border-white/[0.08] bg-forest-900/95 p-2 backdrop-blur-xl">
-                <p className="px-2 pb-2 pt-1 text-[11.5px] leading-snug text-white/50">Talking to a local? Pick their language — Nura translates both ways, out loud.</p>
+                <p className="px-2 pb-2 pt-1 text-[11.5px] leading-snug text-white/50">Talking to a local? Pick their language — Safar translates both ways, out loud.</p>
                 <div className="grid max-h-60 grid-cols-2 gap-1 overflow-y-auto">
                   {LOCAL_LANGS.map(([c, l]) => (
                     <button key={c} onClick={() => startInterpreter(c)}
@@ -506,7 +506,7 @@ export default function VoicePage() {
             <DotOrb state="idle" level={level} size={260} onClick={onOrb} label="Start voice session" />
             <div className="mt-4 text-[10.5px] font-medium uppercase tracking-[0.28em] text-brass-400">{STATUS.closed}</div>
             <p className="mt-5 max-w-2xl text-center font-display text-[24px] italic leading-snug text-white/80 sm:text-[28px]">
-              Main Nura hoon. Ask me anything about India.
+              Main Safar hoon. Ask me anything about India.
             </p>
             {error && <p className="mt-3 text-[12px] text-rani-400">{error}</p>}
             <form onSubmit={sendTyped} className="mt-6 flex w-full max-w-md items-center gap-2 rounded-full border border-white/10 bg-forest-900/70 py-1 pl-4 pr-1 backdrop-blur-xl focus-within:border-brass-400/40">

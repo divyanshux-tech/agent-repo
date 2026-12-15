@@ -210,7 +210,7 @@ export default function VaultPage() {
           </div>
 
           {/* list */}
-          {!docs.length && <p className="mt-10 text-center text-[13px] text-white/45">Nothing here yet. Add your tickets and IDs, then just ask Nura “meri ticket dikhao”.</p>}
+          {!docs.length && <p className="mt-10 text-center text-[13px] text-white/45">Nothing here yet. Add your tickets and IDs, then just ask Safar “meri ticket dikhao”.</p>}
           <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((d) => {
               const Icon = ICONS[d.category] || File;
@@ -238,7 +238,7 @@ export default function VaultPage() {
           </div>
           <p className="mt-8 text-center text-[11.5px] leading-relaxed text-white/30">
             Encrypted with your passcode (AES-256) and stored only in this browser. Clearing site data deletes the vault; keep originals safe.
-            <br /><Link to="/voice" className="text-brass-300/80 hover:text-brass-200">Back to Nura</Link>
+            <br /><Link to="/voice" className="text-brass-300/80 hover:text-brass-200">Back to Safar</Link>
           </p>
         </main>
       )}

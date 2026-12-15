@@ -7,7 +7,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
  * The voice guide drives it too, through the handle Immersive360 holds:
  *   turn(action, degrees) · go('forward' | 'back') · where()
  * Every move reports { id, lat, lng, heading } through onMove, which the voice
- * page forwards to the server so Nura is shown the picture at the new spot.
+ * page forwards to the server so Safar is shown the picture at the new spot.
  *
  * Needs VITE_MAPILLARY_TOKEN (a free client token; client tokens are meant for the browser).
  */
@@ -95,7 +95,7 @@ const StreetViewer = forwardRef(function StreetViewer({ imageId, onMove, classNa
     };
     return {
     where,
-    /** Walk through a list of captures, one every `ms`; each arrival reports onMove (so Nura sees it). */
+    /** Walk through a list of captures, one every `ms`; each arrival reports onMove (so Safar sees it). */
     walk(steps, ms = 3500, onStep) {
       const v = viewerRef.current;
       if (!v) return { unavailable: 'The street view is still loading.' };

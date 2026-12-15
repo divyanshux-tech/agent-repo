@@ -886,13 +886,13 @@ const CityGraph = ({ data, attribution }) => {
       attribution={attribution}>
       <svg viewBox="0 0 220 200" className="mx-auto mb-2 h-44 w-full">
         {[30, 60, 90].map((r) => <circle key={r} cx="110" cy="100" r={r} fill="none" stroke="rgba(255,255,255,0.05)" strokeDasharray="2 4" />)}
-        <polyline points={[[110, 100], ...pts].map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(235,192,95,0.45)" strokeWidth="1.2" strokeDasharray="3 3" />
-        <circle cx="110" cy="100" r="6" fill="#EBC05F" />
+        <polyline points={[[110, 100], ...pts].map((p) => p.join(',')).join(' ')} fill="none" stroke="rgba(215,238,78,0.45)" strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx="110" cy="100" r="6" fill="#D7EE4E" />
         <text x="110" y="118" textAnchor="middle" fontSize="7" fill="rgba(255,255,255,0.55)">{data.start?.station_code || 'start'}</text>
         {pts.map(([x, y], i) => (
           <g key={route[i].id}>
-            <circle cx={x} cy={y} r="4.5" fill="#0E1E19" stroke="#EBC05F" strokeWidth="1.2" />
-            <text x={x} y={y + 2.3} textAnchor="middle" fontSize="5.5" fill="#F2D28A">{i + 1}</text>
+            <circle cx={x} cy={y} r="4.5" fill="#112117" stroke="#D7EE4E" strokeWidth="1.2" />
+            <text x={x} y={y + 2.3} textAnchor="middle" fontSize="5.5" fill="#E6F58A">{i + 1}</text>
           </g>
         ))}
       </svg>

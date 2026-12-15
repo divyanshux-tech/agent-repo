@@ -34,10 +34,10 @@ function loadLeaflet() {
 }
 
 export const LAYER_COLORS = {
-  sights: '#EBC05F', food: '#E8845C', stays: '#5FB3B3', temples: '#F2D28A', atm: '#9DB4FF', hospital: '#FF6B8B',
-  police: '#7FA7FF', bus: '#7ED38B', metro: '#C792EA', start: '#EBC05F', end: '#5FB3B3', stop: '#7ED38B',
+  sights: '#D7EE4E', food: '#E8845C', stays: '#5FB3B3', temples: '#E6F58A', atm: '#9DB4FF', hospital: '#FF6B8B',
+  police: '#7FA7FF', bus: '#7ED38B', metro: '#C792EA', start: '#D7EE4E', end: '#5FB3B3', stop: '#7ED38B',
 };
-export const LINE_COLORS = ['#EBC05F', '#5FB3B3', '#E8845C', '#C792EA'];
+export const LINE_COLORS = ['#D7EE4E', '#5FB3B3', '#E8845C', '#C792EA'];
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -89,7 +89,7 @@ export default function MiniMap({ pins = [], lines = [], center, height = 220, c
     });
     pins.forEach((p) => {
       if (p.lat == null || p.lon == null) return;
-      const color = LAYER_COLORS[p.layer] || '#EBC05F';
+      const color = LAYER_COLORS[p.layer] || '#D7EE4E';
       L.circleMarker([p.lat, p.lon], { radius: p.big ? 8 : 6, color: '#0B1A16', weight: 2, fillColor: color, fillOpacity: 0.95 })
         .bindPopup(`<strong>${esc(p.name)}</strong>${p.info ? `<br/><span style="opacity:.7">${esc(p.info)}</span>` : ''}`)
         .addTo(group);

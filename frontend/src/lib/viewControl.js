@@ -4,7 +4,7 @@
  * Moving the view is a request with a reply: the server sends a view_command,
  * the open viewer carries it out and says what really happened (which view is
  * showing now, which others exist, whether a flat photo hit its edge). That
- * reply is what Nura speaks from, so she never claims a move that didn't happen.
+ * reply is what Safar speaks from, so she never claims a move that didn't happen.
  *
  * The same entry point serves the chat page, which forwards SWITCH_VIEW /
  * CONTROL_VIEW results to the open overlay.

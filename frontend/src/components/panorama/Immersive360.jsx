@@ -136,7 +136,7 @@ export default function Immersive360({ scene, onHotspot, onVantage, onLook, clas
           yaw: h.yaw ?? 0,
           type: 'info',
           text: h.text || '',
-          cssClass: 'nura-hotspot',
+          cssClass: 'safar-hotspot',
           clickHandlerFunc: () => onHotspot?.(h),
         })),
       });

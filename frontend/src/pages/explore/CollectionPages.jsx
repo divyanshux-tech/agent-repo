@@ -70,7 +70,7 @@ export function SavedPage() {
       <div className="mx-auto max-w-[1240px] px-5 pt-6 sm:px-8">
         <Breadcrumbs items={[{ label: 'India', to: linkTo.home() }, { label: 'Saved' }]} />
         <h1 className="mt-6 font-heading text-[36px] font-normal tracking-[-0.04em] text-pine-900 md:text-[46px]">Saved places</h1>
-        <p className="mt-2 text-[15px] text-pine-500">Saved on this device. Ask Nura to turn them into a trip.</p>
+        <p className="mt-2 text-[15px] text-pine-500">Saved on this device. Ask Safar to turn them into a trip.</p>
       </div>
       {items.length === 0 ? (
         <EmptyState title="Nothing saved yet" body="Tap the bookmark on any place or sight to keep it here." />

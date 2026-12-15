@@ -13,7 +13,7 @@ import path from 'node:path';
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/india');
 const API = 'https://en.wikipedia.org/w/api.php';
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
-const UA = 'NuraTravel-photo-builder/1.0 (https://github.com/divyanshux-tech/agent-repo)';
+const UA = 'SafarTravel-photo-builder/1.0 (https://github.com/divyanshux-tech/agent-repo)';
 const NOT_A_PHOTO = /(?<![a-z])(maps?|locator|logo|flag|seal|emblem|coat[_ ]of[_ ]arms|diagram|plan|svg|signature|collage|montage|banner|icon|chart|stamp|coin)(?![a-z])/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

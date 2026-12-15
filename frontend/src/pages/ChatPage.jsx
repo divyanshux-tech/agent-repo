@@ -451,7 +451,7 @@ export default function ChatPage() {
 
   return (
     <div className="relative h-[100dvh] overflow-hidden bg-forest-950 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(235,192,95,0.06),transparent_55%),radial-gradient(ellipse_at_90%_100%,rgba(52,190,160,0.05),transparent_50%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(215,238,78,0.05),transparent_55%),radial-gradient(ellipse_at_90%_100%,rgba(52,190,160,0.05),transparent_50%)]" />
 
       <div className="relative flex h-full gap-4 p-3 sm:p-4">
         {/* sidebar */}

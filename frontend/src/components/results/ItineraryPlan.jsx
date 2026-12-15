@@ -100,7 +100,7 @@ function printHtml(plan) {
   ${split ? `<div class="box"><b>Budget split</b><table class="split"><tr><td></td><td class="muted">Total</td><td class="muted">Per person</td></tr>${split}</table></div>` : ''}
   ${days}
   ${tips ? `<div class="box"><b>Good to know</b><ul>${tips}</ul></div>` : ''}
-  <p class="foot">Planned with Nura · Plan Through Us. Prices are estimates — check timings and fares before you go.${plan.is_template ? ' This is a basic template plan.' : ''}</p>
+  <p class="foot">Planned with Safar · Plan Through Us. Prices are estimates — check timings and fares before you go.${plan.is_template ? ' This is a basic template plan.' : ''}</p>
 </body></html>`;
 }
 

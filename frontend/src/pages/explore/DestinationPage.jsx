@@ -25,7 +25,7 @@ export default function DestinationPage() {
   useTopOnChange(slug);
   const dest = getDestination(slug);
   if (!dest) {
-    return <PageShell><EmptyState title="We don't have this place yet" body="Search for another destination, or ask Nura to plan it for you." /></PageShell>;
+    return <PageShell><EmptyState title="We don't have this place yet" body="Search for another destination, or ask Safar to plan it for you." /></PageShell>;
   }
   const state = getState(dest.stateSlug);
   const region = REGIONS.find((r) => r.key === dest.region);
@@ -104,7 +104,7 @@ export default function DestinationPage() {
                 <h2 className="font-heading text-[24px] font-normal tracking-[-0.03em]">
                   {local.length ? `Experiences in ${dest.name}` : `Experiences elsewhere in ${dest.state}`}
                 </h2>
-                <p className="mt-1 text-[14px] text-pine-500">Typical starting prices per person. Nura can check dates and book.</p>
+                <p className="mt-1 text-[14px] text-pine-500">Typical starting prices per person. Safar can check dates and book.</p>
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   {(local.length ? local : inState).slice(0, 6).map((e) => <ExperienceCard key={e.id} exp={e} dest={local.length ? dest : null} />)}
                 </div>
@@ -172,20 +172,25 @@ export const TabBar = ({ items }) => (
 /* ── gallery: one big photo, four small, and a full-screen viewer ─────────── */
 export const Gallery = ({ dest, photos }) => {
   const [open, setOpen] = useState(null);
-  const tiles = photos.length ? photos : [{ item: dest, label: dest.name }];
+  // with no baked photos yet, show the destination and its sights; each <Photo> fetches its own image
+  const tiles = photos.length > 1 ? photos : [
+    ...photos,
+    ...[dest, ...dest.attractions].filter((it) => !photos.some((p) => p.item === it)).map((it) => ({ item: it, label: it.name })),
+  ];
+  const canOpen = (p) => Boolean(p?.src);
   const main = tiles[0];
   const rest = tiles.slice(1, 5);
   return (
     <>
       <div className="mt-6 grid h-[300px] gap-2 overflow-hidden rounded-[26px] sm:h-[420px] md:grid-cols-[1.6fr_1fr]">
-        <button onClick={() => setOpen(0)} className="relative h-full" aria-label={`Open photos of ${dest.name}`}>
+        <button onClick={() => canOpen(main) && setOpen(0)} className="relative h-full" aria-label={`Open photos of ${dest.name}`}>
           <Photo item={main.item} width={1600} eager className="h-full w-full" showCredit />
         </button>
         <div className="hidden grid-cols-2 grid-rows-2 gap-2 md:grid">
           {[0, 1, 2, 3].map((i) => {
             const p = rest[i];
             return (
-              <button key={i} onClick={() => p && setOpen(i + 1)} className="relative h-full overflow-hidden" disabled={!p}>
+              <button key={i} onClick={() => canOpen(p) && setOpen(i + 1)} className="relative h-full overflow-hidden" disabled={!p}>
                 <Photo item={p ? p.item : { ...dest, name: `${dest.name} ${i}` }} width={720} className="h-full w-full" />
                 {p && <span className="absolute bottom-2 left-2 rounded-full bg-black/45 px-2 py-0.5 text-[11px] text-white backdrop-blur">{p.label}</span>}
                 {i === 3 && tiles.length > 5 && (
@@ -264,7 +269,7 @@ const PlanCard = ({ dest }) => (
       {dest.idealDays && <p className="mt-4 text-[13.5px] text-pine-600">Most people spend <b className="font-medium text-pine-900">{dest.idealDays} day{dest.idealDays > 1 ? 's' : ''}</b> here.</p>}
       <Link to={linkTo.plan(`Plan a ${dest.idealDays || 3}-day trip to ${dest.name}, ${dest.state}`)}
         className="btn-zest mt-5 w-full justify-center py-3 text-[15px] font-medium">
-        <MessageSquare size={16} /> Plan with Nura
+        <MessageSquare size={16} /> Plan with Safar
       </Link>
       <Link to={linkTo.see360(dest.name)} className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border border-pine-900/15 py-3 text-[14px] font-medium text-pine-900 hover:border-pine-900/40">
         <Mic size={15} /> Explore with the voice guide

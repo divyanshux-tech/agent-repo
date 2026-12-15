@@ -20,7 +20,7 @@ Server → browser
   {"type": "ready"}
   {"type": "audio", "data": <base64 PCM16 mono 24 kHz>}
   {"type": "user_text", "text"}               live transcript of the user
-  {"type": "agent_text", "text"}              live transcript of Nura
+  {"type": "agent_text", "text"}              live transcript of Safar
   {"type": "interrupted"}                     user barged in: stop playback
   {"type": "turn_complete"}
   {"type": "tool_step", "tool", "message", "status"}
@@ -32,7 +32,7 @@ Server → browser
 Moving the view is a question with an answer, not a fire-and-forget event: only
 the browser knows which view is open, which viewpoints it has and whether a flat
 photo can turn any further. So switch_view / control_view are answered by the
-browser, and that answer is the tool result Nura speaks from. She never says
+browser, and that answer is the tool result Safar speaks from. She never says
 she has moved somewhere she has not.
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ async def _send(ws: WebSocket, payload: dict) -> None:
 BROWSER_TOOLS = {"switch_view", "control_view", "look_around", "export_itinerary_pdf", "open_document"}
 BROWSER_TIMEOUT_S = 4.0
 
-# Only images from the view providers are fetched for Nura's "eyes" (no open fetch = no SSRF).
+# Only images from the view providers are fetched for Safar's "eyes" (no open fetch = no SSRF).
 VIEW_IMAGE_HOSTS = ("upload.wikimedia.org", ".fbcdn.net", ".mapillary.com")
 VIEW_IMAGE_MAX = 3 * 1024 * 1024
 VIEW_IMAGE_MIN_GAP_S = 2.5
@@ -108,7 +108,7 @@ async def _fetch_view_image(url: str) -> bytes | None:
         return None
     try:
         async with httpx.AsyncClient(timeout=8.0, follow_redirects=False) as client:
-            async with client.stream("GET", url, headers={"User-Agent": "NuraTravelGuide/1.0"}) as resp:
+            async with client.stream("GET", url, headers={"User-Agent": "SafarGuide/1.0"}) as resp:
                 if resp.status_code != 200 or not resp.headers.get("content-type", "").startswith("image/jpeg"):
                     return None
                 buf = bytearray()
@@ -122,7 +122,7 @@ async def _fetch_view_image(url: str) -> bytes | None:
 
 
 class ViewEyes:
-    """Shows Nura the picture now on screen, once per view, so she can describe the street for real."""
+    """Shows Safar the picture now on screen, once per view, so she can describe the street for real."""
 
     def __init__(self, session):
         self.session = session

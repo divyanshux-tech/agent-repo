@@ -47,7 +47,7 @@ class Capture extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('nura-capture', Capture);
+registerProcessor('safar-capture', Capture);
 `;
 
 function toBase64(buffer) {
@@ -107,7 +107,7 @@ export class LiveVoiceClient {
     await this.inCtx.audioWorklet.addModule(url);
     URL.revokeObjectURL(url);
     this.source = this.inCtx.createMediaStreamSource(this.stream);
-    this.worklet = new AudioWorkletNode(this.inCtx, 'nura-capture');
+    this.worklet = new AudioWorkletNode(this.inCtx, 'safar-capture');
     this.source.connect(this.worklet);
 
     const q = new URLSearchParams({ lang: this.options.lang || 'auto', voice: this.options.voice || 'Aoede' });
@@ -251,7 +251,7 @@ export class LiveVoiceClient {
     }
   }
 
-  /** Show Nura the picture now on screen ({ image_url, label, lat, lon, heading }). */
+  /** Show Safar the picture now on screen ({ image_url, label, lat, lon, heading }). */
   sendViewContext(view) {
     if (!view?.image_url || !this.ready || this.ws?.readyState !== WebSocket.OPEN) return;
     this.ws.send(JSON.stringify({ type: 'view_context', ...view }));

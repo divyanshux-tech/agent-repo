@@ -50,22 +50,23 @@ export default {
           700: '#0F766E',
         },
         gold: '#C9A15B',
-        // ── Night-forest surfaces + brass accents (chat & live voice) ──────
+        // ── Chat & live voice: the homepage's dark pine surfaces + zest-lime accent.
+        //    (Token names kept so no component markup changes; only the colours do.)
         forest: {
-          950: '#040B09',
-          900: '#07110E',
-          850: '#0A1713',
-          800: '#0E1E19',
-          700: '#152B24',
-          600: '#1F3D34',
-          500: '#2E5246',
+          950: '#08120C',
+          900: '#0B1610',
+          850: '#0F1C14',
+          800: '#112117',
+          700: '#18301F',
+          600: '#22412B',
+          500: '#355A3E',
         },
         brass: {
-          200: '#F7E4B3',
-          300: '#F2D28A',
-          400: '#EBC05F',
-          500: '#E0AA3E',
-          600: '#C08C28',
+          200: '#F1F9C4',
+          300: '#E6F58A',
+          400: '#D7EE4E',
+          500: '#C6E02F',
+          600: '#A9C21B',
         },
         // ── Homepage: daylight palette — deep lagoon teal + terracotta clay ──
         lagoon: {
@@ -110,7 +111,7 @@ export default {
           600: '#A9C21B',
         },
         // Legacy tokens (kept so older class names keep working)
-        nura: {
+        safar: {
           orange: '#FF8A3D',
           pink: '#E0457B',
           purple: '#6D5BD0',
@@ -120,18 +121,21 @@ export default {
         }
       },
       fontFamily: {
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
-        serif:   ['"Instrument Serif"', 'Georgia', 'serif'],
-        heading: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
-        sans:    ['Inter','system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        // One family everywhere, like a modern product site: Plus Jakarta Sans. Headings use
+        // medium weight with tight tracking; text inside cards uses the light (300) weight.
+        // Fraunces only for the few serif display accents (e.g. "Where shall we go?").
+        display: ['Fraunces', 'Georgia', 'serif'],
+        serif:   ['Fraunces', 'Georgia', 'serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans:    ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono:    ['"JetBrains Mono"', 'Fira Code', 'monospace'],
       },
       backgroundImage: {
-        'nura-gradient': 'linear-gradient(135deg, #FFB627 0%, #FF8A3D 45%, #E0457B 100%)',
+        'safar-gradient': 'linear-gradient(135deg, #FFB627 0%, #FF8A3D 45%, #E0457B 100%)',
         'saffron-gradient': 'linear-gradient(135deg, #FFB627 0%, #FF8A3D 45%, #E0457B 100%)',
         'peacock-gradient': 'linear-gradient(135deg, #5EEAD4 0%, #14B8A6 45%, #1C2650 100%)',
         'night-gradient': 'radial-gradient(120% 120% at 50% 0%, #1C2650 0%, #0A1029 55%, #05081A 100%)',
-        'nura-radial': 'radial-gradient(circle at var(--x, 50%) var(--y, 50%), #E0457B 0%, #FF8A3D 40%, transparent 80%)',
+        'safar-radial': 'radial-gradient(circle at var(--x, 50%) var(--y, 50%), #E0457B 0%, #FF8A3D 40%, transparent 80%)',
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(10, 16, 41, 0.08)',

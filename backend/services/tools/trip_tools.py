@@ -414,7 +414,7 @@ async def local_culture(place: str, month: Optional[int] = None, focus: str = "a
     dances = [a["name"] for a in data["arts"] if a.get("kind") == "dance"]
     if dances:
         parts.append(f"Dance: {', '.join(dances[:2])}.")
-    attribution = ["Culture notes: Nura travel desk — festival dates vary each year"] + ([wikivoyage.attribution(g)] if g else [])
+    attribution = ["Culture notes: Safar travel desk — festival dates vary each year"] + ([wikivoyage.attribution(g)] if g else [])
     return ToolResult(data=data, speak=" ".join(parts) or f"Here's what to experience around {loc.name}.",
                       ui_event="SHOW_CULTURE", attribution=attribution)
 

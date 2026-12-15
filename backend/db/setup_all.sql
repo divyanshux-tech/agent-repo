@@ -1,4 +1,4 @@
--- Nura AI: the whole database in one script. This is the single source of truth for the schema.
+-- Safar AI: the whole database in one script. This is the single source of truth for the schema.
 -- Supabase → SQL Editor → New query → paste this file → Run.
 -- Safe to re-run on an empty project and on one already set up: it creates what is missing and
 -- brings older layouts up to date. The only things it removes are the retired table and columns

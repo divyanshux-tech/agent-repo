@@ -8,9 +8,11 @@ import { Logo } from '../brand/Logo';
 import {
   MONTHS, linkTo, photoFor, searchAll, loadSaved, toggleSaved, savedKeyOf, INTERESTS, inSeason,
 } from '../../data/india';
+import { useWikiPhoto } from '../../data/india/wikiPhotos';
 
 /* Things-to-do pages share the public "sage & lime" look: meadow paper, pine ink, zest accents,
-   photos in soft 24–28 px frames. Everything here is static: no network calls. */
+   photos in soft 24–28 px frames. Content is static; the only network call is the free Wikipedia
+   photo lookup for places that photos.json doesn't cover yet. */
 
 export const ICONS = { Landmark, Flame, MountainSnow, Waves, PawPrint, Droplets, Trees, Tent, UtensilsCrossed, Palette };
 export const interestIcon = (key) => ICONS[INTERESTS.find((i) => i.key === key)?.icon] || MapPin;
@@ -58,8 +60,11 @@ const PALETTES = [
 const hash = (s) => [...(s || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 export const Photo = ({ item, width = 960, className = '', imgClassName = '', icon, showCredit = false, eager = false }) => {
-  const photo = useMemo(() => photoFor(item, width), [item, width]);
+  const baked = useMemo(() => photoFor(item, width), [item, width]);
+  const live = useWikiPhoto(baked ? null : item, width); // only fetched when nothing is baked in
+  const photo = baked || live;
   const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [photo?.src]);
   const [a, b] = PALETTES[hash(item?.name) % PALETTES.length];
   const Icon = icon || interestIcon(item?.interests?.[0]);
   return (
@@ -144,7 +149,7 @@ export const ExploreHeader = ({ search = true }) => {
   return (
     <header className="sticky top-0 z-30 border-b border-pine-900/10 bg-meadow-50/90 backdrop-blur-xl">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 sm:px-8">
-        <Link to="/" aria-label="NuraTravel home" className="shrink-0"><Logo size={30} /></Link>
+        <Link to="/" aria-label="Safar home" className="shrink-0"><Logo size={30} /></Link>
         <div className="hidden flex-1 md:block md:max-w-[520px]">{search && <SearchBox />}</div>
         <nav className="ml-auto flex items-center gap-1 text-[13.5px]">
           <Link to={linkTo.home()} className="hidden rounded-full px-3 py-2 text-pine-700 hover:bg-white sm:block">Things to do</Link>
@@ -153,7 +158,7 @@ export const ExploreHeader = ({ search = true }) => {
             {saved.length > 0 && <span className="rounded-full bg-zest-400 px-1.5 text-[11px] font-semibold text-pine-950">{saved.length}</span>}
           </Link>
           <Link to="/chat" className="group btn-zest py-1.5 pl-4 pr-1.5 text-[13.5px] font-medium">
-            Plan with Nura <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
+            Plan with Safar <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
           </Link>
         </nav>
       </div>
@@ -167,7 +172,7 @@ export const ExploreFooter = () => (
     <div className="mx-auto flex max-w-[1240px] flex-col gap-4 text-[12.5px] text-pine-500 md:flex-row md:items-center md:justify-between">
       <Logo size={26} />
       <p className="max-w-2xl leading-relaxed">
-        Place guides are written for NuraTravel. Photos are freely licensed images from Wikimedia Commons (credited on each photo)
+        Place guides are written for Safar. Photos are freely licensed images from Wikimedia Commons (credited on each photo)
         or Unsplash. Experience prices are typical starting prices; confirm with the operator before you go.
       </p>
     </div>
@@ -186,8 +191,8 @@ export const Section = ({ title, sub, action, children, className = '', id }) =>
   <section id={id} className={`mx-auto mt-16 max-w-[1240px] px-5 sm:px-8 ${className}`}>
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h2 className="font-heading text-[26px] font-normal leading-tight tracking-[-0.03em] text-pine-900 md:text-[30px]">{title}</h2>
-        {sub && <p className="mt-1.5 text-[14.5px] text-pine-500">{sub}</p>}
+        <h2 className="font-heading text-[28px] font-medium leading-tight tracking-[-0.045em] text-pine-950 md:text-[34px]">{title}</h2>
+        {sub && <p className="mt-1.5 text-[15px] font-light text-pine-500">{sub}</p>}
       </div>
       {action}
     </div>
@@ -265,9 +270,9 @@ export const DestinationCard = ({ dest, tall = false }) => (
       {inSeason(dest) && <span className="absolute left-3 top-3"><Tag tone="zest">In season now</Tag></span>}
     </div>
     <div className="mt-3">
-      <span className="inline-block rounded-md bg-meadow-100 px-2 py-0.5 text-[11.5px] text-pine-600">{dest.state}</span>
-      <h3 className="mt-1.5 font-heading text-[19px] font-medium leading-snug tracking-[-0.02em] text-pine-900 group-hover:underline">{dest.name}</h3>
-      <p className="mt-0.5 line-clamp-1 text-[13.5px] text-pine-500">{dest.tagline}</p>
+      <span className="inline-block text-[12.5px] font-light text-pine-500">{dest.state}</span>
+      <h3 className="mt-0.5 font-heading text-[21px] font-medium leading-[1.1] tracking-[-0.04em] text-pine-950 group-hover:underline">{dest.name}</h3>
+      <p className="mt-1 line-clamp-1 text-[14px] font-light text-pine-600">{dest.tagline}</p>
       <div className="mt-2.5"><MonthStrip months={dest.bestMonths} compact /></div>
     </div>
   </Link>
@@ -281,9 +286,9 @@ export const AttractionCard = ({ att, showPlace = true }) => (
       {att.unesco && <span className="absolute left-3 top-3"><Tag tone="dark"><Award size={12} /> UNESCO</Tag></span>}
     </div>
     <div className="mt-3">
-      {showPlace && <span className="inline-block rounded-md bg-meadow-100 px-2 py-0.5 text-[11.5px] text-pine-600">{att.destName}</span>}
-      <h3 className="mt-1.5 line-clamp-2 font-heading text-[18px] font-medium leading-snug tracking-[-0.02em] text-pine-900 group-hover:underline">{att.name}</h3>
-      <div className="mt-1 flex items-center gap-3 text-[12.5px] text-pine-500">
+      {showPlace && <span className="inline-block text-[12.5px] font-light text-pine-500">{att.destName}</span>}
+      <h3 className="mt-0.5 line-clamp-2 font-heading text-[19px] font-medium leading-[1.15] tracking-[-0.035em] text-pine-950 group-hover:underline">{att.name}</h3>
+      <div className="mt-1.5 flex items-center gap-3 text-[13px] font-light text-pine-500">
         <span>{att.type}</span>
         {att.duration && <span className="flex items-center gap-1"><Clock size={12} /> {att.duration}</span>}
       </div>
@@ -302,13 +307,13 @@ export const ExperienceCard = ({ exp, dest }) => {
         <span className="absolute left-3 top-3"><Tag>{(exp.categories || [])[0] || 'experience'}</Tag></span>
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <span className="text-[12px] text-pine-500">{place ? `${place.name}, ` : ''}{exp.state}</span>
-        <h3 className="mt-1 font-heading text-[17px] font-medium leading-snug tracking-[-0.02em] text-pine-900">{exp.name}</h3>
-        {exp.note && <p className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-pine-500">{exp.note}</p>}
+        <span className="text-[12.5px] font-light text-pine-500">{place ? `${place.name}, ` : ''}{exp.state}</span>
+        <h3 className="mt-0.5 font-heading text-[18px] font-medium leading-[1.15] tracking-[-0.035em] text-pine-950">{exp.name}</h3>
+        {exp.note && <p className="mt-1.5 line-clamp-2 text-[13.5px] font-light leading-[1.5] text-pine-600">{exp.note}</p>}
         <div className="mt-auto flex items-end justify-between gap-2 pt-4">
           <div>
             <div className="text-[11.5px] text-pine-500">typically from</div>
-            <div className="font-heading text-[18px] font-medium text-pine-900">{formatINR(exp.priceInr)} <span className="text-[12px] font-normal text-pine-500">/ person</span></div>
+            <div className="font-heading text-[19px] font-medium tracking-[-0.03em] text-pine-950">{formatINR(exp.priceInr)} <span className="text-[12px] font-light text-pine-500">/ person</span></div>
             <div className="text-[11.5px] text-pine-500">{exp.hours} h{exp.difficulty ? ` · ${exp.difficulty}` : ''}</div>
           </div>
           <Link to={linkTo.plan(`Plan "${exp.name}" in ${place ? place.name : exp.state} for me`)}
@@ -326,8 +331,8 @@ export const StateCard = ({ state, count }) => (
     <Photo item={state} width={600} className="aspect-[5/4]" imgClassName="transition-transform duration-700 group-hover:scale-[1.06]" />
     <div className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/15 to-transparent" />
     <div className="absolute inset-x-4 bottom-3.5 text-white">
-      <div className="font-heading text-[18px] font-medium leading-tight tracking-[-0.02em]">{state.name}</div>
-      <div className="mt-0.5 text-[12px] text-white/75">{count ? `${count} destination${count > 1 ? 's' : ''}` : state.tagline}</div>
+      <div className="font-heading text-[19px] font-medium leading-tight tracking-[-0.035em]">{state.name}</div>
+      <div className="mt-0.5 text-[12.5px] font-light text-white/80">{count ? `${count} destination${count > 1 ? 's' : ''}` : state.tagline}</div>
     </div>
   </Link>
 );

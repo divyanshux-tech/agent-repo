@@ -17,10 +17,11 @@ from services.tools.registry import Param, registry
     "practical facts (opening hours, entry fee, wheelchair access, visitors per year, heritage status) and photos. "
     "Use when the user asks 'is X worth it', 'how are the reviews', 'what do people say about X'.",
     tags=["chat", "voice"],
-    name=Param("string", "The place, e.g. 'Amber Fort' or 'Humayun's Tomb'", required=True),
+    place=Param("string", "The place, e.g. 'Amber Fort' or 'Humayun's Tomb'", required=True),
     city=Param("string", "City or town it is in, e.g. 'Jaipur'"),
 )
-async def place_reviews(name: str, city: Optional[str] = None) -> ToolResult:
+async def place_reviews(place: str, city: Optional[str] = None) -> ToolResult:
+    name = place
     data = await live_service.place(name, city)
     ta, facts = data.get("tripadvisor"), ((data.get("open") or {}).get("facts") or {})
     bits = []

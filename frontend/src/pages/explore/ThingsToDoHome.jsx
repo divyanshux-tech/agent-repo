@@ -205,7 +205,7 @@ const ValueStrip = () => (
     <div className="grid gap-6 rounded-[28px] bg-meadow-100 px-6 py-8 md:grid-cols-3 md:px-10">
       {[
         { icon: CalendarDays, title: 'Know when to go', body: 'Every place shows its best months, so you skip the monsoon washouts and the peak-heat weeks.' },
-        { icon: MessageSquare, title: 'Plan it in one chat', body: 'Tap “Plan with Nura” on any place: trains, stays and a day-by-day plan in Hindi, Hinglish or English.' },
+        { icon: MessageSquare, title: 'Plan it in one chat', body: 'Tap “Plan with Safar” on any place: trains, stays and a day-by-day plan in Hindi, Hinglish or English.' },
         { icon: Rotate3d, title: 'See it before you go', body: 'Open famous sights in a live 360° view with a voice guide that tells you what you are looking at.' },
       ].map(({ icon: Icon, title, body }) => (
         <div key={title} className="text-center md:text-left">
@@ -239,12 +239,12 @@ const StatesByRegion = () => {
       <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-[28px] bg-pine-900 px-6 py-8 text-white md:flex-row md:px-10">
         <div>
           <Tag tone="zest"><ShieldCheck size={12} /> Free to use</Tag>
-          <h3 className="mt-3 font-heading text-[24px] font-light tracking-[-0.03em]">Can’t decide? Tell Nura what you like.</h3>
+          <h3 className="mt-3 font-heading text-[24px] font-light tracking-[-0.03em]">Can’t decide? Tell Safar what you like.</h3>
           <p className="mt-1 text-[14px] text-white/70">“5 din, ₹25,000, pahad aur kam bheed” is enough to start.</p>
         </div>
         <div className="flex gap-2">
           <Link to="/chat" className="group btn-zest py-1.5 pl-5 pr-1.5 text-[14px] font-medium">
-            Plan with Nura <span className="arrow-dot h-9 w-9"><ArrowUpRight size={16} strokeWidth={1.75} /></span>
+            Plan with Safar <span className="arrow-dot h-9 w-9"><ArrowUpRight size={16} strokeWidth={1.75} /></span>
           </Link>
           <Link to="/voice" className="btn-ghost-light px-5 py-2.5 text-[14px]"><Mic size={15} /> Talk</Link>
         </div>

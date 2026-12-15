@@ -60,13 +60,13 @@ What Tripadvisor has and we don't: first-party reviews, rankings and awards, a Q
 
 | Idea | Why it beats Tripadvisor | Data source | Cost |
 |---|---|---|---|
-| **A1. Our own reviews (Nura Reviews)** | Rate a place on India-relevant aspects: crowd, cleanliness, safety for women, accessibility, value and guide quality, plus "visited in month X". Reviews in Hindi, Hinglish or English. | Supabase table `place_reviews` (place_key, user_id, stars, aspects jsonb, month, lang, text, photos), Clerk login, Cloudinary for photos | Free |
+| **A1. Our own reviews (Safar Reviews)** | Rate a place on India-relevant aspects: crowd, cleanliness, safety for women, accessibility, value and guide quality, plus "visited in month X". Reviews in Hindi, Hinglish or English. | Supabase table `place_reviews` (place_key, user_id, stars, aspects jsonb, month, lang, text, photos), Clerk login, Cloudinary for photos | Free |
 | **A2. Aspect bars** ("Crowd: low in Feb, very high in Oct") | Tripadvisor shows one number. We show *when* to go and *what* to expect | Aggregates from A1, plus `peak_months` already in destinations.json | Free |
 | **A3. India facts box** on each monument | Entry fee (Indian, foreigner and SAARC), closed day (e.g. Taj on Fridays), photography fee, dress code, nearest railway station and its code | ASI ticket list (data.gov.in), our JSON, `rail_tools` station lookup | Free |
 | **A4. Festival calendar** ("What's on in March") | Hornbill, Pushkar, Hampi Utsav, Durga Puja, Thrissur Pooram, with dates, and the places that light up | `states.json` festivals plus a dated `festivals.json` kept by hand | Free |
 | **A5. "How to reach by train" strip** on each destination | Tripadvisor never mentions trains, yet they are how most of India travels | Indian Rail API (existing), station codes | Key (RapidAPI, existing) |
 | **A6. Weather and crowd heatmap** by month | Shows when to go on one strip: temperature, rain and crowd level | Open-Meteo climate API, plus crowd data from A2 | Free |
-| **A7. Rankings and awards** ("#2 of 18 in Jaipur", "Nura Travellers' Pick 2027") | Our own ranking once A1 has volume. Until then, Google and Tripadvisor counts | A1, the live layer | Free |
+| **A7. Rankings and awards** ("#2 of 18 in Jaipur", "Safar Travellers' Pick 2027") | Our own ranking once A1 has volume. Until then, Google and Tripadvisor counts | A1, the live layer | Free |
 | **A8. Trip board** (saved places on a map, grouped by state, with a drag order) | Upgrades the saved page we have now. One click: "Turn into itinerary" sends it to the agent | localStorage, then Supabase `saved_places` once the user is logged in. Map with Leaflet and OSM tiles | Free |
 | **A9. Recently viewed and "Because you looked at Hampi"** | Same pattern as Tripadvisor, offline | localStorage, plus `similarDestinations()` | Free |
 | **A10. Accessibility and family filters** | Wheelchair access, step-free, child-friendly, senior-friendly. Tripadvisor has this only on tours | Tags in our JSON, then confirmed by A1 aspect votes | Free |
@@ -82,11 +82,11 @@ What Tripadvisor has and we don't: first-party reviews, rankings and awards, a Q
 
 | Idea | What it does | Builds on | Cost |
 |---|---|---|---|
-| **B1. Review summary in your language** | "Log kya keh rahe hain Amber Fort ke baare mein?" gets a 3-line Hinglish summary of Google, Tripadvisor and Nura reviews, with pros, cons and the best time | `place_reviews` tool, plus the LLM summarising | Key + LLM |
+| **B1. Review summary in your language** | "Log kya keh rahe hain Amber Fort ke baare mein?" gets a 3-line Hinglish summary of Google, Tripadvisor and Safar reviews, with pros, cons and the best time | `place_reviews` tool, plus the LLM summarising | Key + LLM |
 | **B2. Saved places to trip in one sentence** | "Mere saved places ko 5 din ki trip bana do, ₹30k budget, train se": itinerary, trains, hotels and budget | Trip board (A8), existing optimiser and itinerary | Free + LLM |
 | **B3. Bookable picks inside the itinerary** | Each itinerary day shows 1–2 Viator tours that fit the time slot and budget, with a "Book on Viator" link | `find_experiences`, itinerary generator | Key |
 | **B4. "Is it worth it?" verdict** | Uses rating, crowd level for the month, weather, entry fee and distance to say "go at 7am, skip weekends" | live reviews, A2, A3, weather tool | Key + LLM |
-| **B5. Voice review capture** | After the trip the companion asks "Hampi kaisa laga?" and turns the spoken answer into a structured Nura review (stars and aspects) for the user to confirm | Bhashini ASR, A1 table | Free + LLM |
+| **B5. Voice review capture** | After the trip the companion asks "Hampi kaisa laga?" and turns the spoken answer into a structured Safar review (stars and aspects) for the user to confirm | Bhashini ASR, A1 table | Free + LLM |
 | **B6. Q&A answerer** | Answers questions from A13 using RAG over our JSON and past answers, and marks them as "AI answer, unverified" until a human upvotes | RAG layer (existing), A13 | Free + LLM |
 | **B7. Proactive trip nudges** | "Your Taj visit is on Friday, and it's closed Fridays. Move it to Thursday?" | A3 closed days, companion service | Free |
 | **B8. Festival-aware planning** | "Plan Nagaland in December" puts the Hornbill dates and stays at the centre of the plan | A4, destination agent | Free + LLM |
@@ -118,7 +118,7 @@ What Tripadvisor has and we don't: first-party reviews, rankings and awards, a Q
 
 | Their move | Our version | Where | Cost |
 |---|---|---|---|
-| **Viator inside ChatGPT, Claude and Gemini** as a connected app (more than 425k experiences findable from AI assistants) | **C1. Nura as an MCP server / ChatGPT app.** Our tool registry already produces function declarations, so expose `discover_places`, `find_experiences`, the train tools and `place_reviews` as an MCP server. Anyone asking Claude or ChatGPT about India travel then reaches Nura. Cheapest growth channel we have. | Agent | Free |
+| **Viator inside ChatGPT, Claude and Gemini** as a connected app (more than 425k experiences findable from AI assistants) | **C1. Safar as an MCP server / ChatGPT app.** Our tool registry already produces function declarations, so expose `discover_places`, `find_experiences`, the train tools and `place_reviews` as an MCP server. Anyone asking Claude or ChatGPT about India travel then reaches Safar. Cheapest growth channel we have. | Agent | Free |
 | **Conversational assistant on listings**: answers "is pickup included?", "is it OK for kids?" from the listing | **C2. "Ask about this place" box** on every attraction page. Answers come from our static JSON (hours, tips, goodToKnow) through RAG, with voice in Hindi or Hinglish. | Agent | Free + LLM |
 | **Cancel for any reason** add-on | **C3. Refund calculator.** Before booking, show what you get back if you cancel: IRCTC cancellation rules by class and hours before departure, TDR, airline fare rules, and Viator free-cancellation cut-offs. All of it is rules, no LLM. | Web + Agent | Free |
 | **Listings and reviews in the browser's language** | **C4. Hindi pages.** Translate the UI labels (one i18n file), add `about_hi` to the most visited destinations over time, and show reviews in the reader's language first. | Web | Free |
@@ -132,13 +132,13 @@ What Tripadvisor has and we don't: first-party reviews, rankings and awards, a Q
 
 | Their feature | Our India-first version | Where | Cost |
 |---|---|---|---|
-| Review **mention chips** ("sunrise", "guide", "queue") and filters by traveller type, month and language | **C10.** The same on Nura Reviews (A1), with India-relevant filters: solo woman, family with elders, pilgrim group, budget backpacker | Web | Free |
+| Review **mention chips** ("sunrise", "guide", "queue") and filters by traveller type, month and language | **C10.** The same on Safar Reviews (A1), with India-relevant filters: solo woman, family with elders, pilgrim group, budget backpacker | Web | Free |
 | **Contributor levels, badges and a travel map** of places you've been | **C11. India collections.** "12 of 36 states", "UNESCO India 9 of 44", "Char Dham 2/4", "12 Jyotirlingas", "Northeast Seven Sisters". Badges come with reviews, and a shareable map card. Strong retention and very India-specific. | Web | Free |
 | **Owner responses** to reviews | **C12. Verified local answers.** Homestay hosts and guides claim a listing and reply. Later, a local-guide directory with ratings, which Tripadvisor barely covers in India. | Web | Free |
 | **"Nearby"** restaurants, hotels and sights with distance on every page | **C13.** A nearby strip from OSM through Overpass (existing `osm` provider): veg restaurants, ATMs, police and hospitals, and the closest railway station | Web | Free |
 | **Map view** of a things-to-do list | **C14.** A Leaflet map with all the sights of a destination, a "plan a walking loop" button (`order_route` exists) and a 360° link | Web | Free |
 | **"Book ahead / Likely to sell out"** signals | **C15.** India-specific signals: Tatkal opening times, the online-only ticket rule at Taj Mahal and Red Fort, permit lead times (Inner Line Permit, Protected Area Permit, Nanda Devi treks), and a "Kedarnath registration opens on…" banner | Web + Agent | Free |
-| **Travellers' Choice** awards | **C16. Nura Travellers' Pick.** Awarded each season by aspect: "Cleanest heritage site", "Best for solo women", "Best monsoon trip" | Web | Free |
+| **Travellers' Choice** awards | **C16. Safar Travellers' Pick.** Awarded each season by aspect: "Cleanest heritage site", "Best for solo women", "Best monsoon trip" | Web | Free |
 | **Forums** | Covered by A13 (Q&A). Add a **trip report** format with day-by-day posts, which Indian travel bloggers love | Web | Free |
 
 ### Recommended order after section 4

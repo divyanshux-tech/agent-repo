@@ -8,11 +8,11 @@ import React, { useEffect, useRef } from 'react';
  * level: () => number in 0..1 (read every frame, no re-render)
  */
 const PALETTE = {
-  idle:       [235, 192, 95],
-  connecting: [235, 192, 95],
+  idle:       [215, 238, 78],
+  connecting: [215, 238, 78],
   listening:  [52, 190, 160],
-  thinking:   [235, 192, 95],
-  speaking:   [242, 210, 138],
+  thinking:   [215, 238, 78],
+  speaking:   [230, 245, 138],
 };
 
 const RINGS = 10;

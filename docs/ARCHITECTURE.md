@@ -1,4 +1,4 @@
-# NuraTravel — Audit & Target Architecture
+# Safar — Audit & Target Architecture
 
 AI travel agent for India: one assistant you can **talk to live in Hinglish** or **chat with**, which plans trips, finds routes and fares, checks trains and weather, guides you around a city, and opens a **360° panorama** of where you're going.
 
@@ -268,7 +268,7 @@ Gemini Live ── switch_view / control_view ──▶ live_gateway (BrowserLin
 
 Only the open viewer knows which viewpoint is showing, what others exist and whether a flat photo can turn
 further, so its answer (`{switched, now, position, available}`, `{not_found, available}`, `{at_edge, note}`)
-is what Nura speaks from; a 4 s timeout returns `unavailable`. `lib/viewControl.resolveView` matches the
+is what Safar speaks from; a 4 s timeout returns `unavailable`. `lib/viewControl.resolveView` matches the
 request against view labels, then bare numbers, then next/previous/ordinals in English and Hinglish
 ("agla", "pichla", "teesra"). The model gets view names and the story, never image URLs (`compact` skips them).
 
@@ -287,7 +287,7 @@ Local fares are labelled estimates.
 
 ### 4.3 Voice tour flow
 
-"Mujhe Kalpa dekhna hai" → `explore_place` (view + guide + weather + season + packing in one call) → Nura narrates
+"Mujhe Kalpa dekhna hai" → `explore_place` (view + guide + weather + season + packing in one call) → Safar narrates
 what is in view (from the tour story when there is one) and offers other viewpoints by name → "chalo, gardens
 dikhao" → `switch_view`; "thoda left dikhao" → `control_view`; both confirmed by the browser → she weaves in season, packing, food,
 hidden gems, asks "akele ya group mein?", "kahan se nikloge?" → `plan_route` / `search_trains` / booking links.
@@ -298,7 +298,7 @@ hidden gems, asks "akele ya group mein?", "kahan se nikloge?" → `plan_route` /
   `VITE_MAPILLARY_TOKEN` set, `Immersive360` swaps Pannellum for `StreetViewer` (mapillary-js from CDN), so the
   user can drag and click along the road, and "aage chalo" / "peeche" → `control_view forward|back` walks
   (`moveDir(StepForward/Next)`), confirmed by the browser like every other view move.
-- **Nura sees what is on screen.** On every new view or street position the page sends
+- **Safar sees what is on screen.** On every new view or street position the page sends
   `{"type":"view_context", image_url | mapillary_id, label, lat, lon, heading}`. The gateway fetches the image
   itself (https only, hosts `upload.wikimedia.org`, `*.fbcdn.net`, `*.mapillary.com`; ≤3 MB; no redirects;
   at most one every 2.5 s; same view never twice) and streams it to Gemini Live as a JPEG frame. The persona
@@ -323,8 +323,8 @@ hidden gems, asks "akele ya group mein?", "kahan se nikloge?" → `plan_route` /
 
 | Tool | What it does | Card / page |
 |---|---|---|
-| `walk_to(place, from_place?, city?)` | Mapillary captures sampled every ~150 m on the line to a landmark (≤3 km, `panorama.walk_path`). In live voice the gateway starts from the open street view (`look_around`), then sends a `walk_to` view command; the street viewer steps through the captures and Nura sees each frame. | stage |
-| `guided_tour(place)` | Ordered stops (viewpoints + story notes + nearby places). Chat autoplays every 18 s; in voice Nura narrates and calls `switch_view("next")`. | stage |
+| `walk_to(place, from_place?, city?)` | Mapillary captures sampled every ~150 m on the line to a landmark (≤3 km, `panorama.walk_path`). In live voice the gateway starts from the open street view (`look_around`), then sends a `walk_to` view command; the street viewer steps through the captures and Safar sees each frame. | stage |
+| `guided_tour(place)` | Ordered stops (viewpoints + story notes + nearby places). Chat autoplays every 18 s; in voice Safar narrates and calls `switch_view("next")`. | stage |
 | `visit_timing(place, city?, date?)` | Time-of-day advice by kind of place, sunrise/sunset + elevation (Open-Meteo), OSM opening hours, best/hot/wet months, festival crowds. | `SHOW_TIMING` |
 | `book_cab(pickup, drop, city?)` | Place-level geocoding (`geo.geocode_poi`: Photon, then Nominatim, kept within 60 km of the city), OSRM road route, fare bands per ride type, Uber/Ola deep links with pickup and drop prefilled, Rapido/Namma Yatri app links, Google Maps directions. Nothing is booked. | `SHOW_CAB` |
 | `bus_routes(place, to?, city?)` | OSM route relations near A (and B for direct buses), nearest stops, simplified route lines. Not live. | `SHOW_BUS_ROUTES` (map) |

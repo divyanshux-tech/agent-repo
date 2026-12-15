@@ -20,7 +20,7 @@ import httpx
 
 USER_AGENT = os.environ.get(
     "NOMINATIM_USER_AGENT",
-    "NuraTravel/1.0 (+https://github.com/divyanshux-tech/agent-repo)",
+    "SafarTravel/1.0 (+https://github.com/divyanshux-tech/agent-repo)",
 )
 DEFAULT_TIMEOUT = httpx.Timeout(8.0, connect=4.0)
 

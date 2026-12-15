@@ -7,13 +7,13 @@ import {
   ScanEye, ShieldCheck, MessageSquare, Search, Lock, Landmark, Car, Languages, CalendarDays,
 } from 'lucide-react';
 import { Logo } from '../components/brand/Logo';
-import { IMG, DESTINATIONS } from '../components/brand/media';
+import { IMG, DESTINATIONS, CREDITS } from '../components/brand/media';
 import { Reveal } from '../components/fx/Motion';
 
 /* Public homepage — "sage & lime".
    Sage paper, deep pine ink, one zesty lime accent. Every photo sits in a frame with soft 28–36 px corners
    and hairline white borders; type is Inter Tight at weight 300 with tight tracking: thin and sharp.
-   The page scrolls as a story: hero → what Nura is → a live 360° guide (pinned) → destinations (a rail
+   The page scrolls as a story: hero → what Safar is → a live 360° guide (pinned) → destinations (a rail
    that moves sideways as you scroll down) → voice → everything else → how it works → go. */
 
 const EASE = [0.2, 0.8, 0.2, 1];
@@ -105,7 +105,7 @@ const NavBar = ({ onStart }) => {
       <div className={`mx-auto flex h-[58px] max-w-[1180px] items-center justify-between rounded-full py-2 pl-4 pr-2 transition-colors duration-500 ${
         light ? 'frost' : 'border border-white/80 bg-meadow-50/80 shadow-[0_10px_40px_-20px_rgba(11,22,16,0.35)] backdrop-blur-xl'
       }`}>
-        <Link to="/" aria-label="NuraTravel home"><Logo dark={light} size={30} /></Link>
+        <Link to="/" aria-label="Safar home"><Logo dark={light} size={30} /></Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (
@@ -182,7 +182,7 @@ const Hero = ({ onAsk, onVoice, onPick }) => {
         {/* see-through wordmark behind everything */}
         <motion.div style={{ y: markY }} aria-hidden="true"
           className="wordmark-ghost pointer-events-none absolute inset-x-0 top-[78px] select-none text-center font-heading text-[25vw] font-semibold leading-[0.8] tracking-[-0.07em] sm:top-[92px] lg:text-[19vw]">
-          NURA
+          SAFAR
         </motion.div>
 
         <motion.div style={{ y: contentY, opacity: fade }} className="relative z-10 flex h-full flex-col justify-end p-6 pb-8 sm:p-10 lg:p-14">
@@ -211,7 +211,7 @@ const Hero = ({ onAsk, onVoice, onPick }) => {
           >
             <Search size={16} className="ml-3 shrink-0 text-white/70" />
             <input
-              value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where do you want to go?" aria-label="Ask Nura"
+              value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where do you want to go?" aria-label="Ask Safar"
               className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[14.5px] text-white outline-none placeholder:text-white/60"
             />
             <button type="button" onClick={onVoice} title="Talk instead" aria-label="Talk instead"
@@ -288,7 +288,7 @@ const Hero = ({ onAsk, onVoice, onPick }) => {
 };
 
 /* ─── Statement: words light up as you scroll ──────────────────────────────── */
-const STATEMENT = 'Nura is a travel guide you can talk to. Ask to see a place and she opens it around you, tells you when to go and what to pack, then finds the cheapest train, bus or stay.';
+const STATEMENT = 'Safar is a travel guide you can talk to. Ask to see a place and she opens it around you, tells you when to go and what to pack, then finds the cheapest train, bus or stay.';
 
 const LitWord = ({ word, progress, range }) => {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -309,7 +309,7 @@ const Statement = () => {
   return (
     <section className="px-5 pb-24 pt-28 sm:px-8 md:pb-32 md:pt-40">
       <div className="mx-auto max-w-[1180px]">
-        <Eyebrow>What Nura does</Eyebrow>
+        <Eyebrow>What Safar does</Eyebrow>
         <p ref={ref} className="max-w-[1000px] font-heading text-[28px] font-light leading-[1.18] tracking-[-0.035em] text-pine-900 md:text-[46px]">
           {words.map((w, i) => (
             <LitWord key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
@@ -351,14 +351,18 @@ const GuideShowcase = ({ onStart }) => {
       <div className="sticky top-0 flex h-screen items-center px-3 sm:px-4">
         <motion.div style={{ scale, borderRadius: radius }}
           className="relative mx-auto h-[calc(100vh-24px)] w-full overflow-hidden bg-pine-900 sm:h-[calc(100vh-32px)]">
-          <motion.img style={{ x: panX }} src={IMG.varanasiGhats(2400)} alt="Dashashwamedh Ghat, Varanasi, at dusk"
+          <motion.img style={{ x: panX }} src={IMG.varanasiGhats(3008)} alt="The ghats of Varanasi seen from the Ganga at first light"
             className="absolute inset-y-0 left-0 h-full w-[130%] max-w-none object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-pine-950/80 via-pine-950/10 to-pine-950/40" />
 
           <div className="frost absolute left-5 top-24 flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-white sm:left-10 sm:top-28">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15"><MapPin size={13} /></span>
-            <span className="text-[12.5px]">Dashashwamedh Ghat · Varanasi</span>
+            <span className="text-[12.5px] font-medium">Ghats of Varanasi · from the Ganga</span>
           </div>
+          <a href={CREDITS.varanasiGhats.href} target="_blank" rel="noreferrer"
+            className="absolute right-5 top-[calc(6rem+40px)] hidden text-[10.5px] text-white/55 hover:text-white sm:right-10 md:block">
+            {CREDITS.varanasiGhats.text}
+          </a>
           <div className="frost absolute right-5 top-24 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] text-white/85 sm:right-10 sm:top-28 md:flex">
             <ScanEye size={13} /> Drag to look around
           </div>
@@ -383,7 +387,7 @@ const GuideShowcase = ({ onStart }) => {
                   <span className="absolute inset-0 animate-ping rounded-full bg-zest-400/70" />
                   <span className="relative h-2 w-2 rounded-full bg-zest-400" />
                 </span>
-                Nura is speaking
+                Safar is speaking
               </div>
               <p className="min-h-[66px] text-[14px] leading-[1.6] text-white/90">
                 {typed}
@@ -424,7 +428,7 @@ const DestinationsRail = ({ onPick }) => {
         <div className="mx-auto mb-10 flex w-full max-w-[1180px] flex-col justify-between gap-5 px-5 sm:px-8 md:flex-row md:items-end">
           <div>
             <Eyebrow>Destinations</Eyebrow>
-            <H2 className="max-w-[560px]">Pick a place. Nura takes you there.</H2>
+            <H2 className="max-w-[560px]">Pick a place. Safar takes you there.</H2>
           </div>
           <div className="w-full max-w-[260px]">
             <p className="text-[13.5px] leading-relaxed text-pine-500">Tap a card to open its live guided view.</p>
@@ -442,13 +446,16 @@ const DestinationsRail = ({ onPick }) => {
                 <img src={d.img(900)} alt={`${d.name}, ${d.state}`} loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-pine-950/75 via-transparent to-transparent" />
-                <span className="frost absolute left-4 top-4 rounded-full px-3 py-1 text-[11.5px] text-white">{d.tag}</span>
-                <span className="absolute right-4 top-4 font-heading text-[13px] font-light text-white/70">{String(i + 1).padStart(2, '0')}</span>
+                <span className="frost absolute left-4 top-4 rounded-full px-3 py-1 text-[12px] font-normal text-white">{d.tag}</span>
+                <span className="absolute right-4 top-4 font-heading text-[13px] font-light tabular-nums text-white/80">{String(i + 1).padStart(2, '0')}</span>
+                {d.credit && (
+                  <span className="absolute right-4 top-10 max-w-[60%] truncate text-right text-[9.5px] text-white/60">{d.credit.text}</span>
+                )}
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 rounded-[22px] bg-white p-4">
                   <div className="min-w-0">
-                    <div className="font-heading text-[20px] font-normal leading-tight tracking-[-0.025em] text-pine-900">{d.name}</div>
-                    <div className="mt-0.5 flex items-center gap-1 text-[12px] text-pine-500"><MapPin size={11} /> {d.state}</div>
-                    <p className="mt-2 line-clamp-2 text-[12.5px] leading-snug text-pine-600">{d.line}</p>
+                    <div className="font-heading text-[25px] font-medium leading-[1.05] tracking-[-0.045em] text-pine-950">{d.name}</div>
+                    <div className="mt-1 flex items-center gap-1 text-[12.5px] font-light text-pine-500"><MapPin size={12} strokeWidth={1.5} /> {d.state}</div>
+                    <p className="mt-2.5 line-clamp-2 text-[14px] font-light leading-[1.55] tracking-[-0.01em] text-pine-700">{d.line}</p>
                   </div>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-zest-400 text-pine-900 transition-transform duration-300 group-hover:-rotate-45">
                     <ArrowRight size={16} strokeWidth={1.75} />
@@ -483,7 +490,7 @@ const VoiceSection = ({ onStart }) => (
           <Reveal><H2 light>Talk the way you talk to a friend.</H2></Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-[460px] text-[15.5px] leading-[1.7] text-white/65">
-              Switch languages mid-sentence, change your mind, cut her off. Nura answers out loud and keeps your
+              Switch languages mid-sentence, change your mind, cut her off. Safar answers out loud and keeps your
               budget, group size and dates in mind the whole way.
             </p>
           </Reveal>
@@ -495,7 +502,7 @@ const VoiceSection = ({ onStart }) => (
             </div>
           </Reveal>
           <Reveal delay={0.2}>
-            <ZestButton onClick={onStart} className="mt-9">Talk to Nura</ZestButton>
+            <ZestButton onClick={onStart} className="mt-9">Talk to Safar</ZestButton>
           </Reveal>
         </div>
 
@@ -619,7 +626,7 @@ const ImageTile = ({ img, alt, icon: Icon, title, body, tall = false }) => (
 
 /* ─── How it works ────────────────────────────────────────────────────────── */
 const STEPS = [
-  { n: '01', icon: MessageSquare, title: 'Tell Nura the idea', body: '“Weekend from Bangalore under ₹10k” is enough. She asks the follow-ups that matter.' },
+  { n: '01', icon: MessageSquare, title: 'Tell Safar the idea', body: '“Weekend from Bangalore under ₹10k” is enough. She asks the follow-ups that matter.' },
   { n: '02', icon: ScanEye, title: 'Look before you leap', body: 'Walk around the place in 360° while she explains the season, food and hidden spots.' },
   { n: '03', icon: Route, title: 'Leave with a plan', body: 'Cheapest routes, stays for your group, a day-by-day plan as a PDF, links that work.' },
 ];
@@ -718,11 +725,11 @@ const Footer = () => (
       </div>
 
       <div aria-hidden="true" className="mt-16 select-none overflow-hidden font-heading text-[22vw] font-extralight leading-[0.78] tracking-[-0.08em] text-pine-900/[0.07] md:text-[17vw] lg:text-[200px]">
-        NuraTravel
+        Safar
       </div>
 
       <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-pine-900/10 pt-6 text-[12px] text-pine-400 md:flex-row">
-        <span>© {new Date().getFullYear()} NuraTravel</span>
+        <span>© {new Date().getFullYear()} Safar</span>
         <span>Photos via Unsplash · Map data © OpenStreetMap contributors · Place data Wikipedia & Wikidata</span>
       </div>
     </div>

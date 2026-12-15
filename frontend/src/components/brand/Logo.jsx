@@ -2,7 +2,7 @@ import React, { useId } from 'react';
 import { cn } from '../../utils/cn';
 
 /**
- * NuraTravel mark — a compass rose whose north point blooms into a lotus petal.
+ * Safar mark — a compass rose whose north point blooms into a lotus petal.
  */
 export const LogoMark = ({ size = 36, className }) => {
   const id = useId().replace(/:/g, '');
@@ -32,7 +32,7 @@ export const Logo = ({ dark = false, size = 36, className, showTagline = false }
     <LogoMark size={size} className="shrink-0" />
     <div className="leading-none">
       <div className={cn('font-heading text-[17px] font-medium tracking-[-0.02em]', dark ? 'text-white' : 'text-lagoon-900')}>
-        Nura<span className={dark ? 'text-brass-300' : 'text-clay-500'}>Travel</span>
+        Safar<span className={dark ? 'text-brass-300' : 'text-clay-500'}>.</span>
       </div>
       {showTagline && (
         <div className={cn('mt-1 text-[10px] font-semibold uppercase tracking-[0.24em]', dark ? 'text-white/50' : 'text-ink-400')}>

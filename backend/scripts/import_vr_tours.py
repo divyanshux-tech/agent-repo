@@ -29,7 +29,7 @@ DEFAULT_SOURCE = "https://raw.githubusercontent.com/garvbahl37-gif/SafarX/main/s
 DEFAULT_GEMS = "https://raw.githubusercontent.com/garvbahl37-gif/SafarX/main/src/data/hiddengems.json"
 OUT = Path(__file__).resolve().parents[1] / "data" / "vr_tours.json"
 GEMS_OUT = Path(__file__).resolve().parents[1] / "data" / "hidden_gems.json"
-UA = {"User-Agent": "NuraTravel-TourImport/1.0 (+https://github.com/divyanshux-tech/agent-repo)"}
+UA = {"User-Agent": "Safar-TourImport/1.0 (+https://github.com/divyanshux-tech/agent-repo)"}
 
 
 def read_source(src: str) -> list:

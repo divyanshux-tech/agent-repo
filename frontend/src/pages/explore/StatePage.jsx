@@ -55,7 +55,7 @@ export default function StatePage() {
           <div className="mt-4"><MonthStrip months={state.bestMonths || []} /></div>
           <p className="mt-3 text-[13.5px] text-pine-600">{(state.bestMonths || []).map((m) => MONTHS[m - 1]).join(', ')}</p>
           <Link to={linkTo.plan(`Plan a trip across ${state.name}`)} className="btn-zest mt-5 w-full justify-center py-3 text-[15px] font-medium">
-            <MessageSquare size={16} /> Plan {state.name} with Nura
+            <MessageSquare size={16} /> Plan {state.name} with Safar
           </Link>
         </aside>
       </div>

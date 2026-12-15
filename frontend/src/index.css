@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -52,7 +52,7 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   NuraTravel — "Midnight Monsoon" design system
+   Safar — "Midnight Monsoon" design system
    ink (night sky) · sand (sandstone) · saffron → marigold → rani · peacock
    ════════════════════════════════════════════════════════════════════════ */
 
@@ -67,15 +67,16 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 15px;
-    letter-spacing: -0.006em;
+    letter-spacing: -0.012em;
+    text-rendering: optimizeLegibility;
     color: #0A1029;
     background-color: #FBF6EE;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    font-feature-settings: 'cv11', 'ss03';
+    font-feature-settings: 'kern', 'liga';
   }
 
   ::selection {
@@ -250,14 +251,14 @@
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
 }
-.pnlm-container { background: transparent !important; font-family: 'Inter', system-ui, sans-serif !important; }
+.pnlm-container { background: transparent !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
 .pnlm-load-box, .pnlm-about-msg, .pnlm-ui .pnlm-orientation-button { display: none !important; }
-.pnlm-hotspot-base.nura-hotspot {
+.pnlm-hotspot-base.safar-hotspot {
   width: 14px; height: 14px; border-radius: 999px;
-  background: #EBC05F; box-shadow: 0 0 0 6px rgba(235, 192, 95, 0.22), 0 0 24px rgba(235, 192, 95, 0.5);
+  background: #D7EE4E; box-shadow: 0 0 0 6px rgba(215, 238, 78, 0.22), 0 0 24px rgba(215, 238, 78, 0.5);
   cursor: pointer; transition: box-shadow 300ms ease;
 }
-.pnlm-hotspot-base.nura-hotspot:hover { box-shadow: 0 0 0 10px rgba(235, 192, 95, 0.28), 0 0 30px rgba(235, 192, 95, 0.7); }
+.pnlm-hotspot-base.safar-hotspot:hover { box-shadow: 0 0 0 10px rgba(215, 238, 78, 0.28), 0 0 30px rgba(215, 238, 78, 0.7); }
 .pnlm-tooltip span {
   background: rgba(7, 17, 14, 0.85) !important; color: #fff !important; border-radius: 10px !important;
   font-size: 12px !important; padding: 6px 10px !important; backdrop-filter: blur(12px);

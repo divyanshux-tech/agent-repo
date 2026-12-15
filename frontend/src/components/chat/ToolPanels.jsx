@@ -273,7 +273,7 @@ function ToursPanel({ ask, openVoice }) {
     submit: () => ask(`Show me ${place} in 360°`),
     extra: place ? (
       <button type="button" onClick={() => openVoice(place)} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border border-brass-400/30 py-3 text-[13px] text-brass-300 hover:bg-brass-400/10">
-        <Mic className="h-4 w-4" /> Tour it live with Nura's voice
+        <Mic className="h-4 w-4" /> Tour it live with Safar's voice
       </button>
     ) : null,
     body: (
@@ -300,7 +300,7 @@ function ToursPanel({ ask, openVoice }) {
             </button>
           ))}
           {!exact && matches.length === 0 && (
-            <div className="px-2.5 py-2 text-[12px] text-white/40">Not in the list — Nura will still look it up.</div>
+            <div className="px-2.5 py-2 text-[12px] text-white/40">Not in the list — Safar will still look it up.</div>
           )}
         </div>
       </>
