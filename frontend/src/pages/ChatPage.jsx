@@ -3,13 +3,16 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   MessageSquarePlus, ArrowLeft, Mic, Send, Square, Check, Loader2, AlertCircle, History, Menu, X,
-  Compass, Plane, BedDouble, Sparkles, Lock,
+  Compass, Plane, BedDouble, Sparkles, Lock, Trash2, LogIn, LogOut, MessageSquare,
 } from 'lucide-react';
 import { Logo } from '../components/brand/Logo';
 import { ResultCard, expandResult } from '../components/results/ResultCards';
 import { PANELS, ToolPanel } from '../components/chat/ToolPanels';
 import Immersive360 from '../components/panorama/Immersive360';
-import { streamChat } from '../lib/api';
+import { deleteThread, getThread, listThreads, streamChat } from '../lib/api';
+import { LoginRequiredError, newThreadId } from '../lib/identity';
+import { useSmartAuth } from '../components/auth/AuthProvider';
+import { LoginGate } from '../components/auth/LoginGate';
 import { commandView, registerHandler } from '../lib/viewControl';
 import SosSheet from '../components/safety/SosSheet';
 import { downloadItineraryPdf, loadPlan, savePlan } from '../components/results/ItineraryPlan';
@@ -17,7 +20,26 @@ import { openDocumentCommand } from '../lib/vault';
 import { cn } from '../utils/cn';
 
 const STORE_KEY = 'nura.chat.v2';
+const THREAD_KEY = 'nura.chat.thread';
+const MAX_SENT = 40; // turns of context sent with each question
 const ease = [0.22, 1, 0.36, 1];
+
+const storedThread = () => {
+  try {
+    const t = sessionStorage.getItem(THREAD_KEY);
+    if (t && /^[0-9a-f-]{36}$/i.test(t)) return t;
+  } catch { /* private mode */ }
+  return newThreadId();
+};
+
+const when = (iso) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const days = Math.floor((Date.now() - d.getTime()) / 864e5);
+  if (days < 1) return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  if (days < 7) return d.toLocaleDateString([], { weekday: 'short' });
+  return d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+};
 
 const SUGGESTIONS = [
   { tag: 'Plan', icon: Compass, text: 'Plan 5 days in Kerala under ₹30k' },
@@ -147,6 +169,12 @@ export default function ChatPage() {
   const [sos, setSos] = useState(false);
   const [sosReason, setSosReason] = useState('');
   const [plan, setPlan] = useState(loadPlan);
+  const [threadId, setThreadId] = useState(storedThread);
+  const [threads, setThreads] = useState([]);
+  const [account, setAccount] = useState({ signedIn: false, free: null, limits: null });
+  const [gate, setGate] = useState(null);
+  const [opening, setOpening] = useState(null);
+  const { configured, signedIn, user, signOut } = useSmartAuth();
   // the agent can press Download PDF for the latest plan
   useEffect(() => (plan ? registerHandler('export_itinerary_pdf', () => downloadItineraryPdf(plan)) : undefined), [plan]);
   const abortRef = useRef(null);
@@ -155,8 +183,25 @@ export default function ChatPage() {
 
   useEffect(() => {
     const clean = messages.filter((m) => !m.pending).map(({ fresh, ...m }) => m); // eslint-disable-line no-unused-vars
-    sessionStorage.setItem(STORE_KEY, JSON.stringify(clean.slice(-40)));
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(clean.slice(-40))); } catch { /* too big / private mode */ }
   }, [messages]);
+
+  useEffect(() => { try { sessionStorage.setItem(THREAD_KEY, threadId); } catch { /* private mode */ } }, [threadId]);
+
+  // saved chats and voice sessions of whoever is here (account, or this device as a guest)
+  const refreshThreads = useCallback(() => {
+    listThreads()
+      .then((r) => {
+        setThreads(r.threads || []);
+        setAccount({ signedIn: r.signed_in, free: r.free, limits: r.limits });
+      })
+      .catch(() => { /* backend down: the list just stays as it was */ });
+  }, []);
+  // again after sign-in / sign-out (a short wait lets the guest chats move into the account first)
+  useEffect(() => {
+    const t = setTimeout(refreshThreads, signedIn ? 900 : 0);
+    return () => clearTimeout(t);
+  }, [signedIn, refreshThreads]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -175,15 +220,19 @@ export default function ChatPage() {
     setInput('');
     setDrawer(false);
     if (window.innerWidth < 1280) setPanel(null);
-    const history = [...messages.filter((m) => m.content), { role: 'user', content }]
-      .map((m) => ({ role: m.role, content: m.content }));
+    const history = [...messages.filter((m) => m.content && !m.error), { role: 'user', content }]
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }))
+      .slice(-MAX_SENT);
     setMessages((ms) => [...ms, { role: 'user', content }, { role: 'assistant', content: '', steps: [], results: [], pending: true, fresh: true }]);
     setBusy(true);
     const ctrl = new AbortController();
     abortRef.current = ctrl;
+    let gated = false;
     try {
       await streamChat(history, (e) => {
-        if (e.type === 'tool_step') {
+        if (e.type === 'thread') {
+          setAccount((a) => ({ ...a, signedIn: e.signed_in, free: e.free }));
+        } else if (e.type === 'tool_step') {
           patchLast((m) => {
             const steps = [...(m.steps || [])];
             const i = steps.findIndex((s) => s.tool === e.tool);
@@ -219,22 +268,35 @@ export default function ChatPage() {
         } else if (e.type === 'message' || e.type === 'error') {
           patchLast((m) => ({ ...m, content: e.content, error: e.type === 'error' }));
         }
-      }, ctrl.signal);
+      }, ctrl.signal, threadId);
     } catch (err) {
-      if (err.name !== 'AbortError') {
+      if (err instanceof LoginRequiredError) {
+        // free chats used up: take the question back out and ask them to log in
+        gated = true;
+        setMessages((ms) => ms.slice(0, -2));
+        setInput(content);
+        setGate({ message: err.message });
+      } else if (err.name !== 'AbortError') {
         patchLast((m) => ({ ...m, content: "I couldn't reach the server just now. Is the backend running?", error: true }));
       }
     } finally {
-      patchLast((m) => ({ ...m, pending: false, content: m.content || (ctrl.signal.aborted ? 'Stopped.' : m.content) }));
+      if (!gated) patchLast((m) => ({ ...m, pending: false, content: m.content || (ctrl.signal.aborted ? 'Stopped.' : m.content) }));
       setBusy(false);
       abortRef.current = null;
+      refreshThreads();
     }
-  }, [input, busy, messages]);
+  }, [input, busy, messages, threadId, refreshThreads]);
 
   // A question typed on the homepage arrives as /chat?q=… — ask it once.
   const [params, setParams] = useSearchParams();
   const asked = useRef(false);
   useEffect(() => {
+    // /chat?history=1 (from the voice page): open the history list on small screens
+    if (params.get('history')) {
+      setParams({}, { replace: true });
+      if (window.innerWidth < 1024) setDrawer(true);
+      return;
+    }
     const q = params.get('q');
     if (!q || asked.current) return;
     asked.current = true;
@@ -242,10 +304,47 @@ export default function ChatPage() {
     send(q);
   }, [params, setParams, send]);
 
-  const stop =() => abortRef.current?.abort();
-  const reset = () => { stop(); setMessages([]); setPanel(null); setDrawer(false); inputRef.current?.focus(); };
+  const stop = () => abortRef.current?.abort();
+  const reset = () => {
+    stop(); setMessages([]); setPanel(null); setDrawer(false);
+    setThreadId(newThreadId());
+    inputRef.current?.focus();
+  };
   const openVoice = (place) => navigate(place ? `/voice?place=${encodeURIComponent(place)}` : '/voice');
   const prompts = messages.filter((m) => m.role === 'user');
+
+  // reopen a saved conversation; a voice session opens as a transcript, and a new question starts a chat
+  const openThread = async (t) => {
+    if (busy || opening) return;
+    setOpening(t.id);
+    try {
+      const { thread, messages: saved } = await getThread(t.id);
+      setMessages(saved.map((m) => ({
+        role: m.role,
+        content: m.content || '',
+        results: (m.results || []).filter((r) => r?.ui_event).flatMap((r) => expandResult(r)),
+        voice: thread.kind === 'voice',
+      })));
+      setThreadId(thread.kind === 'chat' ? thread.id : newThreadId());
+      setPanel(null);
+      setDrawer(false);
+    } catch {
+      refreshThreads(); // gone (deleted elsewhere)
+    } finally {
+      setOpening(null);
+    }
+  };
+
+  const removeThread = async (t, e) => {
+    e.stopPropagation();
+    if (!window.confirm(`Delete “${t.title || 'this conversation'}”?`)) return;
+    setThreads((ts) => ts.filter((x) => x.id !== t.id));
+    if (t.id === threadId) reset();
+    try { await deleteThread(t.id); } catch { refreshThreads(); }
+  };
+
+  const freeChats = account.free?.chat;
+  const freeVoice = account.free?.voice;
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -277,14 +376,67 @@ export default function ChatPage() {
           <ArrowLeft className="h-4 w-4" /> Back home
         </Link>
       </nav>
-      <div className="mt-6 min-h-0 flex-1 overflow-y-auto px-6">
-        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.24em] text-white/35"><History className="h-3 w-3" /> This session</div>
-        {prompts.length === 0 && <p className="mt-3 text-[12.5px] text-white/35">Your prompts will collect here.</p>}
+      <div className="mt-6 min-h-0 flex-1 overflow-y-auto px-3">
+        <div className="flex items-center gap-2 px-3 text-[10px] font-medium uppercase tracking-[0.24em] text-white/35"><History className="h-3 w-3" /> History</div>
+        {threads.length === 0 && (
+          <p className="mt-3 px-3 text-[12.5px] leading-relaxed text-white/35">
+            Your chats and voice sessions are saved here{account.signedIn ? '' : ' (on this device until you log in)'}.
+          </p>
+        )}
         <ul className="mt-2 space-y-0.5">
-          {prompts.slice(-12).reverse().map((m, i) => (
-            <li key={i} className="truncate py-1.5 text-[12.5px] text-white/50">{m.content}</li>
+          {threads.map((t) => (
+            <li key={t.id}>
+              <div role="button" tabIndex={0} onClick={() => openThread(t)}
+                onKeyDown={(e) => { if (e.key === 'Enter') openThread(t); }}
+                className={cn('group flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left transition-colors hover:bg-white/[0.04]',
+                  t.id === threadId && 'bg-white/[0.06]')}>
+                {opening === t.id
+                  ? <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-white/40" />
+                  : t.kind === 'voice'
+                    ? <Mic className="h-3.5 w-3.5 shrink-0 text-peacock-400/80" />
+                    : <MessageSquare className="h-3.5 w-3.5 shrink-0 text-brass-400/80" />}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[12.5px] text-white/75">{t.title || (t.kind === 'voice' ? 'Voice session' : 'New chat')}</span>
+                  <span className="block truncate text-[10.5px] text-white/30">{when(t.updated_at)}{t.last_message ? ` · ${t.last_message}` : ''}</span>
+                </span>
+                <button onClick={(e) => removeThread(t, e)} aria-label="Delete conversation"
+                  className="grid h-6 w-6 shrink-0 place-items-center rounded-md text-white/30 opacity-0 transition-opacity hover:bg-white/[0.06] hover:text-rani-400 focus:opacity-100 group-hover:opacity-100">
+                  <Trash2 className="h-3 w-3" />
+                </button>
+              </div>
+            </li>
           ))}
         </ul>
+      </div>
+      {/* account: who's here, or how many free tries are left */}
+      <div className="border-t border-white/[0.06] px-5 py-3.5">
+        {signedIn && user ? (
+          <div className="flex items-center gap-2.5">
+            {user.imageUrl
+              ? <img src={user.imageUrl} alt="" className="h-7 w-7 rounded-full object-cover" />
+              : <span className="grid h-7 w-7 place-items-center rounded-full bg-brass-400 text-[11px] font-semibold text-forest-950">{(user.firstName || '?')[0].toUpperCase()}</span>}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[12.5px] text-white/80">{user.firstName}</span>
+              <span className="block truncate text-[10.5px] text-white/35">{user.email}</span>
+            </span>
+            <button onClick={() => { signOut(); setMessages([]); setThreadId(newThreadId()); }} aria-label="Log out" title="Log out"
+              className="grid h-7 w-7 place-items-center rounded-full text-white/40 hover:bg-white/[0.05] hover:text-white">
+              <LogOut className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        ) : configured ? (
+          <div>
+            {freeChats != null && (
+              <p className="mb-2 text-[11px] leading-snug text-white/40">
+                Free: {freeChats} chat{freeChats === 1 ? '' : 's'} · {freeVoice ?? 0} voice session{freeVoice === 1 ? '' : 's'} left
+              </p>
+            )}
+            <Link to="/auth?mode=login&next=%2Fchat"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-brass-400 py-2 text-[12.5px] font-medium text-forest-950 transition-colors hover:bg-brass-300">
+              <LogIn className="h-3.5 w-3.5" /> Log in to save everything
+            </Link>
+          </div>
+        ) : null}
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-5 py-3.5">
         <span className="text-[10px] uppercase tracking-[0.24em] text-white/25">Incredible India</span>
@@ -382,6 +534,7 @@ export default function ChatPage() {
       </div>
 
       <SosSheet open={sos} onClose={() => setSos(false)} reason={sosReason} />
+      <LoginGate open={!!gate} kind="chat" message={gate?.message} onClose={() => setGate(null)} />
       {/* mobile drawer */}
       <AnimatePresence>
         {drawer && (

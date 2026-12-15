@@ -1,0 +1,57 @@
+# Render blueprint for the FastAPI backend (Render dashboard → New → Blueprint → pick this repo).
+# The React frontend deploys separately on Vercel (root directory: frontend).
+# Secrets are marked `sync: false`: Render asks for their values once, and they never live in git.
+services:
+  - type: web
+    name: nura-backend
+    runtime: python
+    rootDir: backend
+    plan: free            # sleeps after ~15 min idle (first request then takes ~1 min); "starter" stays awake
+    region: singapore     # closest Render region to India
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /health
+    autoDeploy: true      # redeploys on every push to main
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # comma-separated, no spaces: your Vercel URL(s) and local dev
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Clerk publishable key (public; same as VITE_CLERK_PUBLISHABLE_KEY on Vercel)
+      - key: CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: FREE_CHAT_SESSIONS
+        value: "2"
+      - key: FREE_VOICE_SESSIONS
+        value: "2"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RAPIDAPI_KEY
+        sync: false
+      - key: AVIATIONSTACK_API_KEY
+        sync: false
+      - key: GEOAPIFY_KEY
+        sync: false
+      - key: OPENTRIPMAP_API_KEY
+        sync: false
+      - key: MAPILLARY_TOKEN
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: RAZORPAY_API_KEY
+        sync: false
+      - key: RAZORPAY_API_SECRET
+        sync: false

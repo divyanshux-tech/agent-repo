@@ -3,8 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Keyboard, Mic, MicOff, PhoneOff, MessageSquare, Send, X, Orbit, Compass, Search, Sparkles,
-  CalendarDays, Languages, Siren, BookOpen, Footprints, Lock, ListChecks,
+  CalendarDays, Languages, Siren, BookOpen, Footprints, Lock, ListChecks, History, LogIn,
 } from 'lucide-react';
+import { newThreadId } from '../lib/identity';
+import { useSmartAuth } from '../components/auth/AuthProvider';
+import { LoginGate } from '../components/auth/LoginGate';
 import { openDocumentCommand } from '../lib/vault';
 import { PLACE_GROUPS, searchPlaces } from '../lib/places';
 import DotOrb from '../components/voice/DotOrb';
@@ -216,6 +219,9 @@ export default function VoicePage() {
   const [sos, setSos] = useState(false);
   const [sosReason, setSosReason] = useState('');
   const [interpOpen, setInterpOpen] = useState(false);
+  const [gate, setGate] = useState(null);      // free voice tries used up: { message }
+  const [freeLeft, setFreeLeft] = useState(null); // guests: sessions left after this one
+  const { configured, signedIn, user } = useSmartAuth();
 
   useEffect(() => { localStorage.setItem('nura.lang', lang); }, [lang]);
   useEffect(() => { localStorage.setItem('nura.voice', voice); }, [voice]);
@@ -284,10 +290,12 @@ export default function VoicePage() {
             setUserLine(text);
             clientRef.current.sendText(text);
           } else if (!interpretTo) {
-            clientRef.current.sendText(GREETING_CUE);
+            clientRef.current.sendText(GREETING_CUE, { cue: true });
           }
         }
       },
+      onSession: (s) => setFreeLeft(s.signed_in ? null : s.free?.voice ?? null),
+      onLoginRequired: (message) => { pendingText.current = null; setGate({ message }); },
       onReady: () => { if (lastLook.current) clientRef.current?.sendViewContext(lastLook.current); },
       onUserText: (t) => {
         if (lastRole.current !== 'user') { setUserLine(''); freshTurn.current = true; }
@@ -303,7 +311,7 @@ export default function VoicePage() {
       onToolResult: showResult,
       onError: (m) => setError(m),
       onLevel: (l) => { levelRef.current = l; },
-    }, { lang, voice, interpret: interpretTo || undefined });
+    }, { lang, voice, interpret: interpretTo || undefined, thread: newThreadId() }); // each call is its own history entry
     clientRef.current = client;
     await client.start();
   }, [lang, voice, interpret, showResult]);
@@ -418,8 +426,22 @@ export default function VoicePage() {
             <Siren className="h-3.5 w-3.5" /> SOS
           </button>
           <Link to="/chat" className={pill}><MessageSquare className="h-3.5 w-3.5" /> Chat</Link>
+          <Link to="/chat?history=1" className={pill} title="Your saved chat and voice sessions"><History className="h-3.5 w-3.5" /> History</Link>
+          {configured && (signedIn ? (
+            <span className={cn(pill, 'max-w-[160px] cursor-default')} title={user?.email}>
+              {user?.imageUrl
+                ? <img src={user.imageUrl} alt="" className="h-4 w-4 rounded-full object-cover" />
+                : <span className="grid h-4 w-4 place-items-center rounded-full bg-brass-400 text-[9px] font-semibold text-forest-950">{(user?.firstName || '?')[0].toUpperCase()}</span>}
+              <span className="truncate">{user?.firstName}</span>
+            </span>
+          ) : (
+            <Link to="/auth?mode=login&next=%2Fvoice" className={cn(pill, 'border-brass-400/30 text-brass-200')}>
+              <LogIn className="h-3.5 w-3.5" /> Log in{freeLeft != null && ` · ${freeLeft} free left`}
+            </Link>
+          ))}
         </div>
       </header>
+      <LoginGate open={!!gate} kind="voice" message={gate?.message} onClose={() => setGate(null)} />
 
       <PlaceBrowser open={browse} onClose={() => setBrowse(false)} onPick={pickPlace} />
       <PlanForm open={planForm} onClose={() => setPlanForm(false)} defaultPlace={scene?.name}

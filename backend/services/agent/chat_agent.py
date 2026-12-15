@@ -148,7 +148,8 @@ async def _generate(client, contents, config):
     return None
 
 
-async def run_chat(messages: List[Dict[str, str]]) -> AsyncIterator[dict]:
+async def run_chat(messages: List[Dict[str, str]], memory: str = "") -> AsyncIterator[dict]:
+    """memory: a note about the user's earlier conversations (services.history.recall), or ''."""
     from google.genai import types
 
     contents = _history(messages)
@@ -157,7 +158,7 @@ async def run_chat(messages: List[Dict[str, str]]) -> AsyncIterator[dict]:
         return
 
     config = types.GenerateContentConfig(
-        system_instruction=chat_system_prompt(),
+        system_instruction=chat_system_prompt() + (memory or ""),
         tools=[types.Tool(function_declarations=registry.declarations())],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         temperature=0.8,

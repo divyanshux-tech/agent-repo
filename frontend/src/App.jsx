@@ -10,18 +10,19 @@ import { SmartAuthProvider } from './components/auth/AuthProvider';
 
 function App() {
   return (
-    <SmartAuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <SmartAuthProvider>
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/auth" element={<AuthPage />} />
+          {/* "/auth/*": Clerk's sign-in steps (verify email, factor two) live under it */}
+          <Route path="/auth/*" element={<AuthPage />} />
           <Route path="/chat" element={<ChatPage />} />
           <Route path="/voice" element={<VoicePage />} />
           <Route path="/itinerary" element={<ItineraryPage />} />
           <Route path="/vault" element={<VaultPage />} />
         </Routes>
-      </BrowserRouter>
-    </SmartAuthProvider>
+      </SmartAuthProvider>
+    </BrowserRouter>
   );
 }
 

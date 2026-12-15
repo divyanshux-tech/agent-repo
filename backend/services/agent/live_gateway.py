@@ -4,8 +4,10 @@ Full-duplex Gemini Live proxy.
 Browser ⇄ this server ⇄ Gemini Live. The API key never reaches the browser.
 
 Browser → server (JSON text frames)
+  {"type": "hello", "token", "device", "thread"}  first frame: who is calling (Clerk token or guest
+                                             device id) and the voice thread to save into; see routers/agent.py
   {"type": "audio", "data": <base64 PCM16 mono 16 kHz>}
-  {"type": "text", "text": "..."}            typed message mid-call
+  {"type": "text", "text": "...", "cue"?}    typed message mid-call (cue: hidden prompt, not saved)
   {"type": "view_result", "id", "result"}    the viewer's answer to a view_command
   {"type": "view_context", "image_url", "label", "lat", "lon", "heading"}
                                              the picture now on screen; the server fetches it
@@ -13,6 +15,8 @@ Browser → server (JSON text frames)
   {"type": "stop"}
 
 Server → browser
+  {"type": "login_required", "message"}      free voice sessions used up; the socket then closes (4401)
+  {"type": "session", "thread", "signed_in", "free"}  accepted: the thread id and what a guest has left
   {"type": "ready"}
   {"type": "audio", "data": <base64 PCM16 mono 24 kHz>}
   {"type": "user_text", "text"}               live transcript of the user
@@ -60,12 +64,12 @@ SESSION_LIMIT_S = int(os.environ.get("LIVE_SESSION_LIMIT_S", "600"))
 MAX_AUDIO_FRAME = 64 * 1024
 
 
-def _config(language: str = "auto", voice: str | None = None, interpret_to: str | None = None):
+def _config(language: str = "auto", voice: str | None = None, interpret_to: str | None = None, memory: str = ""):
     from google.genai import types
     voice = voice if voice in VOICES else VOICE_NAME
     return types.LiveConnectConfig(
         response_modalities=["AUDIO"],
-        system_instruction=voice_system_prompt(language, interpret_to),
+        system_instruction=voice_system_prompt(language, interpret_to) + ("" if interpret_to else (memory or "")),
         speech_config=types.SpeechConfig(
             voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice))
         ),
@@ -257,7 +261,7 @@ async def _run_tools(ws: WebSocket, session, calls, browser: BrowserLink) -> Non
     await session.send_tool_response(function_responses=list(responses))
 
 
-async def _upstream(ws: WebSocket, session, browser: BrowserLink) -> None:
+async def _upstream(ws: WebSocket, session, browser: BrowserLink, recorder=None) -> None:
     from google.genai import types
     eyes = ViewEyes(session)
     while True:
@@ -272,7 +276,10 @@ async def _upstream(ws: WebSocket, session, browser: BrowserLink) -> None:
             if len(chunk) <= MAX_AUDIO_FRAME:
                 await session.send_realtime_input(audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000"))
         elif kind == "text" and (msg.get("text") or "").strip():
-            await session.send_realtime_input(text=msg["text"].strip()[:2000])
+            text = msg["text"].strip()[:2000]
+            if recorder and not msg.get("cue"):  # the page's hidden greeting cue isn't the user talking
+                recorder.typed(text)
+            await session.send_realtime_input(text=text)
         elif kind == "view_result":
             browser.answer(msg.get("id"), msg.get("result"))
         elif kind == "view_context":
@@ -281,7 +288,7 @@ async def _upstream(ws: WebSocket, session, browser: BrowserLink) -> None:
             return
 
 
-async def _downstream(ws: WebSocket, session, browser: BrowserLink) -> None:
+async def _downstream(ws: WebSocket, session, browser: BrowserLink, recorder=None) -> None:
     tool_tasks: set[asyncio.Task] = set()
     while True:
         async for msg in session.receive():
@@ -290,16 +297,27 @@ async def _downstream(ws: WebSocket, session, browser: BrowserLink) -> None:
                 if sc.interrupted:
                     await _send(ws, {"type": "interrupted"})
                 if sc.input_transcription and sc.input_transcription.text:
+                    if recorder:
+                        recorder.heard(sc.input_transcription.text)
                     await _send(ws, {"type": "user_text", "text": sc.input_transcription.text})
                 if sc.output_transcription and sc.output_transcription.text:
+                    if recorder:
+                        recorder.said(sc.output_transcription.text)
                     await _send(ws, {"type": "agent_text", "text": sc.output_transcription.text})
                 if sc.model_turn:
                     for part in sc.model_turn.parts or []:
                         if part.inline_data and part.inline_data.data:
                             await _send(ws, {"type": "audio", "data": base64.b64encode(part.inline_data.data).decode()})
                 if sc.turn_complete:
+                    if recorder:
+                        saving = asyncio.create_task(recorder.flush())
+                        tool_tasks.add(saving)
+                        saving.add_done_callback(tool_tasks.discard)
                     await _send(ws, {"type": "turn_complete"})
             if msg.tool_call and msg.tool_call.function_calls:
+                if recorder:
+                    for fc in msg.tool_call.function_calls:
+                        recorder.tool(fc.name)
                 task = asyncio.create_task(_run_tools(ws, session, msg.tool_call.function_calls, browser))
                 tool_tasks.add(task)
                 task.add_done_callback(tool_tasks.discard)
@@ -309,17 +327,18 @@ async def _downstream(ws: WebSocket, session, browser: BrowserLink) -> None:
 
 
 async def run_live_session(ws: WebSocket, language: str = "auto", voice: str | None = None,
-                           interpret_to: str | None = None) -> None:
+                           interpret_to: str | None = None, memory: str = "", recorder=None) -> None:
+    """memory: note about the user's earlier conversations; recorder: saves the transcript (services.history)."""
     client = _get_client()
     last_error = None
     for model in LIVE_MODELS:
         try:
-            async with client.aio.live.connect(model=model, config=_config(language, voice, interpret_to)) as session:
+            async with client.aio.live.connect(model=model, config=_config(language, voice, interpret_to, memory)) as session:
                 logger.info("live session started on %s", model)
                 await _send(ws, {"type": "ready", "model": model})
                 browser = BrowserLink(ws)
-                up = asyncio.create_task(_upstream(ws, session, browser))
-                down = asyncio.create_task(_downstream(ws, session, browser))
+                up = asyncio.create_task(_upstream(ws, session, browser, recorder))
+                down = asyncio.create_task(_downstream(ws, session, browser, recorder))
                 done, pending = await asyncio.wait({up, down}, timeout=SESSION_LIMIT_S,
                                                    return_when=asyncio.FIRST_COMPLETED)
                 for t in pending:
@@ -330,6 +349,8 @@ async def run_live_session(ws: WebSocket, language: str = "auto", voice: str | N
                         logger.warning("live session ended with %s: %s", type(exc).__name__, exc)
                 if not done:
                     await _send(ws, {"type": "closed", "reason": "time_limit"})
+                if recorder:  # the last half-finished turn
+                    await recorder.flush()
                 return
         except WebSocketDisconnect:
             return

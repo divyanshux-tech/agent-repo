@@ -86,6 +86,29 @@ export default {
           600: '#BF5530',
         },
         paper: '#FAFAF7',
+        // ── Public pages (home, auth): sage paper, deep pine ink, one zesty lime accent ──
+        meadow: {
+          50:  '#F5F7EF',
+          100: '#E9EDDD',
+          200: '#DCE2CA',
+          300: '#C3CCA8',
+          400: '#9AA77E',
+        },
+        pine: {
+          950: '#0B1610',
+          900: '#112117',
+          800: '#18301F',
+          700: '#22412B',
+          600: '#355A3E',
+          500: '#577459',
+          400: '#86998A',
+        },
+        zest: {
+          300: '#E6F58A',
+          400: '#D7EE4E',
+          500: '#C6E02F',
+          600: '#A9C21B',
+        },
         // Legacy tokens (kept so older class names keep working)
         nura: {
           orange: '#FF8A3D',

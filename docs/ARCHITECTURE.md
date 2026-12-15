@@ -197,9 +197,17 @@ Every adapter in `backend/services/providers/`:
 
 ### 3.7 Security
 
-- Verify the Supabase JWT on every HTTP request and on the WebSocket (`token` query param) — replaces the placeholder in `services/auth.py`.
+- Login is Clerk (email). `services/auth.py` verifies the Clerk session JWT (RS256, keys from the instance JWKS, derived from `CLERK_PUBLISHABLE_KEY`; no secret key needed) on every HTTP request (`Authorization: Bearer`) and on the WebSocket (first frame `{"type":"hello","token","device","thread"}`; never in the URL).
 - WebSocket origin allow-list; per-user and per-IP rate limits on every endpoint that spends quota.
 - Never log raw keys; never send keys to the client.
+
+### 3.8 History, memory and the free trial
+
+- `services/history.py` keeps every chat and voice session as a thread (`agent_threads`, `agent_messages` in Supabase; migration `backend/db/migrations/001_agent_history.sql`). If Supabase is missing or fails, it falls back to memory.
+- Owner = Clerk user id when signed in, else `guest:<device id>` (random id the browser keeps). On sign-in, `POST /threads/claim` moves the device's guest threads into the account.
+- Guests get `FREE_CHAT_SESSIONS` chats and `FREE_VOICE_SESSIONS` voice calls (default 2 + 2, counted on the server per device, and per IP at 3×), `FREE_CHAT_TURNS` turns per chat. After that `/chat` answers 401 `login_required` and the socket sends `login_required` and closes with 4401; the page shows the login prompt.
+- Memory across sessions: for signed-in users, `recall()` adds their recent conversation titles to the agent's instructions for each new chat or call.
+- API: `GET /threads`, `GET|PATCH|DELETE /threads/{id}`, `POST /threads/claim` under `/api/v2/agent`.
 
 ---
 

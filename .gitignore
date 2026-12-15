@@ -11,8 +11,11 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# virtualenv folders only — a bare "lib/" also hid frontend/src/lib (API, voice, vault code)
+/lib/
+/lib64/
+/backend/lib/
+/backend/lib64/
 parts/
 sdist/
 var/
@@ -32,7 +35,6 @@ venv*/
 # Node (Frontend)
 node_modules/
 logs
-*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -47,7 +49,6 @@ coverage
 bower_components
 .lock-wscript
 build/Release
-node_modules/
 jspm_packages/
 typings/
 .npm
@@ -59,84 +60,12 @@ typings/
 .cache
 .next
 out
-dist/
 .nuxt
 .vuepress/dist
 .serverless/
 .fusebox/
 .dynamodb/
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-# Python (Backend)
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-.pytest_cache/
-.coverage
-htmlcov/
-.env
-.venv
-venv/
-venv*/
-*.log
-
-# Node (Frontend)
-node_modules/
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pids
-*.pid
-*.seed
-*.pid.lock
-lib-cov
-coverage
-.nyc_output
-.grunt
-bower_components
-.lock-wscript
-build/Release
-node_modules/
-jspm_packages/
-typings/
-.npm
-.eslintcache
-.stylelintcache
-.node_repl_history
-*.tgz
-.yarn-integrity
-.cache
-.next
-out
-dist/
-.nuxt
-.vuepress/dist
-.serverless/
-.fusebox/
-.dynamodb/
+.vercel
 
 # OS generated files
 .DS_Store
@@ -153,6 +82,6 @@ desktop.ini
 !README.md
 !implementation.md
 !CLAUDE.md
+!docs/*.md
 prompt*.txt
-full_schema*.sql  
- 
+full_schema*.sql

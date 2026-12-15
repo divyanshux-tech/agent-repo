@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,6 +9,42 @@
 .cta-primary:hover { background-color: #0D554F; }
 .cta-clay { background-color: #D9693F; color: #fff; }
 .cta-clay:hover { background-color: #BF5530; }
+
+/* public pages (home, auth): lime pill + round arrow, frosted glass on photos */
+.btn-zest {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background-color: #D7EE4E; color: #0B1610; border-radius: 999px;
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+.btn-zest:hover { background-color: #E6F58A; }
+.btn-ghost-light {
+  display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 999px; color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.55); }
+.arrow-dot {
+  display: grid; place-items: center; border-radius: 999px; background: #fff; color: #0B1610;
+  transition: transform 350ms cubic-bezier(.2, .8, .2, 1);
+}
+.group:hover .arrow-dot { transform: rotate(-45deg); }
+.frost {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.frost-dark {
+  background: rgba(11, 22, 16, 0.38);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+/* giant see-through wordmark across the top of a photo */
+.wordmark-ghost {
+  color: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08));
+  -webkit-background-clip: text; background-clip: text;
+}
 
 /* captions over a live 360°/street view: readable without a box */
 .caption-shadow {
@@ -147,11 +183,11 @@
   .btn-sunrise:hover::after { transform: translateX(120%); }
 
   .field {
-    @apply w-full rounded-xl border border-ink-900/10 bg-white/80 px-3.5 py-3 text-[14px] text-ink-900 placeholder:text-ink-400 shadow-[0_1px_0_rgba(10,16,41,0.03)] transition-all duration-200;
+    @apply w-full rounded-2xl border border-pine-900/10 bg-white/70 px-4 py-3 text-[14px] text-pine-900 placeholder:text-pine-400 transition-all duration-200;
   }
   .field:focus {
-    @apply outline-none border-saffron-500/60 bg-white;
-    box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.14);
+    @apply outline-none border-pine-600/40 bg-white;
+    box-shadow: 0 0 0 4px rgba(215, 238, 78, 0.35);
   }
 
   /* Jaali (Indian lattice) pattern — subtle background texture */
