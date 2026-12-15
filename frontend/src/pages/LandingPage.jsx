@@ -1,5 +1,5 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import { FloatingSOS } from '../components/safety/SosModal';
 import { useSmartAuth } from '../components/auth/AuthProvider';
@@ -8,6 +8,7 @@ import {
   ScanEye, ShieldCheck, MessageSquare, Search, Lock, Landmark, Car, Languages, CalendarDays,
 } from 'lucide-react';
 import { Logo } from '../components/brand/Logo';
+import { MENU_FLAT, PRIMARY, SiteMenu } from '../components/site/SiteMenu';
 import { IMG, DESTINATIONS, CREDITS } from '../components/brand/media';
 import { Reveal } from '../components/fx/Motion';
 
@@ -22,19 +23,7 @@ const EASE = [0.2, 0.8, 0.2, 1];
 const SUGGESTIONS = ['Mujhe Kalpa dekhna hai', '5 days in Kerala under ₹30k', 'Best time to visit Spiti?'];
 
 // each link opens its own page (the homepage sections are previews of them)
-const NAV = [
-  { href: '/plan-trip', label: 'Plan a trip' },
-  { href: '/things-to-do', label: 'Things to do' },
-  { href: '/destinations', label: 'Destinations' },
-  { href: '/hidden-gems', label: 'Hidden gems' },
-  { href: '/safety', label: 'Safety & SOS' },
-  { href: '/safarnama', label: 'Safarnama' },
-  { href: '/360', label: '360° tours', more: true },
-  { href: '/local-insights', label: 'Local insights', more: true },
-  { href: '/checklist', label: 'Trip checklist', more: true },
-  { href: '/voice-agent', label: 'Voice' },
-  { href: '/features', label: 'Features', more: true },
-];
+const NAV = MENU_FLAT.map((m) => ({ href: m.to, label: m.label }));
 
 const Eyebrow = ({ children, light = false }) => (
   <div className={`mb-5 flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.2em] ${light ? 'text-white/70' : 'text-pine-500'}`}>
@@ -106,6 +95,7 @@ const NavBar = ({ onStart }) => {
   const { scrollY } = useScroll();
   const [overHero, setOverHero] = useState(true);
   const [open, setOpen] = useState(false);
+  const closeMenu = useCallback(() => setOpen(false), []);
   useMotionValueEvent(scrollY, 'change', (v) => setOverHero(v < window.innerHeight - 110));
 
   const light = overHero;
@@ -117,7 +107,7 @@ const NavBar = ({ onStart }) => {
         <Link to="/" aria-label="Safar home"><Logo dark={light} size={30} /></Link>
 
         <nav className="hidden items-center gap-5 xl:flex">
-          {NAV.filter((n) => !n.more).map((n) => (
+          {NAV.filter((n) => PRIMARY.includes(n.href)).map((n) => (
             <Link key={n.href} to={n.href}
               className={`text-[13.5px] transition-colors ${light ? 'text-white/85 hover:text-white' : 'text-pine-600 hover:text-pine-900'}`}>
               {n.label}
@@ -133,30 +123,14 @@ const NavBar = ({ onStart }) => {
           <ZestButton onClick={onStart} className="text-[13.5px]">Start planning</ZestButton>
         </div>
 
-        <button onClick={() => setOpen((v) => !v)} aria-label="Menu"
-          className={`grid h-10 w-10 place-items-center rounded-full ${light ? 'text-white' : 'text-pine-900'}`}>
-          {open ? <X size={19} /> : <Menu size={19} />}
+        <button onClick={() => setOpen((v) => !v)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
+          className={`ml-1 flex h-10 items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${
+            open ? 'border-pine-900 bg-pine-900 text-white' : light ? 'border-white/30 text-white hover:bg-white/10' : 'border-pine-900/15 text-pine-900 hover:bg-white'}`}>
+          {open ? <X size={17} /> : <Menu size={17} />}<span className="hidden sm:inline">{open ? 'Close' : 'Menu'}</span>
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-2 flex max-w-[1180px] flex-col gap-1 rounded-[24px] border border-white/80 bg-meadow-50/95 p-3 shadow-card backdrop-blur-xl sm:grid sm:grid-cols-3"
-          >
-            {NAV.map((n) => (
-              <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-[14px] text-pine-700 hover:bg-white">
-                {n.label}
-              </Link>
-            ))}
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <Link to="/auth?mode=login" className="rounded-full border border-pine-900/10 px-3 py-2.5 text-center text-[14px] text-pine-700">Log in</Link>
-              <button onClick={onStart} className="btn-zest justify-center px-3 py-2.5 text-[14px] font-medium">Start</button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <SiteMenu open={open} onClose={closeMenu} top={96} />
     </header>
   );
 };

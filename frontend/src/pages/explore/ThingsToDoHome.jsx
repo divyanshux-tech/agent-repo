@@ -7,7 +7,7 @@ import {
 } from '../../components/explore/ui';
 import {
   DESTINATIONS, ATTRACTIONS, STATES, EXPERIENCES, INTERESTS, REGIONS, MONTHS_LONG, linkTo, currentMonth, inSeason,
-  expDestination, destinationsInState, byInterest, counts, getAttraction,
+  expDestination, destinationsInState, byInterest, counts, getAttraction, photoFor,
 } from '../../data/india';
 
 /* /things-to-do — discover India: search, interests, what's in season, iconic places, every state. */
@@ -30,6 +30,7 @@ export default function ThingsToDoHome() {
   const trending = useMemo(() => pickDaily(seasonal.filter((d) => (d.themes || []).length || d.attractions.length >= 3), 6), [seasonal]);
   const offbeat = useMemo(() => pickDaily(DESTINATIONS.filter((d) => d.offbeat), 12), []);
   const unesco = useMemo(() => ATTRACTIONS.filter((a) => a.unesco), []);
+  const covers = useMemo(interestCovers, []);
   const mustDos = useMemo(() => pickDaily(EXPERIENCES.filter((e) => (e.months || []).includes(month)), 12), [month]);
 
   return (
@@ -38,7 +39,7 @@ export default function ThingsToDoHome() {
 
       <Section title="Find things to do by interest" sub="Whatever you're into, India has a place for it">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {INTERESTS.map((it) => <InterestTile key={it.key} interest={it} />)}
+          {INTERESTS.map((it) => <InterestTile key={it.key} interest={it} cover={covers[it.key]} />)}
         </div>
       </Section>
 
@@ -141,10 +142,25 @@ const QuickLink = ({ name }) => {
 };
 
 /* ── interest tiles ────────────────────────────────────────────────────────── */
-const InterestTile = ({ interest }) => {
+/* One cover per interest, never the same place twice: prefer a place whose *main* interest is this one and
+   that has a baked photo, so "Lakes", "Nature" and "Adventure" don't all show Rishikesh. */
+function interestCovers() {
+  const used = new Set();
+  const out = {};
+  for (const it of INTERESTS) {
+    const { destinations, attractions } = byInterest(it.key);
+    const score = (x) => (x.interests?.[0] === it.key ? 4 : 0) + (photoFor(x, 600) ? 2 : 0) + (x.iconic ? 1 : 0);
+    const pool = [...destinations, ...attractions].filter((x) => !used.has(x.name)).sort((a, b) => score(b) - score(a));
+    const pick = pool[0];
+    if (pick) used.add(pick.name);
+    out[it.key] = pick || null;
+  }
+  return out;
+}
+
+const InterestTile = ({ interest, cover }) => {
   const Icon = interestIcon(interest.key);
   const { destinations, attractions } = byInterest(interest.key);
-  const cover = destinations.find((d) => d.iconic) || destinations[0] || attractions[0];
   return (
     <Link to={linkTo.interest(interest.key)} className="group relative block overflow-hidden rounded-[22px]">
       <Photo item={cover || { name: interest.label, interests: [interest.key] }} width={600} className="aspect-square"

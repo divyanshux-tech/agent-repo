@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Landmark, Flame, MountainSnow, Waves, PawPrint, Droplets, Trees, Tent, UtensilsCrossed, Palette, MapPin,
@@ -10,6 +10,7 @@ import {
 } from '../../data/india';
 import { useWikiPhoto } from '../../data/india/wikiPhotos';
 import { FloatingSOS } from '../safety/SosModal';
+import { MENU_FLAT, PRIMARY, SiteMenu } from '../site/SiteMenu';
 
 /* Things-to-do pages share the public "sage & lime" look: meadow paper, pine ink, zest accents,
    photos in soft 24–28 px frames. Content is static; the only network call is the free Wikipedia
@@ -146,23 +147,13 @@ export const SearchBox = ({ big = false, autoFocus = false, placeholder = 'Searc
 };
 
 /* every public page shares these links (the homepage nav points here too) */
-export const SITE_NAV = [
-  { to: '/plan-trip', label: 'Plan a trip' },
-  { to: '/things-to-do', label: 'Things to do' },
-  { to: '/destinations', label: 'Destinations' },
-  { to: '/hidden-gems', label: 'Hidden gems' },
-  { to: '/safety', label: 'Safety & SOS' },
-  { to: '/safarnama', label: 'Safarnama' },
-  { to: '/360', label: '360° tours' },
-  { to: '/local-insights', label: 'Local insights' },
-  { to: '/checklist', label: 'Trip checklist' },
-  { to: '/voice-agent', label: 'Voice' },
-  { to: '/features', label: 'Features' },
-];
+// the site menu lives in components/site/SiteMenu (grouped, with descriptions); this flat list feeds the footer
+export const SITE_NAV = MENU_FLAT.map(({ to, label }) => ({ to, label }));
 
 export const ExploreHeader = ({ search = true }) => {
   const saved = useSaved();
   const [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => setMenu(false), []);
   const { pathname } = useLocation();
   const isOn = (to) => pathname === to || pathname.startsWith(`${to}/`);
   return (
@@ -171,9 +162,9 @@ export const ExploreHeader = ({ search = true }) => {
         <Link to="/" aria-label="Safar home" className="shrink-0"><Logo size={30} /></Link>
         <div className={`hidden flex-1 md:block ${search ? 'md:max-w-[340px] xl:max-w-[300px]' : ''}`}>{search && <SearchBox />}</div>
         <nav className="ml-auto flex items-center gap-0.5 text-[13.5px]">
-          {SITE_NAV.map((n) => (
+          {PRIMARY.map((to) => MENU_FLAT.find((m) => m.to === to)).map((n) => (
             <Link key={n.to} to={n.to}
-              className={`hidden whitespace-nowrap rounded-full px-2.5 py-2 transition-colors 2xl:block ${isOn(n.to) ? 'bg-white text-pine-950' : 'text-pine-600 hover:bg-white hover:text-pine-900'}`}>
+              className={`hidden whitespace-nowrap rounded-full px-3 py-2 transition-colors xl:block ${isOn(n.to) ? 'bg-white text-pine-950 shadow-sm' : 'text-pine-600 hover:bg-white hover:text-pine-900'}`}>
               {n.label}
             </Link>
           ))}
@@ -184,21 +175,13 @@ export const ExploreHeader = ({ search = true }) => {
           <Link to="/chat" className="group btn-zest hidden py-1.5 pl-4 pr-1.5 text-[13.5px] font-medium sm:inline-flex">
             Plan with Safar <span className="arrow-dot h-8 w-8"><ArrowUpRight size={15} strokeWidth={1.75} /></span>
           </Link>
-          <button onClick={() => setMenu((v) => !v)} aria-label="Menu" aria-expanded={menu}
-            className="grid h-10 w-10 place-items-center rounded-full text-pine-900 hover:bg-white 2xl:hidden">
-            {menu ? <X size={19} /> : <Menu size={19} />}
+          <button onClick={() => setMenu((v) => !v)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}
+            className={`ml-1 flex h-10 items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-medium transition-colors ${menu ? 'border-pine-900 bg-pine-900 text-white' : 'border-pine-900/15 text-pine-900 hover:bg-white'}`}>
+            {menu ? <X size={17} /> : <Menu size={17} />}<span className="hidden sm:inline">{menu ? 'Close' : 'Menu'}</span>
           </button>
         </nav>
       </div>
-      {menu && (
-        <nav className="mx-auto grid max-w-[1240px] grid-cols-2 gap-1 px-5 pb-4 sm:grid-cols-3 sm:px-8 2xl:hidden">
-          {SITE_NAV.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setMenu(false)}
-              className={`rounded-2xl px-4 py-3 text-[14px] ${isOn(n.to) ? 'bg-white text-pine-950' : 'text-pine-700 hover:bg-white'}`}>{n.label}</Link>
-          ))}
-          <Link to="/chat" onClick={() => setMenu(false)} className="btn-zest justify-center rounded-2xl px-4 py-3 text-[14px] font-medium sm:hidden">Plan with Safar</Link>
-        </nav>
-      )}
+      <SiteMenu open={menu} onClose={closeMenu} top={76} />
       {search && <div className="px-5 pb-3 md:hidden"><SearchBox /></div>}
     </header>
   );

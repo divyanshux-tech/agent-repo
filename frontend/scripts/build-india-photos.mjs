@@ -13,7 +13,7 @@ import path from 'node:path';
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/india');
 const API = 'https://en.wikipedia.org/w/api.php';
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
-const UA = 'SafarTravel-photo-builder/1.0 (https://github.com/divyanshux-tech/agent-repo)';
+const UA = 'SafarTravel-photo-builder/1.0';
 const NOT_A_PHOTO = /(?<![a-z])(maps?|locator|logo|flag|seal|emblem|coat[_ ]of[_ ]arms|diagram|plan|svg|signature|collage|montage|banner|icon|chart|stamp|coin)(?![a-z])/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -38,12 +38,16 @@ const stripHtml = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
 
 async function leadImages(titles) {
   const found = {};
-  for (let i = 0; i < titles.length; i += 50) {
-    const batch = titles.slice(i, i + 50);
-    const data = await api(API, {
-      action: 'query', redirects: '1', titles: batch.join('|'),
-      prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: '1600', pilicense: 'free',
-    });
+  // batches of 20 keep the URL short; a failed batch is skipped (those places fall back to search)
+  for (let i = 0; i < titles.length; i += 20) {
+    const batch = titles.slice(i, i + 20);
+    let data;
+    try {
+      data = await api(API, {
+        action: 'query', redirects: '1', titles: batch.join('|'),
+        prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: '1600', pilicense: 'free',
+      });
+    } catch (e) { console.warn(`\n  skipped a batch: ${e.message.slice(0, 80)}`); continue; }
     const q = data.query || {};
     // follow normalisation and redirects back to the title we asked for
     const back = {};
@@ -55,7 +59,7 @@ async function leadImages(titles) {
         found[asked] = { src: p.thumbnail.source, file: p.pageimage, page: `https://en.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, '_'))}` };
       }
     }
-    process.stdout.write(`  lead images ${Math.min(i + 50, titles.length)}/${titles.length}\r`);
+    process.stdout.write(`  lead images ${Math.min(i + 20, titles.length)}/${titles.length}\r`);
     await sleep(300);
   }
   console.log('');
@@ -74,12 +78,15 @@ async function searchImage(query) {
 
 async function credits(files) {
   const out = {};
-  for (let i = 0; i < files.length; i += 50) {
-    const batch = files.slice(i, i + 50);
-    const data = await api(COMMONS, {
-      action: 'query', titles: batch.map((f) => `File:${f}`).join('|'),
-      prop: 'imageinfo', iiprop: 'extmetadata', iiextmetadatafilter: 'Artist|LicenseShortName',
-    });
+  for (let i = 0; i < files.length; i += 20) {
+    const batch = files.slice(i, i + 20);
+    let data;
+    try {
+      data = await api(COMMONS, {
+        action: 'query', titles: batch.map((f) => `File:${f}`).join('|'),
+        prop: 'imageinfo', iiprop: 'extmetadata', iiextmetadatafilter: 'Artist|LicenseShortName',
+      });
+    } catch { continue; }
     for (const p of data.query?.pages || []) {
       const meta = p.imageinfo?.[0]?.extmetadata || {};
       const artist = stripHtml(meta.Artist?.value).slice(0, 60);
