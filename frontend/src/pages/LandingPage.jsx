@@ -11,7 +11,7 @@ import { Logo } from '../components/brand/Logo';
 import { InlineLinks, MENU_FLAT, MoreMenu } from '../components/site/SiteMenu';
 import { IMG, DESTINATIONS, CREDITS } from '../components/brand/media';
 import { Reveal } from '../components/fx/Motion';
-import { whoosh, startAmbient, stopAmbient } from '../lib/heroSound';
+import { startMusic, stopMusic, pauseMusic, isPlaying, switchedOff, onMusicChange } from '../lib/heroSound';
 
 /* Public homepage — "sage & lime".
    Sage paper, deep pine ink, one zesty lime accent. Every photo sits in a frame with soft 28–36 px corners
@@ -133,8 +133,8 @@ const NavBar = ({ onStart }) => {
 };
 
 /* ─── Hero: a cinematic reel of six places (4K footage, one 4K still), each with its own line ─────
-   Footage: Pexels (free licence). Switching places plays a soft whoosh; the speaker toggles a quiet
-   tanpura drone. Both are synthesised in the browser (lib/heroSound.js). */
+   Footage: Pexels (free licence). The speaker plays background music (lib/heroSound.js); the first
+   click on a place thumbnail also brings it in. */
 const SLIDE_MS = 10000;
 const SLIDES = [
   { id: 'agra', ghost: 'आगरा', coords: '27.17° N · 78.04° E', place: 'Taj Mahal · Agra',
@@ -190,7 +190,7 @@ const Hero = ({ onAsk, onVoice }) => {
     const t = setTimeout(() => setActive((i) => (i + 1) % SLIDES.length), SLIDE_MS);
     return () => clearTimeout(t);
   }, [active]);
-  useEffect(() => () => stopAmbient(), []);
+  useEffect(() => { setSound(isPlaying()); const off = onMusicChange(setSound); return () => { off(); pauseMusic(); }; }, []);
   // warm the next clip so the switch is instant
   useEffect(() => {
     const n = SLIDES[(active + 1) % SLIDES.length];
@@ -200,10 +200,9 @@ const Hero = ({ onAsk, onVoice }) => {
     return () => { v.removeAttribute('src'); v.load(); };
   }, [active]);
 
-  const go = (i) => { if (i === active) return; whoosh(); setActive(i); };
-  const toggleSound = () => {
-    if (sound) { stopAmbient(); setSound(false); } else { startAmbient(); whoosh(0.12); setSound(true); }
-  };
+  // like SafarX: the first click on a place brings the music in (unless the visitor switched it off)
+  const go = (i) => { if (!isPlaying() && !switchedOff()) startMusic(); if (i !== active) setActive(i); };
+  const toggleSound = () => (sound ? stopMusic() : startMusic());
   const submit = (e) => { e.preventDefault(); onAsk(q.trim() || slide.ask); };
 
   return (
@@ -244,8 +243,8 @@ const Hero = ({ onAsk, onVoice }) => {
         </AnimatePresence>
 
         {/* sound */}
-        <button onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Turn the ambient sound off' : 'Turn the ambient sound on'}
-          title={sound ? 'Sound on' : 'Sound off'}
+        <button onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Pause the music' : 'Play the music'}
+          title={sound ? 'Music on' : 'Music off'}
           className={`absolute right-5 top-[104px] z-20 grid h-11 w-11 place-items-center rounded-full border backdrop-blur-xl transition sm:right-8 sm:top-[118px] ${
             sound ? 'border-zest-400/60 bg-zest-400 text-pine-950' : 'border-white/20 bg-pine-950/50 text-white/80 hover:text-white'}`}>
           {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
@@ -260,7 +259,7 @@ const Hero = ({ onAsk, onVoice }) => {
               <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
                 className="mb-5 flex flex-wrap items-center gap-3 text-[12px] font-medium text-white/70">
                 <span className="h-1.5 w-1.5 rounded-full bg-zest-400" />
-                <span className="font-mono tracking-[0.12em] text-zest-300">{slide.coords}</span>
+                <span className="tabular-nums tracking-[0.12em] text-zest-300">{slide.coords}</span>
                 <span className="hidden h-px w-10 bg-white/30 sm:block" />
                 <span>{slide.place}</span>
               </motion.p>
@@ -311,7 +310,7 @@ const Hero = ({ onAsk, onVoice }) => {
                   i === active ? 'h-16 w-24 border-zest-400/80 shadow-[0_0_24px_-4px_rgba(215,238,78,0.55)]' : 'h-12 w-16 border-white/20 opacity-60 hover:opacity-95'}`}>
                 <img src={s.poster(240)} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                 <span className="absolute inset-0 bg-gradient-to-t from-pine-950/80 to-transparent" />
-                <span className={`absolute bottom-1 left-1.5 font-mono text-[9px] ${i === active ? 'text-zest-300' : 'text-white/75'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={`absolute bottom-1 left-1.5 tabular-nums text-[9px] ${i === active ? 'text-zest-300' : 'text-white/75'}`}>{String(i + 1).padStart(2, '0')}</span>
                 {i === active && (
                   <motion.span key={`bar${active}`} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: SLIDE_MS / 1000, ease: 'linear' }}
                     className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-zest-400" />

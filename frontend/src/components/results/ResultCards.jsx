@@ -77,7 +77,7 @@ const Weather = ({ data, attribution }) => {
   return (
     <Card icon={CloudSun} title={`Weather · ${data.place?.name || ''}`} subtitle={cur.condition} attribution={attribution}>
       <div className="flex items-end gap-4">
-        <div className="font-display text-[40px] leading-none text-white">{cur.temp_c != null ? Math.round(cur.temp_c) : '—'}°</div>
+        <div className="font-heading font-semibold text-[40px] leading-none text-white">{cur.temp_c != null ? Math.round(cur.temp_c) : '—'}°</div>
         <div className="grid grid-cols-3 gap-3 pb-1 text-[11.5px] text-white/55">
           <span className="flex items-center gap-1"><Thermometer className="h-3 w-3" />feels {Math.round(cur.feels_like_c ?? 0)}°</span>
           <span className="flex items-center gap-1"><Droplets className="h-3 w-3" />{cur.humidity ?? '—'}%</span>
@@ -782,7 +782,7 @@ const Flights = ({ data, attribution }) => (
     {!data.flights?.length && (data.fare_estimate_inr ? (
       <div className="rounded-xl bg-white/[0.03] px-3 py-3">
         <div className="text-[11px] uppercase tracking-[0.14em] text-white/35">Typical one-way economy</div>
-        <div className="mt-1 font-display text-[24px] text-white">~{range(data.fare_estimate_inr)}</div>
+        <div className="mt-1 font-heading font-semibold text-[24px] text-white">~{range(data.fare_estimate_inr)}</div>
         <div className="mt-1 text-[11.5px] text-white/45">Live schedules aren't available right now. Open a booking site below for today's flights and fares.</div>
       </div>
     ) : <Empty>No scheduled flights found for this date.</Empty>)}

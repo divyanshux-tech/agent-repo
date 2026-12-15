@@ -507,7 +507,7 @@ export default function VoicePage() {
             className="relative z-10 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-6 pb-10">
             <DotOrb state="idle" level={level} size={260} onClick={onOrb} label="Start voice session" />
             <div className="mt-4 text-[10.5px] font-medium uppercase tracking-[0.28em] text-brass-400">{STATUS.closed}</div>
-            <p className="mt-5 max-w-2xl text-center font-display text-[24px] italic leading-snug text-white/80 sm:text-[28px]">
+            <p className="mt-5 max-w-2xl text-center font-heading font-semibold text-[24px] leading-snug text-white/80 sm:text-[28px]">
               Main Safar hoon. Ask me anything about India.
             </p>
             {error && <p className="mt-3 text-[12px] text-rani-400">{error}</p>}

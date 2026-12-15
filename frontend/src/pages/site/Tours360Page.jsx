@@ -32,18 +32,27 @@ const loadTour = async (id) => {
   if (!t) throw new Error('Unknown tour');
   return { ...t.scene, autoplay: undefined };
 };
-const EARTH = 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=1800';
+// the same day-side and cloud textures the SafarX globe uses (three.js examples, MIT)
+const EARTH = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/planets/earth_atmos_2048.jpg';
+const CLOUDS = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/planets/earth_clouds_1024.png';
 
 /* the planet, slowly turning behind every hero */
 function EarthBackdrop({ faint }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute left-1/2 top-[58%] aspect-square w-[min(1500px,170vw)] -translate-x-1/2 rounded-full"
-        style={{ opacity: faint ? 0.35 : 0.6, boxShadow: '0 0 160px 40px rgba(120,180,255,0.12)' }}>
-        <img src={EARTH} alt="" className="h-full w-full rounded-full object-cover mix-blend-screen"
-          style={{ animation: 'spin-slow 420s linear infinite', transform: 'scale(1.12)' }} />
+      <style>{`@keyframes safar-earth-spin { to { transform: translateX(-50%); } }`}</style>
+      {/* deep-space footage behind everything (the same clip the SafarX globe sits on) */}
+      <video src="/video/space.mp4" autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover opacity-70" />
+      {/* the planet: an equirectangular texture sliding behind a round mask, so it really turns */}
+      <div className="absolute left-1/2 top-[50%] aspect-square w-[min(1100px,150vw)] -translate-x-1/2 overflow-hidden rounded-full"
+        style={{ opacity: faint ? 0.55 : 0.95, boxShadow: '0 0 120px 30px rgba(110,170,255,0.22), inset 0 0 60px rgba(110,170,255,0.35)' }}>
+        <div className="absolute inset-y-0 left-0 w-[400%]"
+          style={{ backgroundImage: `url(${EARTH})`, backgroundSize: '50% 100%', backgroundRepeat: 'repeat-x', animation: 'safar-earth-spin 120s linear infinite' }} />
+        <div className="absolute inset-y-0 left-0 w-[400%] opacity-60 mix-blend-screen"
+          style={{ backgroundImage: `url(${CLOUDS})`, backgroundSize: '50% 100%', backgroundRepeat: 'repeat-x', animation: 'safar-earth-spin 90s linear infinite' }} />
+        {/* sunlight and the night side, so the flat texture reads as a sphere */}
+        <div className="absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.18), transparent 42%), radial-gradient(circle at 50% 50%, transparent 52%, rgba(2,6,12,0.55) 66%, rgba(2,6,12,0.95) 72%)' }} />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_20%_30%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_70%_20%,rgba(255,255,255,0.4),transparent),radial-gradient(1.5px_1.5px_at_85%_45%,rgba(255,255,255,0.35),transparent),radial-gradient(1px_1px_at_35%_12%,rgba(255,255,255,0.45),transparent),radial-gradient(1px_1px_at_10%_55%,rgba(255,255,255,0.3),transparent)]" />
     </div>
   );
 }
@@ -215,7 +224,7 @@ function Player({ scene, source, onClose, onStreet, onSearch }) {
                 {touring && vantages.length > 1 && <span className="text-[10.5px] text-white/55">Tour · {index + 1}/{vantages.length}</span>}
               </div>
               <p className="text-[17px] font-medium leading-tight">{scene?.name}</p>
-              <p className="mt-1 font-mono text-[10.5px] text-white/50">{fmtCoords(scene?.lat, scene?.lng)}</p>
+              <p className="mt-1 tabular-nums text-[10.5px] text-white/50">{fmtCoords(scene?.lat, scene?.lng)}</p>
               {source && <p className="mt-1.5 text-[11px] text-zest-300/90">{source}</p>}
               <p className="mt-2 line-clamp-2 text-[12px] font-light text-white/75">{current?.label}</p>
               <p className="mt-1 flex items-center gap-1 text-[10.5px] text-white/45"><Rotate3d className="h-3 w-3" /> {(current?.kind || '360') === '360' ? 'drag to look all around' : 'a flat photo: no 360° exists here yet'}</p>
@@ -561,7 +570,7 @@ export default function Tours360Page() {
   const stats = useMemo(() => ({
     tours: tours.length,
     views: tours.reduce((n, t) => n + (t.views || 0), 0),
-    states: new Set(tours.map((t) => (t.region || '').split(',').pop().trim()).filter(Boolean)).size,
+    states: new Set(tours.map((t) => (t.region || '').split(',')[0].trim()).filter(Boolean)).size,
   }), [tours]);
 
   return (

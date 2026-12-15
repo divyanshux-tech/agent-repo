@@ -26,17 +26,19 @@ const LAYER_COLOR = Object.fromEntries(LAYERS.map((l) => [l.id, l.color]));
 
 const STYLE = `
 .safar-night { filter: invert(1) hue-rotate(185deg) brightness(.78) contrast(1.05) saturate(.35) sepia(.25); }
-.safar-map .leaflet-container { background:#0B1610; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-.safar-map .leaflet-control-attribution { background: rgba(11,22,16,.7); color: rgba(255,255,255,.55); font-size: 10px; }
-.safar-map .leaflet-control-attribution a { color: rgba(215,238,78,.8); }
-.safar-pin { display:grid; place-items:center; border-radius:999px; border:1.5px solid rgba(255,255,255,.85);
-  box-shadow:0 0 0 4px rgba(11,22,16,.35), 0 6px 18px rgba(0,0,0,.45); transition: transform .2s; color:#0B1610; }
+.safar-day { filter: saturate(.55) sepia(.12) brightness(1.02); }
+.safar-map .leaflet-container { background:#E9EDDD; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.safar-map .leaflet-control-attribution { background: rgba(245,247,239,.85); color: #577459; font-size: 10px; }
+.safar-map .leaflet-control-attribution a { color: #22412B; }
+.safar-pin { display:grid; place-items:center; border-radius:999px; border:2px solid #fff;
+  box-shadow:0 0 0 3px rgba(17,33,23,.12), 0 6px 16px rgba(17,33,23,.28); transition: transform .2s; color:#fff; }
+.safar-pin.tours { color:#112117; }
 .safar-pin:hover, .safar-pin.on { transform: scale(1.25); }
 .safar-cluster { display:grid; place-items:center; border-radius:999px; background:rgba(17,33,23,.9); color:#E6F58A;
-  border:1.5px solid rgba(215,238,78,.55); font: 600 12px 'Plus Jakarta Sans', sans-serif; box-shadow:0 0 0 6px rgba(215,238,78,.12); }
+  border:2px solid #fff; font: 600 12px 'Plus Jakarta Sans', sans-serif; box-shadow:0 0 0 5px rgba(17,33,23,.14), 0 6px 16px rgba(17,33,23,.25); }
 .safar-stop { display:grid; place-items:center; width:30px; height:30px; border-radius:999px; background:#D7EE4E; color:#0B1610;
-  font: 700 13px 'Plus Jakarta Sans', sans-serif; border:2px solid #0B1610; box-shadow:0 0 0 5px rgba(215,238,78,.25); }
-.safar-me { width:16px; height:16px; border-radius:999px; background:#fff; border:3px solid #D7EE4E; box-shadow:0 0 0 8px rgba(215,238,78,.25); }
+  font: 700 13px 'Plus Jakarta Sans', sans-serif; border:2px solid #fff; box-shadow:0 0 0 4px rgba(17,33,23,.2); }
+.safar-me { width:16px; height:16px; border-radius:999px; background:#fff; border:3px solid #22412B; box-shadow:0 0 0 8px rgba(34,65,43,.2); }
 `;
 
 const GLYPH = {
@@ -65,7 +67,7 @@ export default function LocalInsightsPage() {
   const [ready, setReady] = useState(false);
   const [points, setPoints] = useState([]);
   const [layersOn, setLayersOn] = useState({ gems: true, tours: true, places: true });
-  const [tile, setTile] = useState('standard');
+  const [tile, setTile] = useState('light');
   const [layerMenu, setLayerMenu] = useState(false);
   const [center, setCenter] = useState({ lat: INDIA.lat, lon: INDIA.lon });
   const [zoom, setZoom] = useState(INDIA.zoom);
@@ -123,7 +125,7 @@ export default function LocalInsightsPage() {
     if (!ready || !L) return;
     const t = TILES.find((x) => x.id === tile) || TILES[0];
     tileRef.current?.remove();
-    tileRef.current = L.tileLayer(t.url, { maxZoom: t.max, attribution: t.attribution, subdomains: 'abc', className: t.dark ? 'safar-night' : '' }).addTo(map);
+    tileRef.current = L.tileLayer(t.url, { maxZoom: t.max, attribution: t.attribution, subdomains: 'abc', className: t.dark ? 'safar-night' : t.id === 'light' ? 'safar-day' : '' }).addTo(map);
   }, [ready, tile]);
 
   /* markers: curated + live OSM, clustered by screen grid; route stops on top */
@@ -152,13 +154,13 @@ export default function LocalInsightsPage() {
       L.marker([p.lat, p.lon], {
         title: p.name, riseOnHover: true,
         icon: L.divIcon({ className: '', iconSize: [s, s],
-          html: `<div class="safar-pin${on ? ' on' : ''}" style="width:${s}px;height:${s}px;background:${color}">${osmPin ? '' : GLYPH[p.layer]}</div>` }),
+          html: `<div class="safar-pin${on ? ' on' : ''} ${p.layer}" style="width:${s}px;height:${s}px;background:${color}">${osmPin ? '' : GLYPH[p.layer]}</div>` }),
       }).on('click', () => { setSelected(p); setPanel(true); }).addTo(group);
     }
     stops.forEach((s, i) => {
       L.marker([s.lat, s.lon], { zIndexOffset: 1000, icon: L.divIcon({ className: '', html: `<div class="safar-stop">${LETTERS[i] || '•'}</div>`, iconSize: [30, 30] }) }).addTo(group);
     });
-    if (trip?.line) L.polyline(trip.line, { color: '#D7EE4E', weight: 5, opacity: 0.9 }).addTo(group);
+    if (trip?.line) L.polyline(trip.line, { color: '#22412B', weight: 5, opacity: 0.85 }).addTo(group);
   }, [ready, curated, shownOsm, selected, stops, trip, tick]);
 
   /* my location dot */
@@ -250,26 +252,26 @@ export default function LocalInsightsPage() {
   return (
     <PageShell search={false}>
       <style>{STYLE}</style>
-      <section ref={shellRef} className="safar-map relative isolate h-[calc(100svh-4.25rem)] min-h-[640px] overflow-hidden bg-pine-950 text-white">
+      <section ref={shellRef} className="safar-map relative isolate h-[calc(100svh-4.25rem)] min-h-[640px] overflow-hidden bg-meadow-100 text-pine-900">
         <div ref={hostRef} className="absolute inset-0 z-0" />
-        {!ready && <div className="absolute inset-0 grid place-items-center text-[13px] text-white/50"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading the map…</div>}
+        {!ready && <div className="absolute inset-0 grid place-items-center text-[13px] text-pine-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading the map…</div>}
 
         {/* ── left: search, categories, results / place sheet ── */}
         <div className={cn('absolute bottom-4 left-4 top-4 z-10 flex w-[min(400px,calc(100%-2rem))] flex-col gap-3 transition-transform duration-300', !panel && '-translate-x-[calc(100%+1rem)]')}>
           <div className="relative flex items-center gap-2">
-            <div className="flex flex-1 items-center gap-2 rounded-full border border-white/10 bg-pine-950/85 px-4 py-3 shadow-lift backdrop-blur-xl focus-within:border-zest-400/50">
-              <Search className="h-4 w-4 text-zest-400" />
+            <div className="flex flex-1 items-center gap-2 rounded-full border border-pine-900/10 bg-white/95 px-4 py-3 shadow-lift backdrop-blur-xl focus-within:border-pine-900/30">
+              <Search className="h-4 w-4 text-pine-600" />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a place across India" aria-label="Search a place"
-                className="min-w-0 flex-1 bg-transparent text-[14px] font-light outline-none placeholder:text-white/40" />
-              {q && <button onClick={() => setQ('')} aria-label="Clear"><X className="h-4 w-4 text-white/50" /></button>}
+                className="min-w-0 flex-1 bg-transparent text-[14px]  outline-none placeholder:text-pine-400" />
+              {q && <button onClick={() => setQ('')} aria-label="Clear"><X className="h-4 w-4 text-pine-500" /></button>}
             </div>
             {hits.length > 0 && (
-              <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-pine-900/95 py-1 shadow-lift backdrop-blur-xl">
+              <ul className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-pine-900/10 bg-white py-1 shadow-lift backdrop-blur-xl">
                 {hits.map((h) => (
-                  <li key={h.id}><button onClick={() => pick(h)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.06]">
-                    {h.curated ? <Gem className="h-4 w-4 shrink-0" style={{ color: LAYER_COLOR[h.layer] }} /> : <MapPin className="h-4 w-4 shrink-0 text-white/50" />}
+                  <li key={h.id}><button onClick={() => pick(h)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-meadow-100">
+                    {h.curated ? <Gem className="h-4 w-4 shrink-0" style={{ color: LAYER_COLOR[h.layer] }} /> : <MapPin className="h-4 w-4 shrink-0 text-pine-500" />}
                     <span className="min-w-0"><span className="block truncate text-[13.5px]">{h.name}</span>
-                      <span className="block truncate text-[11px] text-white/45">{h.curated ? `${LAYER_TAG[h.layer]} · ${h.region}` : h.region}</span></span>
+                      <span className="block truncate text-[11px] text-pine-500">{h.curated ? `${LAYER_TAG[h.layer]} · ${h.region}` : h.region}</span></span>
                   </button></li>
                 ))}
               </ul>
@@ -280,48 +282,48 @@ export default function LocalInsightsPage() {
             {CATEGORIES.map((c) => (
               <button key={c.id} onClick={() => { setCat(cat === c.id ? '' : c.id); setSelected(null); }}
                 className={cn('flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12.5px] backdrop-blur-xl transition',
-                  cat === c.id ? 'border-zest-400 bg-zest-400 text-pine-950' : 'border-white/10 bg-pine-950/80 text-white/80 hover:text-white')}>
+                  cat === c.id ? 'border-pine-900 bg-pine-900 text-white' : 'border-pine-900/10 bg-white/95 text-pine-700 hover:text-pine-900')}>
                 <span className="h-2 w-2 rounded-full" style={{ background: c.color }} />{c.label}
               </button>
             ))}
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-white/10 bg-pine-950/85 shadow-lift backdrop-blur-xl">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] border border-pine-900/10 bg-white/95 shadow-lift backdrop-blur-xl">
             {selected ? (
               <PlaceSheet p={selected} origin={origin} hasMe={Boolean(me)} onClose={() => setSelected(null)} onAdd={() => addStop(selected)} onDirections={() => directions(selected)} />
             ) : (
               <>
-                <div className="border-b border-white/[0.06] px-5 py-4">
+                <div className="border-b border-pine-900/[0.07] px-5 py-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[10.5px] tracking-[0.12em] text-zest-300"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-zest-400 align-middle" />{coords(origin.lat, origin.lon)}</p>
+                    <p className=" text-[12px] text-pine-700"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-zest-400 align-middle" />{coords(origin.lat, origin.lon)}</p>
                     {!cat && (
                       <div className="relative">
                         <select value={region} onChange={(e) => setRegion(e.target.value)} aria-label="Region"
-                          className="appearance-none rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-3 pr-7 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75 outline-none">
-                          <option value="" className="bg-pine-900">All regions</option>
-                          {states.map((s) => <option key={s} value={s} className="bg-pine-900">{s}</option>)}
+                          className="appearance-none rounded-full border border-pine-900/10 bg-meadow-50 py-1.5 pl-3 pr-7 text-[12px] font-semibold text-pine-700 outline-none">
+                          <option value="" className="bg-white">All regions</option>
+                          {states.map((s) => <option key={s} value={s} className="bg-white">{s}</option>)}
                         </select>
-                        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-white/50" />
+                        <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-pine-500" />
                       </div>
                     )}
                   </div>
-                  <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-2 text-[12px] font-semibold text-pine-500">
                     {cat ? `${catInfo?.label} · OpenStreetMap live · ${shownOsm.length} found` : `${curated.length} Safar places · nearest ${me ? 'to you' : 'to the map centre'}`}
                   </p>
                 </div>
                 <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
-                  {cat && osm.loading && <p className="flex items-center gap-2 p-4 text-[13px] text-white/60"><Loader2 className="h-4 w-4 animate-spin" />Looking around this part of the map…</p>}
+                  {cat && osm.loading && <p className="flex items-center gap-2 p-4 text-[13px] text-pine-600"><Loader2 className="h-4 w-4 animate-spin" />Looking around this part of the map…</p>}
                   {cat && osm.error === 'zoom' && <Note>Zoom into a town or city (or search one) to see {catInfo?.label.toLowerCase()} around it.</Note>}
                   {cat && osm.error === 'busy' && <Note>OpenStreetMap is busy right now. Move the map a little to try again.</Note>}
                   {cat && osm.error === 'none' && <Note>Nothing mapped here yet. Try zooming out or another area.</Note>}
-                  {!cat && !points.length && <p className="flex items-center gap-2 p-4 text-[13px] text-white/60"><Loader2 className="h-4 w-4 animate-spin" />Loading Safar places…</p>}
+                  {!cat && !points.length && <p className="flex items-center gap-2 p-4 text-[13px] text-pine-600"><Loader2 className="h-4 w-4 animate-spin" />Loading Safar places…</p>}
                   {list.slice(0, 60).map((p, i) => (
-                    <div key={p.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition hover:border-zest-400/30">
+                    <div key={p.id} className="rounded-2xl border border-pine-900/[0.07] bg-white p-3.5 transition hover:border-pine-900/20 hover:shadow-card">
                       <button onClick={() => { setSelected(p); flyTo(p, p.layer === 'osm' ? 17 : 12); }} className="flex w-full items-start gap-3 text-left">
                         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border text-[11px] font-medium" style={{ borderColor: `${p.color || LAYER_COLOR[p.layer]}66`, color: p.color || LAYER_COLOR[p.layer] }}>{String(i + 1).padStart(2, '0')}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-start justify-between gap-2"><span className="line-clamp-1 text-[14.5px] font-medium">{p.name}</span><span className="shrink-0 font-mono text-[11px] text-white/55">{fmtKm(p.d)}</span></span>
-                          <span className="mt-1.5 inline-block rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.14em]"
+                          <span className="flex items-start justify-between gap-2"><span className="line-clamp-1 text-[14.5px] font-medium">{p.name}</span><span className="shrink-0 text-[11px] text-pine-500">{fmtKm(p.d)}</span></span>
+                          <span className="mt-1.5 inline-block rounded-full px-2 py-0.5 text-[12px] font-semibold"
                             style={{ background: `${p.color || LAYER_COLOR[p.layer]}1f`, color: p.color || LAYER_COLOR[p.layer] }}>{p.layer === 'osm' ? p.kind : LAYER_TAG[p.layer]}</span>
                         </span>
                       </button>
@@ -338,7 +340,7 @@ export default function LocalInsightsPage() {
         </div>
 
         <button onClick={() => setPanel((v) => !v)} aria-label={panel ? 'Hide the list' : 'Show the list'}
-          className={cn('absolute top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-pine-950/85 text-white/80 backdrop-blur-xl transition-all hover:text-white', panel ? 'left-[min(420px,calc(100%-3rem))]' : 'left-4')}>
+          className={cn('absolute top-5 z-10 grid h-10 w-10 place-items-center rounded-full border border-pine-900/10 bg-white/95 text-pine-700 backdrop-blur-xl transition-all hover:text-pine-900', panel ? 'left-[min(420px,calc(100%-3rem))]' : 'left-4')}>
           {panel ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeftOpen className="h-4 w-4" />}
         </button>
 
@@ -348,27 +350,27 @@ export default function LocalInsightsPage() {
           <div className="relative">
             <Ctl label="Map layers" active={layerMenu} onClick={() => setLayerMenu((v) => !v)}><Layers className="h-4 w-4" /></Ctl>
             {layerMenu && (
-              <div className="absolute right-12 top-0 w-56 rounded-2xl border border-white/10 bg-pine-950/95 p-3 shadow-lift backdrop-blur-xl">
-                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">Base map</p>
+              <div className="absolute right-12 top-0 w-56 rounded-2xl border border-pine-900/10 bg-white/95 p-3 shadow-lift backdrop-blur-xl">
+                <p className="mb-2 text-[12px] font-semibold text-pine-500">Base map</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {TILES.map((t) => (
-                    <button key={t.id} onClick={() => setTile(t.id)} className={cn('rounded-xl px-2 py-2 text-[12px]', tile === t.id ? 'bg-zest-400 text-pine-950' : 'bg-white/[0.05] text-white/75 hover:text-white')}>{t.name}</button>
+                    <button key={t.id} onClick={() => setTile(t.id)} className={cn('rounded-xl px-2 py-2 text-[12px]', tile === t.id ? 'bg-pine-900 text-white' : 'bg-meadow-50 text-pine-700 hover:text-pine-900')}>{t.name}</button>
                   ))}
                 </div>
-                <p className="mb-2 mt-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">Safar layers</p>
+                <p className="mb-2 mt-3 text-[12px] font-semibold text-pine-500">Safar layers</p>
                 {LAYERS.map((l) => (
-                  <label key={l.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1.5 text-[12.5px] text-white/80">
-                    <input type="checkbox" checked={layersOn[l.id]} onChange={() => setLayersOn((s) => ({ ...s, [l.id]: !s[l.id] }))} className="accent-[#D7EE4E]" />
+                  <label key={l.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1 py-1.5 text-[12.5px] text-pine-700">
+                    <input type="checkbox" checked={layersOn[l.id]} onChange={() => setLayersOn((s) => ({ ...s, [l.id]: !s[l.id] }))} className="accent-[#22412B]" />
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: l.color }} />{l.label}
-                    <span className="ml-auto text-[11px] text-white/40">{points.filter((p) => p.layer === l.id).length}</span>
+                    <span className="ml-auto text-[11px] text-pine-400">{points.filter((p) => p.layer === l.id).length}</span>
                   </label>
                 ))}
               </div>
             )}
           </div>
-          <div className="flex flex-col overflow-hidden rounded-full border border-white/10 bg-pine-950/85 backdrop-blur-xl">
-            <button onClick={() => mapRef.current?.zoomIn()} aria-label="Zoom in" className="grid h-10 w-10 place-items-center text-white/80 hover:text-white"><Plus className="h-4 w-4" /></button>
-            <button onClick={() => mapRef.current?.zoomOut()} aria-label="Zoom out" className="grid h-10 w-10 place-items-center border-t border-white/10 text-white/80 hover:text-white"><Minus className="h-4 w-4" /></button>
+          <div className="flex flex-col overflow-hidden rounded-full border border-pine-900/10 bg-white/95 backdrop-blur-xl">
+            <button onClick={() => mapRef.current?.zoomIn()} aria-label="Zoom in" className="grid h-10 w-10 place-items-center text-pine-700 hover:text-pine-900"><Plus className="h-4 w-4" /></button>
+            <button onClick={() => mapRef.current?.zoomOut()} aria-label="Zoom out" className="grid h-10 w-10 place-items-center border-t border-pine-900/10 text-pine-700 hover:text-pine-900"><Minus className="h-4 w-4" /></button>
           </div>
           <Ctl label="My location" active={Boolean(me)} onClick={locate}><LocateFixed className="h-4 w-4" /></Ctl>
           <Ctl label="All of India" onClick={() => mapRef.current?.flyTo([INDIA.lat, INDIA.lon], INDIA.zoom, { duration: 1 })}><Compass className="h-4 w-4" /></Ctl>
@@ -386,22 +388,22 @@ export default function LocalInsightsPage() {
             }, () => {}, { timeout: 10000 })} />
         )}
 
-        <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-pine-950/80 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55 backdrop-blur-xl md:flex">
-          <Compass className="h-3.5 w-3.5 text-zest-400" /> Local insights <span className="text-white/25">- - - -</span> OpenStreetMap · OSRM live
+        <div className="pointer-events-none absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-full border border-pine-900/10 bg-white/95 px-5 py-2.5 text-[12px] font-semibold text-pine-500 backdrop-blur-xl md:flex">
+          <Compass className="h-3.5 w-3.5 text-pine-600" /> Local insights · live from OpenStreetMap and OSRM
         </div>
       </section>
     </PageShell>
   );
 }
 
-const Note = ({ children }) => <p className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-4 text-[13px] font-light text-white/65">{children}</p>;
+const Note = ({ children }) => <p className="rounded-2xl border border-pine-900/[0.07] bg-meadow-50 p-4 text-[13px]  text-pine-600">{children}</p>;
 const Mini = ({ onClick, children }) => (
-  <button onClick={onClick} className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70 hover:border-zest-400/50 hover:text-zest-300">{children}</button>
+  <button onClick={onClick} className="flex items-center gap-1.5 rounded-full border border-pine-900/10 px-3 py-1.5 text-[12px] font-semibold text-pine-700 hover:border-pine-900/30 hover:text-pine-900">{children}</button>
 );
 const Ctl = ({ label, onClick, active, children }) => (
   <button onClick={onClick} aria-label={label} title={label}
     className={cn('grid h-10 w-10 place-items-center rounded-full border backdrop-blur-xl transition',
-      active ? 'border-zest-400 bg-zest-400 text-pine-950' : 'border-white/10 bg-pine-950/85 text-white/80 hover:text-white')}>{children}</button>
+      active ? 'border-pine-900 bg-pine-900 text-white' : 'border-pine-900/10 bg-white/95 text-pine-700 hover:text-pine-900')}>{children}</button>
 );
 
 function PlaceSheet({ p, origin, hasMe, onClose, onAdd, onDirections }) {
@@ -413,39 +415,39 @@ function PlaceSheet({ p, origin, hasMe, onClose, onAdd, onDirections }) {
       {p.photo && <img src={p.photo} alt="" className="h-40 w-full object-cover" />}
       <div className="min-h-0 flex-1 overflow-y-auto p-5">
         <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ color }}><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} />{tag}</p>
-          <button onClick={onClose} aria-label="Close" className="text-white/50 hover:text-white"><X className="h-4 w-4" /></button>
+          <p className="text-[12px] font-semibold" style={{ color }}><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} />{tag}</p>
+          <button onClick={onClose} aria-label="Close" className="text-pine-500 hover:text-pine-900"><X className="h-4 w-4" /></button>
         </div>
-        <h3 className="mt-2 font-display text-[26px] italic leading-tight">{p.name}</h3>
-        <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/45">{coords(p.lat, p.lon)} · {fmtKm(km(origin, p))} {hasMe ? 'away' : 'from map centre'}</p>
-        {p.about && <p className="mt-4 text-[13.5px] font-light leading-relaxed text-white/75">{p.about}</p>}
-        <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.08] text-[12.5px]">
+        <h3 className="mt-2 font-heading text-[23px] font-semibold leading-tight tracking-tight text-pine-900">{p.name}</h3>
+        <p className="mt-1.5 text-[12px] text-pine-500">{coords(p.lat, p.lon)} · {fmtKm(km(origin, p))} {hasMe ? 'away' : 'from map centre'}</p>
+        {p.about && <p className="mt-4 text-[13.5px]  leading-relaxed text-pine-700">{p.about}</p>}
+        <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-2xl border border-pine-900/[0.08] text-[12.5px]">
           {[['Latitude', p.lat.toFixed(4)], ['Longitude', p.lon.toFixed(4)], [hasMe ? 'From you' : 'From centre', fmtKm(km(origin, p))], ['Type', tag || 'Place']].map(([k, v], i) => (
-            <div key={k} className={cn('p-3', i % 2 && 'border-l border-white/[0.08]', i > 1 && 'border-t border-white/[0.08]')}>
-              <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white/40">{k}</p><p className="mt-1 capitalize text-white/85">{v}</p>
+            <div key={k} className={cn('p-3', i % 2 && 'border-l border-pine-900/[0.08]', i > 1 && 'border-t border-pine-900/[0.08]')}>
+              <p className="text-[12px] font-semibold text-pine-400">{k}</p><p className="mt-1 capitalize text-pine-800">{v}</p>
             </div>
           ))}
         </div>
-        {(p.region || p.addr) && <p className="mt-4 flex items-center gap-2 text-[13px] text-white/75"><MapPin className="h-4 w-4 text-zest-400" />{p.addr || p.region}</p>}
-        {p.hours && <p className="mt-2 flex items-center gap-2 text-[12.5px] text-white/65"><Clock className="h-4 w-4 text-zest-400" />{p.hours}</p>}
-        {p.phone && <a href={`tel:${p.phone}`} className="mt-2 flex items-center gap-2 text-[12.5px] text-white/65 hover:text-white"><Phone className="h-4 w-4 text-zest-400" />{p.phone}</a>}
-        {p.web && <a href={p.web.startsWith('http') ? p.web : `https://${p.web}`} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 text-[12.5px] text-white/65 hover:text-white"><Globe2 className="h-4 w-4 text-zest-400" />Website</a>}
-        {p.best_time && <p className="mt-2 flex items-center gap-2 text-[12.5px] text-white/65"><Clock className="h-4 w-4 text-zest-400" />Best: {p.best_time}</p>}
+        {(p.region || p.addr) && <p className="mt-4 flex items-center gap-2 text-[13px] text-pine-700"><MapPin className="h-4 w-4 text-pine-600" />{p.addr || p.region}</p>}
+        {p.hours && <p className="mt-2 flex items-center gap-2 text-[12.5px] text-pine-600"><Clock className="h-4 w-4 text-pine-600" />{p.hours}</p>}
+        {p.phone && <a href={`tel:${p.phone}`} className="mt-2 flex items-center gap-2 text-[12.5px] text-pine-600 hover:text-pine-900"><Phone className="h-4 w-4 text-pine-600" />{p.phone}</a>}
+        {p.web && <a href={p.web.startsWith('http') ? p.web : `https://${p.web}`} target="_blank" rel="noreferrer" className="mt-2 flex items-center gap-2 text-[12.5px] text-pine-600 hover:text-pine-900"><Globe2 className="h-4 w-4 text-pine-600" />Website</a>}
+        {p.best_time && <p className="mt-2 flex items-center gap-2 text-[12.5px] text-pine-600"><Clock className="h-4 w-4 text-pine-600" />Best: {p.best_time}</p>}
         {(link || p.osm) && (
-          <div className="mt-5 rounded-2xl border border-zest-400/20 bg-zest-400/[0.04] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zest-300">{p.osm ? 'On OpenStreetMap' : 'On Safar'}</p>
+          <div className="mt-5 rounded-2xl border border-pine-900/[0.08] bg-meadow-50 p-4">
+            <p className="text-[12px] font-semibold text-pine-700">{p.osm ? 'On OpenStreetMap' : 'On Safar'}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {p.layer === 'tours' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-zest-400/40 px-3.5 py-2 text-[12.5px] text-zest-300 hover:bg-zest-400/10"><Play className="h-3.5 w-3.5" />Open 360° tour</Link>}
-              {p.layer === 'gems' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-zest-400/40 px-3.5 py-2 text-[12.5px] text-zest-300 hover:bg-zest-400/10"><Gem className="h-3.5 w-3.5" />Open the gem</Link>}
-              {p.layer === 'places' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-zest-400/40 px-3.5 py-2 text-[12.5px] text-zest-300 hover:bg-zest-400/10"><Landmark className="h-3.5 w-3.5" />Things to do</Link>}
-              {p.layer !== 'osm' && <Link to={`/360?mode=street&q=${encodeURIComponent(p.name)}`} className="flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-[12.5px] text-white/75 hover:text-white"><Rotate3d className="h-3.5 w-3.5" />Street view</Link>}
-              {p.osm && <a href={p.osm} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-2 text-[12.5px] text-white/75 hover:text-white"><ExternalLink className="h-3.5 w-3.5" />View on OSM</a>}
+              {p.layer === 'tours' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-pine-900/15 bg-white px-3.5 py-2 text-[12.5px] text-pine-800 hover:bg-meadow-100"><Play className="h-3.5 w-3.5" />Open 360° tour</Link>}
+              {p.layer === 'gems' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-pine-900/15 bg-white px-3.5 py-2 text-[12.5px] text-pine-800 hover:bg-meadow-100"><Gem className="h-3.5 w-3.5" />Open the gem</Link>}
+              {p.layer === 'places' && <Link to={link} className="flex items-center gap-1.5 rounded-full border border-pine-900/15 bg-white px-3.5 py-2 text-[12.5px] text-pine-800 hover:bg-meadow-100"><Landmark className="h-3.5 w-3.5" />Things to do</Link>}
+              {p.layer !== 'osm' && <Link to={`/360?mode=street&q=${encodeURIComponent(p.name)}`} className="flex items-center gap-1.5 rounded-full border border-pine-900/15 px-3.5 py-2 text-[12.5px] text-pine-700 hover:text-pine-900"><Rotate3d className="h-3.5 w-3.5" />Street view</Link>}
+              {p.osm && <a href={p.osm} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-full border border-pine-900/15 px-3.5 py-2 text-[12.5px] text-pine-700 hover:text-pine-900"><ExternalLink className="h-3.5 w-3.5" />View on OSM</a>}
             </div>
           </div>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-2 border-t border-white/[0.06] p-3">
-        <button onClick={onAdd} className="flex items-center justify-center gap-1.5 rounded-full border border-white/15 py-3 text-[13.5px] hover:bg-white/[0.05]"><Plus className="h-4 w-4" />Add to route</button>
+      <div className="grid grid-cols-2 gap-2 border-t border-pine-900/[0.07] p-3">
+        <button onClick={onAdd} className="flex items-center justify-center gap-1.5 rounded-full border border-pine-900/15 py-3 text-[13.5px] hover:bg-meadow-100"><Plus className="h-4 w-4" />Add to route</button>
         <button onClick={onDirections} className="flex items-center justify-center gap-1.5 rounded-full bg-zest-400 py-3 text-[13.5px] font-medium text-pine-950 hover:bg-zest-300"><Navigation className="h-4 w-4" />Directions</button>
       </div>
     </div>
@@ -454,40 +456,40 @@ function PlaceSheet({ p, origin, hasMe, onClose, onAdd, onDirections }) {
 
 function RoutePanel({ stops, trip, routing, showSteps, setShowSteps, onClose, onMove, onRemove, onClear, onStartHere }) {
   return (
-    <div className="absolute bottom-4 right-4 top-4 z-10 flex w-[min(370px,calc(100%-2rem))] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-pine-950/90 shadow-lift backdrop-blur-xl">
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em]"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-zest-400 align-middle" />Route planner</p>
-        <button onClick={onClose} aria-label="Close" className="text-white/50 hover:text-white"><X className="h-4 w-4" /></button>
+    <div className="absolute bottom-4 right-4 top-4 z-10 flex w-[min(370px,calc(100%-2rem))] flex-col overflow-hidden rounded-[24px] border border-pine-900/10 bg-white/95 shadow-lift backdrop-blur-xl">
+      <div className="flex items-center justify-between border-b border-pine-900/[0.07] px-5 py-4">
+        <p className="text-[12px] font-semibold"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-zest-400 align-middle" />Route planner</p>
+        <button onClick={onClose} aria-label="Close" className="text-pine-500 hover:text-pine-900"><X className="h-4 w-4" /></button>
       </div>
       {!stops.length ? (
         <div className="grid flex-1 place-items-center p-8 text-center">
           <div>
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-white/10 bg-white/[0.04]"><RouteIcon className="h-6 w-6 text-zest-300" /></span>
-            <p className="mt-5 font-display text-[26px] italic">Build a trip</p>
-            <p className="mt-2 text-[13.5px] font-light leading-relaxed text-white/60">Add stops from the list, from a place’s sheet, or by tapping anywhere on the map.</p>
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-pine-900/10 bg-meadow-50"><RouteIcon className="h-6 w-6 text-pine-700" /></span>
+            <p className="mt-5 font-heading text-[22px] font-semibold text-pine-900">Build a trip</p>
+            <p className="mt-2 text-[13.5px]  leading-relaxed text-pine-600">Add stops from the list, from a place’s sheet, or by tapping anywhere on the map.</p>
           </div>
         </div>
       ) : (
         <>
-          <div className="border-b border-white/[0.06] px-5 py-3">
+          <div className="border-b border-pine-900/[0.07] px-5 py-3">
             <div className="flex items-baseline justify-between">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/45">{stops.length} stop{stops.length > 1 ? 's' : ''}</p>
-              {trip && <p className="text-[14px]"><span className="text-zest-300">{fmtKm(trip.km)}</span> · {fmtDur(trip.seconds)}</p>}
-              {routing === 'loading' && <Loader2 className="h-4 w-4 animate-spin text-white/50" />}
+              <p className="text-[12px] font-semibold text-pine-500">{stops.length} stop{stops.length > 1 ? 's' : ''}</p>
+              {trip && <p className="text-[14px]"><span className="text-pine-700">{fmtKm(trip.km)}</span> · {fmtDur(trip.seconds)}</p>}
+              {routing === 'loading' && <Loader2 className="h-4 w-4 animate-spin text-pine-500" />}
             </div>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-white/35">{routing === 'failed' ? 'No road route between these stops' : stops.length > 1 ? 'Driving · via OSRM' : 'Add one more stop to route'}</p>
+            <p className="mt-1 text-[12px] text-pine-400">{routing === 'failed' ? 'No road route between these stops' : stops.length > 1 ? 'Driving · via OSRM' : 'Add one more stop to route'}</p>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-3">
             {stops.map((s, i) => (
               <div key={s.id + i}>
-                <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
+                <div className="flex items-center gap-3 rounded-2xl border border-pine-900/[0.07] bg-meadow-50 p-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-zest-400 text-[12px] font-bold text-pine-950">{LETTERS[i]}</span>
-                  <span className="min-w-0 flex-1"><span className="block truncate text-[14px]">{s.name}</span><span className="block font-mono text-[10px] text-white/40">{coords(s.lat, s.lon)}</span></span>
-                  <button onClick={() => onMove(i, -1)} disabled={!i} aria-label="Move up" className="text-white/50 hover:text-white disabled:opacity-25"><ArrowUp className="h-3.5 w-3.5" /></button>
-                  <button onClick={() => onMove(i, 1)} disabled={i === stops.length - 1} aria-label="Move down" className="text-white/50 hover:text-white disabled:opacity-25"><ArrowDown className="h-3.5 w-3.5" /></button>
-                  <button onClick={() => onRemove(i)} aria-label="Remove" className="text-white/50 hover:text-white"><X className="h-3.5 w-3.5" /></button>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-[14px]">{s.name}</span><span className="block text-[12px] text-pine-400">{coords(s.lat, s.lon)}</span></span>
+                  <button onClick={() => onMove(i, -1)} disabled={!i} aria-label="Move up" className="text-pine-500 hover:text-pine-900 disabled:opacity-25"><ArrowUp className="h-3.5 w-3.5" /></button>
+                  <button onClick={() => onMove(i, 1)} disabled={i === stops.length - 1} aria-label="Move down" className="text-pine-500 hover:text-pine-900 disabled:opacity-25"><ArrowDown className="h-3.5 w-3.5" /></button>
+                  <button onClick={() => onRemove(i)} aria-label="Remove" className="text-pine-500 hover:text-pine-900"><X className="h-3.5 w-3.5" /></button>
                 </div>
-                {trip?.legs[i] && <p className="my-1 ml-7 border-l border-dashed border-white/15 py-1.5 pl-4 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">{fmtKm(trip.legs[i].km)} · {fmtDur(trip.legs[i].seconds)}</p>}
+                {trip?.legs[i] && <p className="my-1 ml-7 border-l border-dashed border-pine-900/15 py-1.5 pl-4 text-[12px] text-pine-500">{fmtKm(trip.legs[i].km)} · {fmtDur(trip.legs[i].seconds)}</p>}
               </div>
             ))}
             {trip && (
@@ -498,24 +500,24 @@ function RoutePanel({ stops, trip, routing, showSteps, setShowSteps, onClose, on
                 {showSteps && (
                   <ol className="mt-3 space-y-1">
                     {trip.steps.slice(0, 120).map((s, i) => (
-                      <li key={i} className="flex gap-3 rounded-xl px-2 py-2 hover:bg-white/[0.03]">
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-white/15 text-[10px] text-white/60">{i + 1}</span>
-                        <span><span className="block text-[13px]">{s.text}</span>{s.m > 0 && <span className="font-mono text-[10px] uppercase text-white/40">{fmtKm(s.m / 1000)}</span>}</span>
+                      <li key={i} className="flex gap-3 rounded-xl px-2 py-2 hover:bg-meadow-50">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-pine-900/15 text-[12px] text-pine-600">{i + 1}</span>
+                        <span><span className="block text-[13px]">{s.text}</span>{s.m > 0 && <span className=" text-[12px] text-pine-400">{fmtKm(s.m / 1000)}</span>}</span>
                       </li>
                     ))}
                   </ol>
                 )}
-                <a href={googleDirections(stops)} target="_blank" rel="noreferrer" className="mt-3 flex items-center justify-center gap-1.5 text-[12px] text-white/55 hover:text-white">Open in Google Maps <ExternalLink className="h-3 w-3" /></a>
+                <a href={googleDirections(stops)} target="_blank" rel="noreferrer" className="mt-3 flex items-center justify-center gap-1.5 text-[12px] text-pine-500 hover:text-pine-900">Open in Google Maps <ExternalLink className="h-3 w-3" /></a>
               </>
             )}
           </div>
         </>
       )}
-      <div className="border-t border-white/[0.06] p-3">
+      <div className="border-t border-pine-900/[0.07] p-3">
         {stops.length ? (
-          <button onClick={onClear} className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 py-3 text-[13.5px] text-white/80 hover:bg-white/[0.05]"><Trash2 className="h-4 w-4" />Clear route</button>
+          <button onClick={onClear} className="flex w-full items-center justify-center gap-2 rounded-full border border-pine-900/10 py-3 text-[13.5px] text-pine-700 hover:bg-meadow-100"><Trash2 className="h-4 w-4" />Clear route</button>
         ) : (
-          <button onClick={onStartHere} className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 py-3 text-[13.5px] text-white/80 hover:bg-white/[0.05]"><MapPin className="h-4 w-4" />Start from my location</button>
+          <button onClick={onStartHere} className="flex w-full items-center justify-center gap-2 rounded-full border border-pine-900/10 py-3 text-[13.5px] text-pine-700 hover:bg-meadow-100"><MapPin className="h-4 w-4" />Start from my location</button>
         )}
       </div>
     </div>

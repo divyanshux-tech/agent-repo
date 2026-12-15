@@ -463,7 +463,7 @@ function Contacts({ onSos }) {
             {EMBASSIES.map((e) => (
               <li key={e.country} className="flex items-center justify-between py-2.5 text-[13.5px]">
                 <a href={e.url} target="_blank" rel="noreferrer" className="text-pine-900 hover:underline">{e.country}</a>
-                <a href={`tel:+91${e.phone.replace(/\D/g, '').replace(/^0/, '')}`} className="font-mono text-[12.5px] text-pine-600">{e.phone}</a>
+                <a href={`tel:+91${e.phone.replace(/\D/g, '').replace(/^0/, '')}`} className="tabular-nums text-[12.5px] text-pine-600">{e.phone}</a>
               </li>
             ))}
           </ul>

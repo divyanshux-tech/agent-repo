@@ -168,7 +168,7 @@ export default function ChecklistPage() {
           <div className="relative mx-auto max-w-[880px]">
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-zest-300">• Pre-trip · packing intelligence •</p>
             <h1 className="mt-6 text-[44px] font-medium leading-[1.02] tracking-tight sm:text-[68px]">
-              Pack for the place,<br /><span className="font-display font-normal italic text-zest-300">not for the guesswork</span>
+              Pack for the place,<br /><span className="font-heading font-semibold text-zest-300">not for the guesswork</span>
             </h1>
             <p className="mx-auto mt-6 max-w-[680px] text-[16px] font-light leading-relaxed text-white/70">
               Tell Safar where you are going, when, and with whom. It reads the terrain, the season and your travelling party, then builds the list.
@@ -189,7 +189,7 @@ export default function ChecklistPage() {
                     <div className="flex items-start justify-between gap-2">
                       <button onClick={() => { setActiveId(t.id); setFormOpen(false); }} className="min-w-0 flex-1 text-left">
                         <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50"><MapPin className="h-3 w-3" />{t.dest.split(',')[0]}</p>
-                        <p className={cn('mt-1.5 truncate font-display text-[20px] italic', t.id === activeId ? 'text-zest-300' : 'text-white')}>{t.name}</p>
+                        <p className={cn('mt-1.5 truncate font-heading font-semibold text-[20px]', t.id === activeId ? 'text-zest-300' : 'text-white')}>{t.name}</p>
                         <p className="mt-0.5 text-[11.5px] tracking-wide text-white/45">{t.date ? new Date(t.date).toDateString().slice(4) : 'Date not set'}</p>
                       </button>
                       <div className="flex gap-1">
@@ -239,10 +239,10 @@ export default function ChecklistPage() {
                   <div className="mb-10 text-center">
                     <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-zest-400/30 bg-zest-400/[0.06]"><Package className="h-7 w-7 text-zest-300" /></span>
                     <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.26em] text-zest-300">• - - - Nothing packed yet - - - •</p>
-                    <h2 className="mt-4 font-display text-[36px] leading-tight sm:text-[44px]">Your first list is one form away</h2>
+                    <h2 className="mt-4 font-heading font-semibold text-[36px] leading-tight sm:text-[44px]">Your first list is one form away</h2>
                   </div>
                 )}
-                {formOpen && <h2 className="mb-6 font-display text-[30px] italic">{editing ? 'Trip details' : 'A new trip'}</h2>}
+                {formOpen && <h2 className="mb-6 font-heading font-semibold text-[30px]">{editing ? 'Trip details' : 'A new trip'}</h2>}
                 <Field label="Trip name"><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Winter run to Ladakh" className={inputCls} /></Field>
                 <Field label="Destination"><input required value={form.dest} onChange={(e) => setForm({ ...form, dest: e.target.value })} placeholder="Leh, Ladakh" className={inputCls} /></Field>
                 <Field label="Trip type">
@@ -281,7 +281,7 @@ export default function ChecklistPage() {
                 {/* header */}
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <h2 className="font-display text-[40px] leading-tight">{trip.name}</h2>
+                    <h2 className="font-heading font-semibold text-[40px] leading-tight">{trip.name}</h2>
                     <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white/55">
                       <span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" />{trip.dest}</span>
                       <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" />{trip.date ? new Date(trip.date).toDateString().slice(4) : 'Date not set'} · {trip.days}d</span>
@@ -308,7 +308,7 @@ export default function ChecklistPage() {
                     {stats.crit - stats.critDone > 0 ? (
                       <div className="flex gap-3 rounded-2xl border border-white/[0.08] bg-pine-900/50 p-4">
                         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-zest-300" />
-                        <div><p className="font-display text-[19px]">{stats.crit - stats.critDone} critical item{stats.crit - stats.critDone > 1 ? 's' : ''} still unpacked</p>
+                        <div><p className="font-heading font-semibold text-[19px]">{stats.crit - stats.critDone} critical item{stats.crit - stats.critDone > 1 ? 's' : ''} still unpacked</p>
                           <p className="mt-0.5 text-[13.5px] font-light text-white/60">These are the things you cannot buy at the destination. Clear them first.</p>
                           <button onClick={() => setFilter('critical')} className="no-print mt-2 text-[12.5px] text-zest-300 hover:underline">Show only critical →</button></div>
                       </div>
@@ -330,7 +330,7 @@ export default function ChecklistPage() {
                         return (
                           <div key={i} className="flex gap-3 rounded-[20px] border border-white/[0.08] bg-white/[0.02] p-5">
                             <Icon className={cn('mt-0.5 h-5 w-5 shrink-0', n.icon === 'alert' ? 'text-clay-400' : 'text-white/60')} />
-                            <div><p className="font-display text-[18px] leading-snug">{n.title}</p><p className="mt-1.5 text-[13.5px] font-light leading-relaxed text-white/65">{n.body}</p></div>
+                            <div><p className="font-heading font-semibold text-[18px] leading-snug">{n.title}</p><p className="mt-1.5 text-[13.5px] font-light leading-relaxed text-white/65">{n.body}</p></div>
                           </div>
                         );
                       })}
@@ -375,7 +375,7 @@ export default function ChecklistPage() {
                         <div className="flex items-center gap-4 px-1">
                           <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.03]"><Icon className="h-5 w-5 text-white/75" /></span>
                           <div className="flex-1">
-                            <h3 className="font-display text-[24px] leading-tight">{c.label}</h3>
+                            <h3 className="font-heading font-semibold text-[24px] leading-tight">{c.label}</h3>
                             <div className="mt-1 flex items-center gap-3"><p className="text-[12px] tracking-[0.12em] text-white/45">{done}/{all.length} packed</p>
                               <span className="h-1 w-28 overflow-hidden rounded-full bg-white/10"><span className="block h-full bg-zest-400" style={{ width: `${(done / all.length) * 100}%` }} /></span></div>
                           </div>

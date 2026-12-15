@@ -34,7 +34,7 @@ export default function CompassLoader({ label = 'Unrolling the panorama', detail
             <div className="absolute inset-y-0 left-0 bg-zest-400 transition-[width] duration-300" style={{ width: `${p}%` }} />
             <span className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zest-400 transition-[left] duration-300" style={{ left: `${p}%` }} />
           </div>
-          <p className="mt-2 font-mono text-[11px] text-white/60">{p}%</p>
+          <p className="mt-2 tabular-nums text-[11px] text-white/60">{p}%</p>
         </div>
       ) : (
         <div className="mt-5 flex gap-1.5">

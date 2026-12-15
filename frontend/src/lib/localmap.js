@@ -31,9 +31,9 @@ export const CATEGORIES = [
 ];
 
 export const LAYERS = [
-  { id: 'gems', label: 'Hidden gems', color: '#5FD3B0' },
+  { id: 'gems', label: 'Hidden gems', color: '#126B63' },
   { id: 'tours', label: '360° tours', color: '#D7EE4E' },
-  { id: 'places', label: 'Destinations', color: '#E6C14E' },
+  { id: 'places', label: 'Destinations', color: '#D9693F' },
 ];
 
 export const km = (a, b) => {

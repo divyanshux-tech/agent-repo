@@ -462,7 +462,7 @@ export default function ChatPage() {
           <header className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-4 sm:px-7">
             <button onClick={() => setDrawer(true)} className="grid h-8 w-8 place-items-center rounded-lg text-white/60 hover:bg-white/5 lg:hidden" aria-label="Menu"><Menu className="h-4 w-4" /></button>
             <div className="flex-1">
-              <div className="font-display text-[19px] leading-tight">Conversation</div>
+              <div className="font-heading font-semibold text-[19px] leading-tight">Conversation</div>
               <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/40">
                 <span className={cn('h-1.5 w-1.5 rounded-full', busy ? 'animate-pulse bg-peacock-400' : 'bg-brass-400')} />{busy ? 'Thinking' : 'Ready'}
               </div>
@@ -473,8 +473,8 @@ export default function ChatPage() {
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
             {messages.length === 0 ? (
               <div className="mx-auto flex min-h-full max-w-2xl flex-col items-center justify-center px-6 py-10 text-center">
-                <div className="font-mono text-[11px] tracking-[0.3em] text-white/35">27.17° N · 78.04° E</div>
-                <h1 className="mt-4 font-display text-[40px] leading-[1.05] text-white sm:text-[46px]">Where shall we <em className="text-brass-400">go?</em></h1>
+                <div className="tabular-nums text-[11px] tracking-[0.3em] text-white/35">27.17° N · 78.04° E</div>
+                <h1 className="mt-4 font-heading font-semibold text-[40px] leading-[1.05] text-white sm:text-[46px]">Where shall we <em className="text-brass-400">go?</em></h1>
                 <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/55">Itineraries, fares, stays and seasons across India. Ask in plain Hindi, English or Hinglish, and I'll work it out.</p>
                 <div className="my-8 flex w-full max-w-md items-center gap-2 text-brass-400">
                   <span className="h-1 w-1 rounded-full bg-brass-400" /><span className="h-px flex-1 border-t border-dashed border-white/15" />
@@ -556,7 +556,7 @@ export default function ChatPage() {
             <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-forest-950/80 to-transparent" />
             <div className="absolute left-6 top-5">
               <div className="text-[10.5px] uppercase tracking-[0.22em] text-brass-300">360° view</div>
-              <div className="font-display text-[24px]">{pano.name}</div>
+              <div className="font-heading font-semibold text-[24px]">{pano.name}</div>
               {pano.attribution && <div className="text-[10px] text-white/35">{pano.attribution}</div>}
             </div>
             <div className="absolute right-5 top-5 flex gap-2">

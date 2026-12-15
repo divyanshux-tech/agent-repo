@@ -415,7 +415,7 @@ export function ToolPanel({ id, onClose, ask, openVoice }) {
       <div className="flex items-center gap-3 border-b border-white/[0.06] px-5 py-4">
         <span className="grid h-10 w-10 place-items-center rounded-xl border border-brass-400/20 bg-brass-400/10 text-brass-400"><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
         <div className="min-w-0 flex-1">
-          <div className="font-display text-[19px] leading-tight text-white">{meta.title}</div>
+          <div className="font-heading font-semibold text-[19px] leading-tight text-white">{meta.title}</div>
           <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] text-white/40"><span className="h-1 w-1 rounded-full bg-brass-400" />{meta.sub}</div>
         </div>
         <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full border border-white/10 text-white/50 hover:text-white" aria-label="Close panel"><X className="h-4 w-4" /></button>
