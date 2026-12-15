@@ -1,0 +1,2323 @@
+[
+  {
+    "slug": "new-delhi",
+    "name": "New Delhi",
+    "state": "Delhi",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Monuments, museums and Mughal tombs",
+    "about": "India's capital layers eight centuries of history into one sprawling city, from Sultanate towers and Mughal tombs to the grand avenues of Lutyens' Delhi. Leafy boulevards, world-class museums and a superb food scene make it an easy first stop on any north India trip.",
+    "interests": ["heritage", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Indira Gandhi International Airport is about 15 km from central Delhi, and New Delhi Railway Station connects to almost every part of the country.",
+    "iconic": true,
+    "wiki": "New Delhi",
+    "themes": ["qutub-minar", "humayuns-tomb", "india-gate"],
+    "tips": [
+      "The Delhi Metro is the quickest way to get between sights and avoids traffic jams.",
+      "Winter mornings can be foggy and smoggy, so plan outdoor sightseeing for late morning and afternoon.",
+      "Carry a scarf or stole for visiting religious sites."
+    ],
+    "attractions": [
+      {
+        "slug": "qutub-minar",
+        "name": "Qutub Minar",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "A soaring red sandstone and marble victory tower begun around 1199 by Qutb-ud-din Aibak and completed by his successors. The surrounding complex holds the Quwwat-ul-Islam mosque and the famous rust-resistant Iron Pillar.",
+        "highlights": ["Intricately carved calligraphy bands on the tower", "The Iron Pillar, over 1,600 years old", "Alai Darwaza gateway", "The unfinished Alai Minar"],
+        "duration": "1.5–2 hours",
+        "bestTime": "Late afternoon, when the sandstone glows",
+        "unesco": true,
+        "wiki": "Qutb Minar"
+      },
+      {
+        "slug": "humayuns-tomb",
+        "name": "Humayun's Tomb",
+        "type": "Mausoleum",
+        "interests": ["heritage"],
+        "about": "Built in the 1560s for the Mughal emperor Humayun, this was the first great garden tomb in India and a clear forerunner of the Taj Mahal. Its symmetrical charbagh gardens and double dome are beautifully restored.",
+        "highlights": ["The double-domed main mausoleum", "Charbagh garden with water channels", "Isa Khan's tomb near the entrance", "Arab Serai and Nila Gumbad"],
+        "duration": "1.5–2 hours",
+        "bestTime": "Early morning for soft light and fewer people",
+        "unesco": true,
+        "wiki": "Humayun's Tomb"
+      },
+      {
+        "slug": "india-gate",
+        "name": "India Gate and Kartavya Path",
+        "type": "Memorial",
+        "interests": ["heritage", "culture"],
+        "about": "A 42-metre war memorial arch honouring Indian soldiers who died in the First World War, standing at the end of the ceremonial Kartavya Path. The National War Memorial sits right beside it, and the lawns fill with families in the evenings.",
+        "highlights": ["India Gate lit up after sunset", "National War Memorial", "View down Kartavya Path to Rashtrapati Bhavan", "Evening street snacks on the lawns"],
+        "duration": "1 hour",
+        "bestTime": "Evening, when it is illuminated",
+        "wiki": "India Gate"
+      },
+      {
+        "slug": "akshardham",
+        "name": "Swaminarayan Akshardham",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "A vast temple complex opened in 2005, built from pink sandstone and white marble with thousands of carved figures. Exhibitions and a water show tell stories from Indian culture and the life of Bhagwan Swaminarayan.",
+        "highlights": ["Hand-carved central monument", "Gajendra Peeth elephant plinth", "Evening water and light show", "Landscaped gardens"],
+        "duration": "3–4 hours",
+        "goodToKnow": ["Mobile phones, cameras and bags are not allowed inside; use the cloakroom at the entrance"],
+        "wiki": "Akshardham (Delhi)"
+      },
+      {
+        "slug": "lotus-temple",
+        "name": "Lotus Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "A Baha'i House of Worship shaped like a blooming lotus, made of 27 free-standing marble petals. Open to people of all faiths, it is a calm space for silent prayer and one of Delhi's best-known modern buildings.",
+        "highlights": ["Marble petal architecture", "Silent prayer hall", "Surrounding pools and gardens"],
+        "duration": "1 hour",
+        "wiki": "Lotus Temple"
+      }
+    ]
+  },
+  {
+    "slug": "old-delhi",
+    "name": "Old Delhi",
+    "state": "Delhi",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Shahjahanabad's forts, mosques and bazaars",
+    "about": "Old Delhi was Shah Jahan's walled capital of Shahjahanabad, and its narrow lanes still hum with traders, spice sellers and street-food stalls. The Red Fort and Jama Masjid anchor a neighbourhood best explored slowly, on foot or by cycle rickshaw.",
+    "interests": ["heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Chandni Chowk and Lal Quila metro stations sit at the heart of the area, and Old Delhi Railway Station is within walking distance.",
+    "wiki": "Old Delhi",
+    "tips": [
+      "Take the metro in and explore on foot or by cycle rickshaw; driving into the lanes is slow.",
+      "Go hungry and try parathas, jalebis and kebabs from long-established shops.",
+      "Keep valuables secure in crowded bazaars."
+    ],
+    "attractions": [
+      {
+        "slug": "red-fort",
+        "name": "Red Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "Shah Jahan's massive red sandstone palace-fortress, completed in 1648, was the seat of Mughal power for nearly two centuries. The Prime Minister hoists the national flag here every Independence Day.",
+        "highlights": ["Lahori Gate and Chatta Chowk bazaar", "Diwan-i-Aam and Diwan-i-Khas", "Museums inside the fort", "Evening sound and light show"],
+        "duration": "2–3 hours",
+        "goodToKnow": ["Closed on Mondays"],
+        "unesco": true,
+        "wiki": "Red Fort"
+      },
+      {
+        "slug": "jama-masjid",
+        "name": "Jama Masjid",
+        "type": "Mosque",
+        "interests": ["heritage", "spiritual"],
+        "about": "One of India's largest mosques, built by Shah Jahan in the 1650s, with a courtyard that can hold thousands of worshippers. Climbing the southern minaret rewards you with a sweeping view over Old Delhi.",
+        "highlights": ["Vast sandstone courtyard", "Marble domes and tall minarets", "View from the southern minaret"],
+        "duration": "1 hour",
+        "goodToKnow": ["Dress modestly and remove shoes before entering", "Tourist entry is restricted during prayer times"],
+        "wiki": "Jama Masjid, Delhi"
+      },
+      {
+        "slug": "chandni-chowk",
+        "name": "Chandni Chowk",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "Old Delhi's main bazaar street dates back to the 17th century and is lined with temples, a gurdwara, a church and countless shops. Side lanes specialise in everything from wedding wear to silver jewellery.",
+        "highlights": ["Paranthe Wali Gali", "Gurudwara Sis Ganj Sahib", "Kinari Bazaar and Dariba Kalan", "Old-school sweet shops"],
+        "duration": "2–3 hours",
+        "bestTime": "Morning, before the lanes get packed",
+        "wiki": "Chandni Chowk"
+      },
+      {
+        "slug": "khari-baoli",
+        "name": "Khari Baoli",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "Asia's largest wholesale spice market, where sacks of chillies, turmeric, dry fruits and herbs fill the shops and the air. Porters hauling huge loads make it a vivid slice of working Delhi.",
+        "highlights": ["Mounds of spices and dry fruits", "Old havelis turned into warehouses", "Rooftop views of the market"],
+        "duration": "1 hour",
+        "wiki": "Khari Baoli"
+      }
+    ]
+  },
+  {
+    "slug": "agra",
+    "name": "Agra",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Taj Mahal and Mughal masterpieces",
+    "about": "Agra was the Mughal capital for much of the 16th and 17th centuries and holds three UNESCO World Heritage Sites. Most visitors come for the Taj Mahal, but the city's forts, tombs and Mughlai food deserve a full day or two.",
+    "interests": ["heritage", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Agra Cantt railway station has fast trains from Delhi (about 2 hours), and the Yamuna Expressway connects the two cities by road.",
+    "iconic": true,
+    "wiki": "Agra",
+    "themes": ["taj-mahal", "agra-fort", "fatehpur-sikri"],
+    "tips": [
+      "Visit the Taj Mahal at sunrise for the best light and smallest crowds.",
+      "Only small essentials are allowed inside the Taj; leave large bags at your hotel.",
+      "Try Agra's famous petha and a bedai-jalebi breakfast."
+    ],
+    "attractions": [
+      {
+        "slug": "taj-mahal",
+        "name": "Taj Mahal",
+        "type": "Mausoleum",
+        "interests": ["heritage"],
+        "about": "Shah Jahan built this white marble mausoleum for his wife Mumtaz Mahal in the 17th century, and it is widely considered the finest example of Mughal architecture. Its colour shifts through the day, from soft pink at dawn to bright white at noon.",
+        "highlights": ["Inlaid pietra dura stonework", "Reflections in the central water channel", "Mosque and guest house flanking the tomb", "Views of the Yamuna from the rear terrace"],
+        "duration": "2–3 hours",
+        "bestTime": "Sunrise, to beat crowds and heat",
+        "goodToKnow": ["Closed on Fridays"],
+        "unesco": true,
+        "wiki": "Taj Mahal"
+      },
+      {
+        "slug": "agra-fort",
+        "name": "Agra Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "This walled red sandstone city was rebuilt by Akbar and later embellished with white marble palaces by Shah Jahan, who spent his final years imprisoned here. Its balconies look across the river to the Taj Mahal.",
+        "highlights": ["Musamman Burj with Taj views", "Diwan-i-Aam and Diwan-i-Khas", "Jahangiri Mahal", "Sheesh Mahal mirror work"],
+        "duration": "2 hours",
+        "unesco": true,
+        "wiki": "Agra Fort"
+      },
+      {
+        "slug": "fatehpur-sikri",
+        "name": "Fatehpur Sikri",
+        "type": "Historic City",
+        "interests": ["heritage"],
+        "about": "Akbar's short-lived capital, built in the late 16th century about 40 km from Agra, is a remarkably intact Mughal city of palaces, courtyards and a grand mosque. The Buland Darwaza is one of the tallest gateways in the world.",
+        "highlights": ["Buland Darwaza", "Tomb of Salim Chishti", "Panch Mahal", "Diwan-i-Khas with its carved central pillar"],
+        "duration": "3 hours",
+        "unesco": true,
+        "wiki": "Fatehpur Sikri"
+      },
+      {
+        "slug": "itmad-ud-daulah",
+        "name": "Itmad-ud-Daulah's Tomb",
+        "type": "Mausoleum",
+        "interests": ["heritage"],
+        "about": "Often called the 'Baby Taj', this delicate marble tomb was built by Nur Jahan for her father in the 1620s. It was among the first Mughal buildings to use extensive pietra dura inlay.",
+        "highlights": ["Fine marble inlay work", "Lattice screens", "Quiet riverside gardens"],
+        "duration": "1 hour",
+        "wiki": "Tomb of I'timād-ud-Daulah"
+      },
+      {
+        "slug": "mehtab-bagh",
+        "name": "Mehtab Bagh",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "A Mughal garden on the opposite bank of the Yamuna, aligned perfectly with the Taj Mahal. It offers a peaceful, crowd-free view of the monument, especially at sunset.",
+        "highlights": ["Taj Mahal view across the river", "Restored Mughal garden layout", "Sunset photography"],
+        "duration": "1 hour",
+        "bestTime": "Sunset",
+        "wiki": "Mehtab Bagh"
+      }
+    ]
+  },
+  {
+    "slug": "varanasi",
+    "name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Ghats, Ganga aarti and timeless rituals",
+    "about": "One of the world's oldest continuously inhabited cities, Varanasi is Hinduism's holiest city, strung along a crescent of ghats on the Ganga. Dawn boat rides, evening aarti and the maze of old lanes make it unlike anywhere else in India.",
+    "interests": ["spiritual", "culture", "heritage", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Lal Bahadur Shastri International Airport is about 25 km from the ghats, and Varanasi Junction has trains from across India.",
+    "iconic": true,
+    "wiki": "Varanasi",
+    "themes": ["dashashwamedh-ghat", "kashi-vishwanath-temple", "sarnath"],
+    "tips": [
+      "Take a sunrise boat ride along the ghats; agree on the fare and route before you board.",
+      "Photography of cremations at Manikarnika Ghat is considered disrespectful; ask before taking any photos.",
+      "Try kachori-sabzi for breakfast, malaiyo in winter and a Banarasi paan."
+    ],
+    "attractions": [
+      {
+        "slug": "dashashwamedh-ghat",
+        "name": "Dashashwamedh Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "culture"],
+        "about": "The busiest and most central ghat in Varanasi, famous for the grand Ganga aarti performed every evening by a line of priests with large brass lamps. Crowds gather on the steps and on boats to watch.",
+        "highlights": ["Evening Ganga aarti", "Watching the aarti from a boat", "Morning bathers and rituals"],
+        "duration": "1.5–2 hours",
+        "bestTime": "Arrive before sunset for a good spot at the aarti",
+        "wiki": "Dashashwamedh Ghat"
+      },
+      {
+        "slug": "kashi-vishwanath-temple",
+        "name": "Kashi Vishwanath Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "One of the twelve Jyotirlingas, this is among the most revered Shiva temples in India, with a gold-plated spire. The Kashi Vishwanath Corridor now links the temple directly to the ghats.",
+        "highlights": ["Gold-plated shikhara", "Kashi Vishwanath Corridor to the Ganga", "Mangala aarti before dawn"],
+        "duration": "1–2 hours",
+        "bestTime": "Early morning on weekdays",
+        "goodToKnow": ["Mobile phones and bags are not allowed inside; use lockers outside"],
+        "wiki": "Kashi Vishwanath Temple"
+      },
+      {
+        "slug": "sarnath",
+        "name": "Sarnath",
+        "type": "Buddhist Site",
+        "interests": ["spiritual", "heritage"],
+        "about": "About 10 km from Varanasi, Sarnath is where the Buddha gave his first sermon after enlightenment. Its deer park, stupas and museum make it one of the four major Buddhist pilgrimage sites.",
+        "highlights": ["Dhamek Stupa", "Ashokan pillar remains", "Lion Capital in the Sarnath Museum", "Mulagandha Kuti Vihar murals"],
+        "duration": "3 hours",
+        "wiki": "Sarnath"
+      },
+      {
+        "slug": "manikarnika-ghat",
+        "name": "Manikarnika Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "culture"],
+        "about": "Varanasi's main cremation ghat, where funeral pyres burn day and night. Hindus believe being cremated here brings liberation, making it a powerful, sobering place to observe quietly.",
+        "highlights": ["Seen best from a boat", "Ancient ghat architecture", "Insight into Hindu beliefs about death"],
+        "duration": "30 minutes",
+        "goodToKnow": ["Do not photograph cremations"],
+        "wiki": "Manikarnika Ghat"
+      },
+      {
+        "slug": "assi-ghat",
+        "name": "Assi Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "culture"],
+        "about": "The southernmost major ghat, popular with students, yoga practitioners and travellers. Its morning programme of aarti, music and yoga is a gentler alternative to the evening crowds at Dashashwamedh.",
+        "highlights": ["Subah-e-Banaras morning programme", "Cafes and bookshops nearby", "Start point for boat rides"],
+        "duration": "1–2 hours",
+        "bestTime": "Dawn",
+        "wiki": "Assi Ghat"
+      }
+    ]
+  },
+  {
+    "slug": "lucknow",
+    "name": "Lucknow",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Nawabi grandeur and Awadhi kebabs",
+    "about": "The capital of Uttar Pradesh was once the seat of the Nawabs of Awadh, who left behind grand imambaras and a refined culture of poetry, manners and cuisine. Today it is loved for its kebabs, chikankari embroidery and unhurried charm.",
+    "interests": ["heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Chaudhary Charan Singh International Airport is about 15 km from the city centre, and Lucknow Charbagh station is a major rail hub.",
+    "wiki": "Lucknow",
+    "tips": [
+      "Head to Aminabad and Chowk for Awadhi kebabs, biryani and nihari.",
+      "Hire a licensed guide at Bara Imambara to explore the Bhool Bhulaiya maze.",
+      "Shop for chikankari at Chowk and Aminabad, where it is often made locally."
+    ],
+    "attractions": [
+      {
+        "slug": "bara-imambara",
+        "name": "Bara Imambara",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "Built by Nawab Asaf-ud-Daula in 1784 partly as a famine-relief project, this huge hall is famed for its unsupported vaulted ceiling. Above it lies the Bhool Bhulaiya, a labyrinth of narrow passages.",
+        "highlights": ["Bhool Bhulaiya maze", "Central hall without beams", "Asfi Mosque", "Shahi Baoli stepwell"],
+        "duration": "2 hours",
+        "wiki": "Bara Imambara"
+      },
+      {
+        "slug": "rumi-darwaza",
+        "name": "Rumi Darwaza",
+        "type": "Gateway",
+        "interests": ["heritage"],
+        "about": "A 60-foot ornate gateway built in 1784 that has become the symbol of Lucknow. It stands right next to the Bara Imambara on the road to the old city.",
+        "highlights": ["Ornate Awadhi architecture", "Photos at dusk", "Clock Tower nearby"],
+        "duration": "30 minutes",
+        "wiki": "Rumi Darwaza"
+      },
+      {
+        "slug": "chota-imambara",
+        "name": "Chota Imambara",
+        "type": "Monument",
+        "interests": ["heritage", "spiritual"],
+        "about": "Built in the 1830s by Nawab Muhammad Ali Shah, this imambara is known for its gilded dome and glittering interior filled with chandeliers. It is especially beautiful when lit up during Muharram.",
+        "highlights": ["Belgian glass chandeliers", "Calligraphy on the facade", "Miniature Taj-like tombs inside"],
+        "duration": "1 hour",
+        "wiki": "Chota Imambara"
+      },
+      {
+        "slug": "the-residency",
+        "name": "The Residency",
+        "type": "Historic Site",
+        "interests": ["heritage"],
+        "about": "The ruined British Residency complex was besieged for months during the uprising of 1857. Its shell-scarred walls, cemetery and small museum tell the story of the siege.",
+        "highlights": ["Cannon-marked ruins", "1857 Memorial Museum", "Peaceful lawns"],
+        "duration": "1.5 hours",
+        "wiki": "The Residency, Lucknow"
+      }
+    ]
+  },
+  {
+    "slug": "ayodhya",
+    "name": "Ayodhya",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Lord Ram's birthplace on the Saryu",
+    "about": "Revered as the birthplace of Lord Ram, Ayodhya on the banks of the Saryu is one of Hinduism's seven sacred cities. The new Ram Mandir, consecrated in January 2024, has made it one of India's most visited pilgrimage towns.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Maharishi Valmiki International Airport serves the city, and Ayodhya Dham Junction has direct trains from Delhi, Lucknow and Varanasi.",
+    "wiki": "Ayodhya",
+    "tips": [
+      "Visit early in the morning on weekdays to avoid the longest queues at the Ram Mandir.",
+      "Deepotsav at Diwali, when the ghats are lined with lakhs of diyas, is spectacular but very crowded; book stays early.",
+      "Carry minimal belongings, since several temples have strict security checks."
+    ],
+    "attractions": [
+      {
+        "slug": "ram-mandir",
+        "name": "Shri Ram Janmabhoomi Mandir",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A grand temple built in the Nagara style of pink sandstone, marking the site Hindus revere as Lord Ram's birthplace. The idol of Ram Lalla was consecrated in January 2024.",
+        "highlights": ["Idol of Ram Lalla", "Intricately carved pillars", "Daily aartis"],
+        "duration": "2–3 hours including queues",
+        "goodToKnow": ["Mobile phones and bags are not allowed inside; free lockers are provided"],
+        "wiki": "Ram Mandir"
+      },
+      {
+        "slug": "hanuman-garhi",
+        "name": "Hanuman Garhi",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A hilltop fort-like temple dedicated to Lord Hanuman, reached by a flight of about 76 steps. Tradition holds that devotees should visit here before going to the Ram Mandir.",
+        "highlights": ["Idol of Bal Hanuman", "Views over the old town", "Bustling prasad stalls"],
+        "duration": "1 hour",
+        "wiki": "Hanuman Garhi"
+      },
+      {
+        "slug": "kanak-bhawan",
+        "name": "Kanak Bhawan",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A temple dedicated to Sita and Ram, traditionally believed to be a palace gifted to Sita by Kaikeyi. The present structure was built in the late 19th century.",
+        "highlights": ["Gold-crowned idols of Sita and Ram", "Devotional music", "Ornate courtyard"],
+        "duration": "45 minutes",
+        "wiki": "Kanak Bhawan"
+      },
+      {
+        "slug": "ram-ki-paidi",
+        "name": "Ram ki Paidi and Saryu Ghats",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "A series of ghats along the Saryu river where pilgrims take a holy dip. The evening Saryu aarti and the Deepotsav lights at Diwali are the highlights.",
+        "highlights": ["Evening Saryu aarti", "Riverside walks", "Deepotsav at Diwali"],
+        "duration": "1–2 hours",
+        "bestTime": "Evening"
+      }
+    ]
+  },
+  {
+    "slug": "prayagraj",
+    "name": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "city",
+    "tagline": "The holy Sangam of three rivers",
+    "about": "Prayagraj, formerly Allahabad, sits where the Ganga, the Yamuna and the mythical Saraswati are believed to meet. It hosts the Kumbh Mela, the world's largest religious gathering, and has strong links to India's freedom movement.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Prayagraj Airport is about 12 km from the city, and Prayagraj Junction is a major stop on the Delhi–Howrah rail line.",
+    "wiki": "Prayagraj",
+    "tips": [
+      "The annual Magh Mela (January–February) at the Sangam is a smaller but still vibrant version of the Kumbh.",
+      "Negotiate boat fares to the Sangam before setting off.",
+      "Combine a visit with Varanasi, about 120 km away."
+    ],
+    "attractions": [
+      {
+        "slug": "triveni-sangam",
+        "name": "Triveni Sangam",
+        "type": "River Confluence",
+        "interests": ["spiritual", "water"],
+        "about": "The sacred confluence where the muddy Ganga meets the greener Yamuna, a difference you can see from a boat. Pilgrims take a holy dip here, especially during the Kumbh and Magh Melas.",
+        "highlights": ["Boat ride to the confluence point", "Visible meeting of two rivers", "Migratory birds in winter"],
+        "duration": "2 hours",
+        "bestTime": "Early morning",
+        "wiki": "Triveni Sangam"
+      },
+      {
+        "slug": "anand-bhavan",
+        "name": "Anand Bhavan",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "The Nehru family home, now a museum, was a key centre of the independence movement. Rooms are preserved with original furnishings, letters and photographs.",
+        "highlights": ["Rooms used by Gandhi and Nehru", "Freedom movement exhibits", "Swaraj Bhavan next door"],
+        "duration": "1.5 hours",
+        "wiki": "Anand Bhavan"
+      },
+      {
+        "slug": "allahabad-fort",
+        "name": "Allahabad Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "Built by Akbar in 1583 at the confluence, the fort holds an Ashokan pillar and the sacred Akshayavat tree. Much of it is used by the army, but the Patalpuri temple and Akshayavat are open to pilgrims.",
+        "highlights": ["Akshayavat, the 'immortal' banyan", "Patalpuri underground temple", "Massive riverside walls"],
+        "duration": "1 hour",
+        "wiki": "Allahabad Fort"
+      },
+      {
+        "slug": "khusro-bagh",
+        "name": "Khusro Bagh",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "A walled Mughal garden holding the sandstone tombs of Jahangir's son Khusrau, his mother Shah Begum and his sister. It is a quiet, little-visited gem in the middle of the city.",
+        "highlights": ["Three Mughal tombs", "Painted interiors", "Shaded garden"],
+        "duration": "1 hour",
+        "wiki": "Khusro Bagh"
+      }
+    ]
+  },
+  {
+    "slug": "mathura-vrindavan",
+    "name": "Mathura and Vrindavan",
+    "state": "Uttar Pradesh",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Lord Krishna's childhood land of Braj",
+    "about": "Mathura is revered as Lord Krishna's birthplace, and nearby Vrindavan is where he is said to have spent his childhood. Together they form the heart of Braj, a region of thousands of temples, devotional music and India's most joyous Holi.",
+    "interests": ["spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Mathura Junction is well connected by train to Delhi and Agra, and Vrindavan is about 12 km away by road.",
+    "wiki": "Mathura",
+    "tips": [
+      "Holi celebrations start a week early in Braj, with Lathmar Holi in Barsana and Nandgaon.",
+      "Keep glasses, phones and food out of sight in Vrindavan; the monkeys are expert snatchers.",
+      "Temple timings follow darshan schedules and close in the afternoon, so plan mornings and evenings."
+    ],
+    "attractions": [
+      {
+        "slug": "krishna-janmabhoomi",
+        "name": "Shri Krishna Janmabhoomi",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A temple complex in Mathura built around the prison cell where Lord Krishna is believed to have been born. It is the focal point of Janmashtami celebrations.",
+        "highlights": ["Garbha Griha (birth chamber)", "Keshavdev Temple", "Janmashtami festivities"],
+        "duration": "1.5 hours",
+        "goodToKnow": ["Mobile phones and bags are not permitted inside"],
+        "wiki": "Krishna Janmasthan Temple Complex"
+      },
+      {
+        "slug": "banke-bihari-temple",
+        "name": "Banke Bihari Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "Vrindavan's most beloved temple, where a curtain is drawn in front of the deity every few minutes during darshan. The atmosphere is intensely devotional and often crowded.",
+        "highlights": ["Unique curtain-darshan tradition", "Devotional singing", "Phool Bangla decorations in summer"],
+        "duration": "1 hour",
+        "wiki": "Banke Bihari Temple"
+      },
+      {
+        "slug": "prem-mandir",
+        "name": "Prem Mandir",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "A white Italian marble temple opened in 2012, dedicated to Radha-Krishna and Sita-Ram. Its walls are carved with scenes from Krishna's life, and the grounds come alive with lighting at night.",
+        "highlights": ["Carved marble panels", "Evening light display", "Sculpted tableaux in the gardens"],
+        "duration": "1.5 hours",
+        "bestTime": "Evening",
+        "wiki": "Prem Mandir"
+      },
+      {
+        "slug": "iskcon-vrindavan",
+        "name": "ISKCON Vrindavan",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The Krishna Balaram Mandir, founded by ISKCON in 1975, draws devotees from around the world. Its kirtans and clean, welcoming campus make it a good introduction to Vrindavan.",
+        "highlights": ["Evening kirtan", "Samadhi of Srila Prabhupada", "Vegetarian restaurant on site"],
+        "duration": "1 hour",
+        "wiki": "Krishna Balaram Mandir"
+      },
+      {
+        "slug": "vishram-ghat",
+        "name": "Vishram Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "Mathura's principal ghat on the Yamuna, where Krishna is said to have rested after defeating Kansa. The evening Yamuna aarti here is lovely to watch from a boat.",
+        "highlights": ["Evening Yamuna aarti", "Boat rides", "Old riverside temples"],
+        "duration": "1 hour",
+        "bestTime": "Evening",
+        "wiki": "Vishram Ghat"
+      }
+    ]
+  },
+  {
+    "slug": "rishikesh",
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "town",
+    "tagline": "Yoga capital on the Ganga",
+    "about": "Rishikesh sits where the Ganga leaves the Himalayan foothills, and is known worldwide as the Yoga Capital of the World. Ashrams, riverside aartis and white-water rafting make it equally loved by pilgrims and adventurers.",
+    "interests": ["spiritual", "adventure", "nature", "water"],
+    "bestMonths": [9, 10, 11, 2, 3, 4, 5],
+    "idealDays": 3,
+    "gettingThere": "Jolly Grant Airport in Dehradun is about 20 km away, and Haridwar Junction, about 25 km away, has the widest choice of trains.",
+    "iconic": true,
+    "wiki": "Rishikesh",
+    "themes": ["triveni-ghat", "ram-jhula", "river-rafting"],
+    "tips": [
+      "Rafting usually pauses during the monsoon (roughly July–August); book with licensed operators.",
+      "Rishikesh is a vegetarian, alcohol-free town by tradition and by local rules.",
+      "The International Yoga Festival in March is a good time for short yoga courses."
+    ],
+    "attractions": [
+      {
+        "slug": "triveni-ghat",
+        "name": "Triveni Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "Rishikesh's largest ghat, where pilgrims bathe in the Ganga and gather each evening for the Maha Aarti. Floating leaf-boat diyas on the river is a lovely ritual to join.",
+        "highlights": ["Evening Ganga aarti", "Floating diyas", "Morning bathers"],
+        "duration": "1 hour",
+        "bestTime": "Sunset",
+        "wiki": "Triveni Ghat"
+      },
+      {
+        "slug": "ram-jhula",
+        "name": "Ram Jhula",
+        "type": "Bridge",
+        "interests": ["spiritual", "culture"],
+        "about": "An iron suspension bridge over the Ganga linking Swargashram's ashrams on one bank with the town on the other. The walk across offers fine views of temples and the river.",
+        "highlights": ["Views of the Ganga and temples", "Parmarth Niketan aarti nearby", "Cafes and ashram lanes"],
+        "duration": "1 hour",
+        "wiki": "Ram Jhula"
+      },
+      {
+        "slug": "river-rafting",
+        "name": "White-water Rafting",
+        "type": "Experience",
+        "interests": ["adventure", "water"],
+        "about": "Rishikesh is India's best-known rafting hub, with stretches from Shivpuri and beyond offering rapids for beginners and experienced rafters. Trips include safety briefings, helmets and life jackets.",
+        "highlights": ["Rapids such as Roller Coaster and Golf Course", "Cliff jumping on longer runs", "Riverside camping"],
+        "duration": "2–4 hours",
+        "bestTime": "October–November and March–May"
+      },
+      {
+        "slug": "parmarth-niketan",
+        "name": "Parmarth Niketan",
+        "type": "Ashram",
+        "interests": ["spiritual", "culture"],
+        "about": "One of Rishikesh's largest ashrams, with a riverside ghat known for its musical evening Ganga aarti. It hosts the annual International Yoga Festival.",
+        "highlights": ["Evening aarti with bhajans", "Large Shiva statue on the river", "Yoga and meditation classes"],
+        "duration": "1.5 hours",
+        "bestTime": "Evening",
+        "wiki": "Parmarth Niketan"
+      },
+      {
+        "slug": "beatles-ashram",
+        "name": "Beatles Ashram",
+        "type": "Historic Site",
+        "interests": ["culture", "heritage"],
+        "about": "The former ashram of Maharishi Mahesh Yogi, where the Beatles stayed in 1968 and wrote many songs. Its overgrown meditation domes are now covered in colourful murals inside Rajaji Tiger Reserve.",
+        "highlights": ["Graffiti-covered meditation huts", "Main hall murals", "Forest setting by the Ganga"],
+        "duration": "1.5–2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "haridwar",
+    "name": "Haridwar",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Gateway to the gods on the Ganga",
+    "about": "Haridwar is where the Ganga enters the plains, and is one of Hinduism's seven holiest cities. Pilgrims come to bathe at Har Ki Pauri, and the city hosts the Kumbh Mela once every twelve years.",
+    "interests": ["spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 1,
+    "gettingThere": "Haridwar Junction has direct trains from Delhi and beyond, and Jolly Grant Airport in Dehradun is about 35 km away.",
+    "wiki": "Haridwar",
+    "tips": [
+      "Reach Har Ki Pauri at least an hour before sunset to get a place for the aarti.",
+      "Expect very heavy crowds during Kanwar Yatra in Shravan (July–August).",
+      "Use the ropeways to reach Mansa Devi and Chandi Devi temples."
+    ],
+    "attractions": [
+      {
+        "slug": "har-ki-pauri",
+        "name": "Har Ki Pauri",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "Haridwar's most sacred ghat, where a footprint of Lord Vishnu is believed to be imprinted in stone. The evening Ganga aarti, with hundreds of lamps reflected in the fast-flowing river, is unforgettable.",
+        "highlights": ["Evening Ganga aarti", "Brahmakund bathing ghat", "Floating diyas"],
+        "duration": "1.5 hours",
+        "bestTime": "Sunset",
+        "wiki": "Har Ki Pauri"
+      },
+      {
+        "slug": "mansa-devi-temple",
+        "name": "Mansa Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A hilltop temple on the Bilwa Parvat dedicated to Goddess Mansa Devi, reached by a ropeway or a steep footpath. Devotees tie threads on a sacred tree to make wishes.",
+        "highlights": ["Ropeway ride", "Views over Haridwar and the Ganga", "Wish-thread tree"],
+        "duration": "1.5 hours",
+        "wiki": "Mansa Devi Temple, Haridwar"
+      },
+      {
+        "slug": "chandi-devi-temple",
+        "name": "Chandi Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "Perched on the Neel Parvat across the river, this temple to Goddess Chandi is one of Haridwar's Siddh Peeths. A ropeway makes the climb easy.",
+        "highlights": ["Ropeway through forest", "Hilltop views", "Anjana Devi Temple nearby"],
+        "duration": "1.5 hours",
+        "wiki": "Chandi Devi Temple, Haridwar"
+      },
+      {
+        "slug": "rajaji-national-park",
+        "name": "Rajaji National Park",
+        "type": "National Park",
+        "interests": ["wildlife", "nature"],
+        "about": "A forested tiger reserve spread across the Shivalik foothills between Haridwar and Rishikesh. It is especially known for its Asian elephants.",
+        "highlights": ["Jeep safaris from Chilla", "Wild elephants", "Birdwatching"],
+        "duration": "3 hours",
+        "bestTime": "Early morning safari",
+        "wiki": "Rajaji National Park"
+      }
+    ]
+  },
+  {
+    "slug": "nainital",
+    "name": "Nainital",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Lake town of the Kumaon hills",
+    "about": "Nainital wraps around a pear-shaped lake in the Kumaon hills and has been a favourite summer retreat since British times. Boating, ridge walks and nearby lakes like Bhimtal and Sattal make it an easy family getaway.",
+    "interests": ["mountains", "nature", "water"],
+    "bestMonths": [3, 4, 5, 6, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Kathgodam railway station is about 35 km away, and Pantnagar Airport is about 65 km away.",
+    "wiki": "Nainital",
+    "tips": [
+      "Weekends and summer holidays get very crowded; visit on weekdays if you can.",
+      "Plan a day trip to Bhimtal, Sattal and Naukuchiatal for quieter lakes.",
+      "Carry warm layers even in summer, as evenings turn cool."
+    ],
+    "attractions": [
+      {
+        "slug": "naini-lake",
+        "name": "Naini Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "The heart of Nainital, a natural freshwater lake ringed by hills and lined by the Mall Road. Rowing boats, paddle boats and yachts are available on the water.",
+        "highlights": ["Boating on the lake", "Evening walk along Mall Road", "Views of the town lights at night"],
+        "duration": "2 hours",
+        "wiki": "Naini Lake"
+      },
+      {
+        "slug": "naina-devi-temple",
+        "name": "Naina Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A revered Shakti Peeth on the northern shore of the lake, dedicated to Goddess Naina Devi. The town itself takes its name from the goddess.",
+        "highlights": ["Lakeside setting", "Morning aarti", "Bhotia market nearby"],
+        "duration": "45 minutes",
+        "wiki": "Naina Devi Temple"
+      },
+      {
+        "slug": "snow-view-point",
+        "name": "Snow View Point",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "A hilltop viewpoint reached by cable car from the Mall Road, offering views of snow-capped Himalayan peaks on clear days, including Nanda Devi.",
+        "highlights": ["Cable car ride", "Himalayan panorama", "Views over the lake"],
+        "duration": "1.5 hours",
+        "bestTime": "Clear mornings in October–November"
+      },
+      {
+        "slug": "tiffin-top",
+        "name": "Tiffin Top",
+        "type": "Viewpoint",
+        "interests": ["nature", "adventure"],
+        "about": "Also called Dorothy's Seat, this ridge-top viewpoint is reached by a short forest hike or pony ride. It looks out over the Kumaon hills and the valley below.",
+        "highlights": ["Easy forest hike", "Valley and peak views", "Picnic spot"],
+        "duration": "2–3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "mussoorie",
+    "name": "Mussoorie",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Queen of the Hills",
+    "about": "Mussoorie sits on a ridge above Dehradun with views of the Doon Valley on one side and the snow peaks of the Garhwal Himalaya on the other. Colonial-era churches, the bustling Mall Road and quiet Landour make it a classic hill escape.",
+    "interests": ["mountains", "nature", "heritage"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "idealDays": 2,
+    "gettingThere": "Dehradun railway station is about 35 km away, and Jolly Grant Airport is about 60 km away.",
+    "wiki": "Mussoorie",
+    "tips": [
+      "Stay in or around Landour for a quieter, more old-world experience.",
+      "Avoid driving up on long weekends, when traffic can stall for hours.",
+      "Try bun-omelettes and pancakes at the cafes around Char Dukan in Landour."
+    ],
+    "attractions": [
+      {
+        "slug": "landour",
+        "name": "Landour",
+        "type": "Neighbourhood",
+        "interests": ["heritage", "nature"],
+        "about": "A peaceful cantonment just above Mussoorie with deodar forests, old churches and colonial bungalows. Writer Ruskin Bond has made it his home for decades.",
+        "highlights": ["Char Dukan cafes", "St Paul's Church", "Lal Tibba viewpoint", "Forest walks"],
+        "duration": "Half day",
+        "wiki": "Landour"
+      },
+      {
+        "slug": "mall-road",
+        "name": "Mall Road",
+        "type": "Promenade",
+        "interests": ["culture", "food"],
+        "about": "Mussoorie's main promenade, lined with shops, cafes and viewpoints overlooking the Doon Valley. It is busiest and most atmospheric in the evening.",
+        "highlights": ["Evening stroll", "Doon Valley views", "Local snacks and shopping"],
+        "duration": "2 hours",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "gun-hill",
+        "name": "Gun Hill",
+        "type": "Viewpoint",
+        "interests": ["mountains"],
+        "about": "Mussoorie's second-highest point, reached by a short ropeway from the Mall Road. On clear days you can see Himalayan peaks like Bandarpunch.",
+        "highlights": ["Ropeway ride", "Himalayan views", "Sunset over the valley"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "kempty-falls",
+        "name": "Kempty Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A popular waterfall about 15 km from Mussoorie on the road to Yamunotri, with pools at the base for wading. It gets very crowded in summer.",
+        "highlights": ["Waterfall pools", "Mountain drive", "Ropeway to the base"],
+        "duration": "2 hours",
+        "bestTime": "Weekday mornings",
+        "wiki": "Kempty Falls"
+      }
+    ]
+  },
+  {
+    "slug": "jim-corbett",
+    "name": "Jim Corbett National Park",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "national park",
+    "tagline": "India's oldest national park",
+    "about": "Established in 1936, Corbett is India's oldest national park and the place where Project Tiger was launched in 1973. Its sal forests, grasslands and Ramganga river support tigers, elephants, leopards and over 500 bird species.",
+    "interests": ["wildlife", "nature", "adventure"],
+    "bestMonths": [11, 12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 2,
+    "gettingThere": "Ramnagar railway station sits at the edge of the park, and Pantnagar Airport is about 110 km away.",
+    "wiki": "Jim Corbett National Park",
+    "tips": [
+      "Book safaris well in advance through the official Corbett Tiger Reserve website.",
+      "Most zones close for the monsoon, roughly from July to mid-October; Jhirna and Dhela usually stay open.",
+      "Wear muted colours and keep quiet on safari to improve sightings."
+    ],
+    "attractions": [
+      {
+        "slug": "dhikala-zone",
+        "name": "Dhikala Zone",
+        "type": "Safari Zone",
+        "interests": ["wildlife", "nature"],
+        "about": "Corbett's largest and most scenic zone, with wide grasslands (chaurs) along the Ramganga river. It is the best area for spotting tigers and elephant herds, and the only zone with overnight forest rest houses.",
+        "highlights": ["Dhikala grasslands", "Ramganga reservoir views", "Elephant herds", "Overnight forest lodges"],
+        "duration": "Full day or overnight",
+        "goodToKnow": ["Usually open only from mid-November to mid-June"]
+      },
+      {
+        "slug": "bijrani-zone",
+        "name": "Bijrani Zone",
+        "type": "Safari Zone",
+        "interests": ["wildlife"],
+        "about": "A popular zone close to Ramnagar, with a mix of sal forest and open grassland. It offers good chances of tiger and deer sightings on half-day jeep safaris.",
+        "highlights": ["Morning and evening jeep safaris", "Spotted deer and sambar", "Rich birdlife"],
+        "duration": "3–4 hours"
+      },
+      {
+        "slug": "corbett-museum",
+        "name": "Corbett Museum, Kaladhungi",
+        "type": "Museum",
+        "interests": ["heritage", "wildlife"],
+        "about": "The former winter home of hunter-turned-conservationist Jim Corbett, now a small museum with his belongings, letters and photographs.",
+        "highlights": ["Corbett's personal belongings", "Stories of the man-eaters of Kumaon", "Quiet garden"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "garjia-devi-temple",
+        "name": "Garjia Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "nature"],
+        "about": "A temple perched on a large rock in the middle of the Kosi river near Ramnagar. It draws large crowds during Kartik Purnima.",
+        "highlights": ["Rock-top setting in the river", "Steps up to the shrine", "Kosi river views"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "valley-of-flowers",
+    "name": "Valley of Flowers",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "national park",
+    "tagline": "Monsoon carpet of alpine blooms",
+    "about": "A high-altitude Himalayan valley in Chamoli district that bursts into colour with hundreds of species of wildflowers during the monsoon. Together with Nanda Devi National Park it forms a UNESCO World Heritage Site, and it is reached only on foot.",
+    "interests": ["nature", "mountains", "adventure"],
+    "bestMonths": [7, 8, 9],
+    "idealDays": 4,
+    "gettingThere": "Drive to Govindghat (about 270 km from Rishikesh), then trek or take a helicopter to Ghangaria, the base for the valley.",
+    "offbeat": true,
+    "wiki": "Valley of Flowers National Park",
+    "tips": [
+      "The park is open only from June to October; flowers peak from mid-July to mid-August.",
+      "Overnight stays are not allowed inside the valley; you return to Ghangaria the same day.",
+      "Carry rain gear and good trekking shoes, as trails are wet and slippery in the monsoon."
+    ],
+    "attractions": [
+      {
+        "slug": "valley-trek",
+        "name": "Valley of Flowers Trek",
+        "type": "Trek",
+        "interests": ["nature", "adventure"],
+        "about": "A moderate trek from Ghangaria into the valley, following the Pushpawati river through meadows full of wildflowers, waterfalls and glacier views.",
+        "highlights": ["Meadows of blue poppies, primulas and lilies", "Pushpawati river", "Waterfalls and snow bridges"],
+        "duration": "Full day",
+        "unesco": true,
+        "wiki": "Valley of Flowers National Park"
+      },
+      {
+        "slug": "hemkund-sahib",
+        "name": "Hemkund Sahib",
+        "type": "Gurdwara",
+        "interests": ["spiritual", "mountains"],
+        "about": "A star-shaped gurdwara beside a glacial lake at over 4,000 metres, reached by a steep climb from Ghangaria. It is one of the highest gurdwaras in the world and a major Sikh pilgrimage.",
+        "highlights": ["Hemkund glacial lake", "Langar at high altitude", "Brahma kamal flowers along the trail"],
+        "duration": "Full day",
+        "wiki": "Hemkund"
+      },
+      {
+        "slug": "ghangaria",
+        "name": "Ghangaria",
+        "type": "Village",
+        "interests": ["mountains", "nature"],
+        "about": "A small seasonal settlement that serves as the base for both the Valley of Flowers and Hemkund Sahib. It has simple guesthouses and a gurdwara for pilgrims.",
+        "highlights": ["Base camp atmosphere", "Bhyundar valley views", "Gurdwara stay option"],
+        "duration": "Overnight"
+      },
+      {
+        "slug": "badrinath-side-trip",
+        "name": "Badrinath",
+        "type": "Temple",
+        "interests": ["spiritual", "mountains"],
+        "about": "One of the Char Dham shrines, Badrinath lies about 25 km beyond Govindghat and is easily combined with a Valley of Flowers trip. The colourful temple is dedicated to Lord Vishnu.",
+        "highlights": ["Badrinath Temple", "Tapt Kund hot spring", "Mana village nearby"],
+        "duration": "Half day",
+        "wiki": "Badrinath Temple"
+      }
+    ]
+  },
+  {
+    "slug": "kedarnath",
+    "name": "Kedarnath",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Himalayan abode of Lord Shiva",
+    "about": "Kedarnath, at about 3,580 metres in the Garhwal Himalaya, is one of the twelve Jyotirlingas and one of the Char Dham. The ancient stone temple, set against snow peaks, is reached by a trek of roughly 16 km from Gaurikund.",
+    "interests": ["spiritual", "mountains", "adventure"],
+    "bestMonths": [5, 6, 9, 10],
+    "idealDays": 3,
+    "gettingThere": "Rishikesh is the nearest major railhead (about 210 km to Gaurikund), and Jolly Grant Airport in Dehradun is the nearest airport.",
+    "wiki": "Kedarnath",
+    "tips": [
+      "Registration with the Uttarakhand government is mandatory for the Char Dham Yatra.",
+      "The temple opens around April–May and closes around October–November for winter; check the announced dates.",
+      "Avoid the peak monsoon months of July and August, when landslides are common."
+    ],
+    "attractions": [
+      {
+        "slug": "kedarnath-temple",
+        "name": "Kedarnath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A massive grey-stone temple believed to have been revived by Adi Shankaracharya, standing in a glacial valley beneath the Kedarnath peak. It survived the devastating 2013 floods largely intact.",
+        "highlights": ["Morning and evening aarti", "Kedarnath peak backdrop", "Bhim Shila, the boulder behind the temple"],
+        "duration": "2–3 hours",
+        "wiki": "Kedarnath Temple"
+      },
+      {
+        "slug": "gaurikund-trek",
+        "name": "Gaurikund to Kedarnath Trek",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "A paved but steep mountain trail of about 16 km along the Mandakini river. Ponies, palkis and helicopter services from Phata and nearby helipads are alternatives to walking.",
+        "highlights": ["Mandakini river gorge", "Waterfalls along the trail", "Rambara and Linchauli rest points"],
+        "duration": "6–8 hours one way"
+      },
+      {
+        "slug": "bhairavnath-temple",
+        "name": "Bhairavnath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "mountains"],
+        "about": "A small shrine on a ridge about a kilometre from Kedarnath, dedicated to Bhairav, believed to guard the temple during the winter closure. It offers a panoramic view of the valley.",
+        "highlights": ["View over Kedarnath temple", "Short uphill walk", "Snow peaks"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "shankaracharya-samadhi",
+        "name": "Adi Shankaracharya Samadhi",
+        "type": "Memorial",
+        "interests": ["spiritual", "heritage"],
+        "about": "The memorial to Adi Shankaracharya behind the temple, rebuilt after the 2013 floods with a large statue of the philosopher-saint.",
+        "highlights": ["Statue of Adi Shankaracharya", "Meditation space", "Views of the temple"],
+        "duration": "30 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "auli",
+    "name": "Auli",
+    "state": "Uttarakhand",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Ski slopes facing Nanda Devi",
+    "about": "Auli is a high-altitude meadow above Joshimath, known as one of India's best skiing destinations. In summer its slopes turn green, with sweeping views of Nanda Devi and other Garhwal peaks.",
+    "interests": ["adventure", "mountains", "nature"],
+    "bestMonths": [12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 3,
+    "gettingThere": "Rishikesh is the nearest major railhead, about 250 km away, and Jolly Grant Airport in Dehradun is the nearest airport.",
+    "offbeat": true,
+    "wiki": "Auli, India",
+    "tips": [
+      "Snow for skiing is most reliable from January to early March.",
+      "Equipment can be hired locally, and beginners' courses are run by GMVN and private operators.",
+      "Check road conditions near Joshimath before you travel."
+    ],
+    "attractions": [
+      {
+        "slug": "auli-ski-slopes",
+        "name": "Auli Ski Slopes",
+        "type": "Experience",
+        "interests": ["adventure", "mountains"],
+        "about": "Well-groomed slopes with ski lifts and a chair lift, suitable for beginners and intermediate skiers. They have hosted national winter sports events.",
+        "highlights": ["Skiing and snowboarding", "Chair lift rides", "Views of Nanda Devi"],
+        "duration": "Half day to full day",
+        "bestTime": "January–March"
+      },
+      {
+        "slug": "gorson-bugyal",
+        "name": "Gorson Bugyal",
+        "type": "Meadow",
+        "interests": ["nature", "mountains"],
+        "about": "A high-altitude meadow reached by an easy trek through oak and conifer forest above Auli. It offers some of the widest Himalayan panoramas in the area.",
+        "highlights": ["Easy trek from Auli", "Alpine meadow", "Nanda Devi, Dronagiri and Kamet views"],
+        "duration": "3–4 hours"
+      },
+      {
+        "slug": "kuari-pass-trek",
+        "name": "Kuari Pass Trek",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "A classic multi-day trek, also known as the Curzon Trail, through forests and meadows to a pass with outstanding views of the Garhwal Himalaya.",
+        "highlights": ["Views of Nanda Devi and Dronagiri", "Forest campsites", "Good beginner-friendly Himalayan trek"],
+        "duration": "4–6 days",
+        "wiki": "Kuari Pass"
+      },
+      {
+        "slug": "auli-lake",
+        "name": "Auli Artificial Lake",
+        "type": "Lake",
+        "interests": ["water", "mountains"],
+        "about": "A man-made lake built to supply artificial snow for the ski slopes, and one of the highest of its kind in the world. It makes a pretty stop on a walk around the slopes.",
+        "highlights": ["Reflections of the peaks", "Short walk from the slopes"],
+        "duration": "30 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "shimla",
+    "name": "Shimla",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Colonial summer capital in the pines",
+    "about": "Shimla was the summer capital of British India, and its Ridge, Mall Road and mock-Tudor buildings still carry that legacy. Today it is Himachal's capital and a gateway to Kufri, Narkanda and the Kinnaur valley.",
+    "interests": ["heritage", "mountains", "nature"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11, 12],
+    "idealDays": 2,
+    "gettingThere": "Kalka is the nearest broad-gauge railhead (about 90 km), from where the toy train runs to Shimla; Chandigarh Airport is about 115 km away.",
+    "wiki": "Shimla",
+    "tips": [
+      "Take the toy train from Kalka for at least one leg of the journey.",
+      "Vehicles are restricted on the Mall Road, so be ready to walk uphill.",
+      "Keep glasses and food out of sight at Jakhu Temple, where monkeys are bold."
+    ],
+    "attractions": [
+      {
+        "slug": "the-ridge",
+        "name": "The Ridge and Mall Road",
+        "type": "Promenade",
+        "interests": ["heritage", "culture"],
+        "about": "The open Ridge is Shimla's town square, joined by the Mall Road lined with colonial buildings, cafes and shops. It hosts the Shimla Summer Festival.",
+        "highlights": ["Christ Church", "Scandal Point", "Gaiety Theatre", "Evening views of the hills"],
+        "duration": "2–3 hours",
+        "wiki": "The Ridge, Shimla"
+      },
+      {
+        "slug": "christ-church",
+        "name": "Christ Church",
+        "type": "Church",
+        "interests": ["heritage"],
+        "about": "Built in the mid-19th century, this neo-Gothic church on the Ridge is one of the oldest churches in north India and a Shimla landmark.",
+        "highlights": ["Stained-glass windows", "Neo-Gothic architecture", "Illuminated at night"],
+        "duration": "30 minutes",
+        "wiki": "Christ Church, Shimla"
+      },
+      {
+        "slug": "jakhu-temple",
+        "name": "Jakhu Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "mountains"],
+        "about": "A Hanuman temple on Jakhu Hill, Shimla's highest point, with a giant Hanuman statue visible across town. Reach it by a steep walk or a short ropeway.",
+        "highlights": ["Huge Hanuman statue", "Views over Shimla", "Ropeway ride"],
+        "duration": "1.5 hours",
+        "wiki": "Jakhu Temple"
+      },
+      {
+        "slug": "kalka-shimla-railway",
+        "name": "Kalka–Shimla Railway",
+        "type": "Heritage Railway",
+        "interests": ["heritage", "mountains"],
+        "about": "A narrow-gauge mountain railway opened in 1903, winding through over a hundred tunnels and many bridges. It is part of the Mountain Railways of India UNESCO World Heritage Site.",
+        "highlights": ["Barog tunnel", "Arched bridges", "Pine and deodar forests"],
+        "duration": "5–6 hours one way",
+        "unesco": true,
+        "wiki": "Kalka–Shimla Railway"
+      },
+      {
+        "slug": "viceregal-lodge",
+        "name": "Viceregal Lodge",
+        "type": "Historic Building",
+        "interests": ["heritage"],
+        "about": "The former residence of the British Viceroys, built in 1888 in Jacobethan style, now houses the Indian Institute of Advanced Study. Key decisions on Partition were discussed here.",
+        "highlights": ["Guided tour of the building", "Landscaped lawns", "Historic photographs"],
+        "duration": "1.5 hours",
+        "wiki": "Rashtrapati Niwas"
+      }
+    ]
+  },
+  {
+    "slug": "manali",
+    "name": "Manali",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Snow, pine forests and adventure",
+    "about": "Manali sits at the head of the Kullu valley along the Beas river, surrounded by pine forests and snowy peaks. It is a hub for adventure sports and the starting point for road trips to Lahaul, Spiti and Ladakh.",
+    "interests": ["mountains", "adventure", "nature", "culture"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11, 12, 1],
+    "idealDays": 4,
+    "gettingThere": "Bhuntar Airport near Kullu is about 50 km away; the nearest major railheads are Chandigarh and Kiratpur, with overnight Volvo buses from Delhi.",
+    "iconic": true,
+    "wiki": "Manali, Himachal Pradesh",
+    "themes": ["hadimba-temple", "solang-valley", "atal-tunnel"],
+    "tips": [
+      "Vehicles going to Rohtang Pass need an online permit, and daily numbers are capped.",
+      "Stay in Old Manali or Vashisht for a quieter, village feel.",
+      "Expect heavy traffic and snow-related road closures in peak winter."
+    ],
+    "attractions": [
+      {
+        "slug": "hadimba-temple",
+        "name": "Hadimba Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A distinctive wooden pagoda-style temple built in 1553, set in a cedar forest and dedicated to Hidimba, the wife of Bhima from the Mahabharata.",
+        "highlights": ["Carved wooden doorway", "Four-tiered pagoda roof", "Dhungri cedar forest"],
+        "duration": "1 hour",
+        "wiki": "Hidimba Devi Temple"
+      },
+      {
+        "slug": "solang-valley",
+        "name": "Solang Valley",
+        "type": "Valley",
+        "interests": ["adventure", "mountains"],
+        "about": "A valley about 14 km from Manali known for paragliding and zorbing in summer and skiing and snow play in winter. A ropeway climbs to higher slopes.",
+        "highlights": ["Paragliding", "Ropeway ride", "Snow activities in winter"],
+        "duration": "Half day",
+        "wiki": "Solang Valley"
+      },
+      {
+        "slug": "atal-tunnel",
+        "name": "Atal Tunnel and Sissu",
+        "type": "Scenic Drive",
+        "interests": ["mountains", "nature"],
+        "about": "Opened in 2020, the Atal Tunnel runs about 9 km under the Rohtang Pass and is the world's longest highway tunnel above 10,000 feet. It leads to Sissu in the Lahaul valley, with its waterfall and stark mountain scenery.",
+        "highlights": ["Drive through the tunnel", "Sissu waterfall", "Chandra river views"],
+        "duration": "Half day",
+        "wiki": "Atal Tunnel"
+      },
+      {
+        "slug": "old-manali",
+        "name": "Old Manali",
+        "type": "Village",
+        "interests": ["culture", "food"],
+        "about": "The original village above the Manali town, with traditional houses, apple orchards and a lively cafe scene along the Manalsu stream.",
+        "highlights": ["Manu Temple", "Riverside cafes", "Traditional wood-and-stone houses"],
+        "duration": "2–3 hours"
+      },
+      {
+        "slug": "vashisht",
+        "name": "Vashisht Hot Springs",
+        "type": "Hot Spring",
+        "interests": ["spiritual", "water"],
+        "about": "A village across the Beas known for its natural sulphur hot springs and the stone temple of sage Vashisht. Separate bathing tanks are available for men and women.",
+        "highlights": ["Natural hot-water baths", "Vashisht Temple", "Village lanes"],
+        "duration": "1.5 hours",
+        "wiki": "Vashisht, Himachal Pradesh"
+      },
+      {
+        "slug": "rohtang-pass",
+        "name": "Rohtang Pass",
+        "type": "Mountain Pass",
+        "interests": ["mountains", "adventure"],
+        "about": "A high pass at about 3,980 metres on the old road between Manali and Lahaul, famous for snow even into early summer. It is usually open from around May to November.",
+        "highlights": ["Snowfields", "Views of the Beas Kund area", "High-altitude drive"],
+        "duration": "Half day",
+        "goodToKnow": ["An online permit is required for vehicles"],
+        "wiki": "Rohtang Pass"
+      }
+    ]
+  },
+  {
+    "slug": "mcleod-ganj",
+    "name": "Dharamshala and McLeod Ganj",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Little Lhasa in the Dhauladhars",
+    "about": "McLeod Ganj, just above Dharamshala, is the home of the Dalai Lama and the Tibetan government-in-exile. Monasteries, Tibetan cafes and trails into the Dhauladhar range give it a calm, international character.",
+    "interests": ["spiritual", "culture", "mountains", "adventure"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Kangra (Gaggal) Airport is about 18 km away, and Pathankot is the nearest major railway station, about 90 km away.",
+    "wiki": "McLeod Ganj",
+    "tips": [
+      "Try momos, thukpa and butter tea in the Tibetan cafes.",
+      "Start the Triund trek early to avoid the midday heat and crowds.",
+      "Check online for any public teachings by the Dalai Lama during your visit."
+    ],
+    "attractions": [
+      {
+        "slug": "tsuglagkhang",
+        "name": "Tsuglagkhang Complex",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "The main temple complex of the Tibetan community, including the Dalai Lama's temple, Namgyal Monastery and the Tibet Museum. Monks debating in the courtyard are a memorable sight.",
+        "highlights": ["Main Buddha statue", "Tibet Museum", "Monk debates", "Kora walk around the complex"],
+        "duration": "2 hours",
+        "wiki": "Tsuglagkhang Complex"
+      },
+      {
+        "slug": "triund-trek",
+        "name": "Triund Trek",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "A popular day trek of about 9 km one way from McLeod Ganj to a grassy ridge facing the Dhauladhar range. Many hikers camp overnight for sunset and sunrise.",
+        "highlights": ["Dhauladhar views", "Kangra valley sunsets", "Rhododendron and oak forest"],
+        "duration": "Full day",
+        "wiki": "Triund"
+      },
+      {
+        "slug": "bhagsu-waterfall",
+        "name": "Bhagsunag Temple and Waterfall",
+        "type": "Waterfall",
+        "interests": ["nature", "spiritual"],
+        "about": "An ancient Shiva temple with a spring-fed pool, followed by a short walk to a waterfall above Bhagsu village. Cafes line the route.",
+        "highlights": ["Bhagsunag Temple", "Waterfall walk", "Shiva Cafe above the falls"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "norbulingka-institute",
+        "name": "Norbulingka Institute",
+        "type": "Cultural Centre",
+        "interests": ["culture", "heritage"],
+        "about": "An institute near Dharamshala dedicated to preserving Tibetan arts, with workshops for thangka painting, woodcarving and metalwork set in Japanese-style gardens.",
+        "highlights": ["Artisan workshops", "Seat of Happiness temple", "Peaceful gardens"],
+        "duration": "1.5 hours",
+        "wiki": "Norbulingka Institute"
+      },
+      {
+        "slug": "st-john-in-the-wilderness",
+        "name": "St. John in the Wilderness",
+        "type": "Church",
+        "interests": ["heritage"],
+        "about": "A neo-Gothic stone church built in 1852 in a deodar forest between McLeod Ganj and Forsyth Ganj. Lord Elgin, a Viceroy of India, is buried in its graveyard.",
+        "highlights": ["Belgian stained-glass windows", "Deodar forest setting", "Old cemetery"],
+        "duration": "45 minutes",
+        "wiki": "St. John in the Wilderness"
+      }
+    ]
+  },
+  {
+    "slug": "spiti-valley",
+    "name": "Spiti Valley",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "valley",
+    "tagline": "High-desert monasteries and starry skies",
+    "about": "Spiti is a cold mountain desert on the border with Tibet, with ancient Buddhist monasteries, tiny villages and some of India's highest motorable roads. Its stark landscapes and clear night skies reward the long journey.",
+    "interests": ["mountains", "spiritual", "adventure", "culture"],
+    "bestMonths": [6, 7, 8, 9],
+    "idealDays": 7,
+    "gettingThere": "Kaza, Spiti's main town, is about 200 km from Manali via Kunzum Pass (open roughly June–October) or about 420 km from Shimla via Kinnaur.",
+    "offbeat": true,
+    "wiki": "Spiti Valley",
+    "tips": [
+      "Enter via Shimla and Kinnaur and exit via Manali for better acclimatisation.",
+      "ATMs and mobile networks are limited; carry cash and expect patchy connectivity.",
+      "Rest for a day in Kaza before visiting the higher villages."
+    ],
+    "attractions": [
+      {
+        "slug": "key-monastery",
+        "name": "Key Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "Spiti's largest monastery, a cluster of whitewashed buildings stacked on a hill above the Spiti river. It is over a thousand years old in origin and still home to many monks.",
+        "highlights": ["Iconic hilltop setting", "Ancient murals and thangkas", "Butter tea with the monks"],
+        "duration": "1.5 hours",
+        "wiki": "Key Monastery"
+      },
+      {
+        "slug": "chandratal",
+        "name": "Chandratal Lake",
+        "type": "Lake",
+        "interests": ["nature", "mountains", "water"],
+        "about": "A crescent-shaped high-altitude lake at about 4,300 metres near Kunzum Pass. Its waters change colour through the day, from turquoise to deep blue.",
+        "highlights": ["Changing lake colours", "Camping nearby", "Star-filled skies"],
+        "duration": "Half day",
+        "wiki": "Chandra Taal"
+      },
+      {
+        "slug": "dhankar-monastery",
+        "name": "Dhankar Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "A dramatic cliff-edge monastery above the confluence of the Spiti and Pin rivers, once the capital of Spiti. A short hike leads to the small Dhankar Lake.",
+        "highlights": ["Cliffside setting", "Confluence views", "Dhankar Lake hike"],
+        "duration": "2 hours",
+        "wiki": "Dhankar Monastery"
+      },
+      {
+        "slug": "tabo-monastery",
+        "name": "Tabo Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "Founded in 996 CE, Tabo is one of the oldest continuously functioning Buddhist monasteries in the Himalaya. Its mud-walled temples hold remarkable ancient murals and statues.",
+        "highlights": ["Thousand-year-old murals", "Clay sculptures", "Meditation caves above the village"],
+        "duration": "1.5 hours",
+        "wiki": "Tabo Monastery"
+      },
+      {
+        "slug": "langza",
+        "name": "Langza and Hikkim",
+        "type": "Village",
+        "interests": ["culture", "mountains"],
+        "about": "High villages above Kaza known for a large Buddha statue overlooking the valley, marine fossils in the surrounding hills, and one of the world's highest post offices at Hikkim.",
+        "highlights": ["Langza Buddha statue", "Fossil hunting walks", "Post office at Hikkim", "Komic village"],
+        "duration": "Half day"
+      }
+    ]
+  },
+  {
+    "slug": "kasol",
+    "name": "Kasol and Parvati Valley",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "valley",
+    "tagline": "Riverside cafes and forest treks",
+    "about": "Kasol is a small village on the Parvati river, surrounded by pine forests and a base for treks into the Parvati Valley. Its relaxed cafe culture, hot springs and mountain villages draw backpackers and trekkers.",
+    "interests": ["nature", "adventure", "mountains", "spiritual"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Bhuntar Airport is about 30 km away, and overnight buses run from Delhi to Bhuntar or Kasol.",
+    "wiki": "Kasol",
+    "tips": [
+      "Pack for cold nights even in summer, especially if trekking.",
+      "In Malana, follow local rules strictly and do not touch people, homes or temples.",
+      "Book the Kheerganga trek on a dry day; trails get slippery after rain."
+    ],
+    "attractions": [
+      {
+        "slug": "manikaran-sahib",
+        "name": "Manikaran Sahib",
+        "type": "Gurdwara",
+        "interests": ["spiritual", "water"],
+        "about": "A gurdwara and Hindu temple complex about 4 km from Kasol, known for its boiling hot springs. Food for the langar is partly cooked in the natural hot water.",
+        "highlights": ["Hot spring baths", "Langar", "Ram and Shiva temples"],
+        "duration": "1.5 hours",
+        "wiki": "Manikaran"
+      },
+      {
+        "slug": "kheerganga-trek",
+        "name": "Kheerganga Trek",
+        "type": "Trek",
+        "interests": ["adventure", "mountains"],
+        "about": "A popular trek of about 12 km from Barshaini through forests and waterfalls to a meadow with a natural hot-water pool. Most trekkers camp overnight at the top.",
+        "highlights": ["Hot spring pool at the top", "Forest trails and waterfalls", "Parvati valley views"],
+        "duration": "2 days",
+        "wiki": "Kheerganga"
+      },
+      {
+        "slug": "tosh",
+        "name": "Tosh",
+        "type": "Village",
+        "interests": ["mountains", "nature"],
+        "about": "A hillside village at the end of the road beyond Barshaini, with wooden houses, apple orchards and views of snowy peaks.",
+        "highlights": ["Mountain views", "Village walks", "Quiet guesthouses"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "chalal",
+        "name": "Chalal",
+        "type": "Village",
+        "interests": ["nature"],
+        "about": "A small village reached by a short forest walk across the river from Kasol. It is quieter than Kasol, with simple cafes and guesthouses.",
+        "highlights": ["Riverside forest walk", "Quiet cafes", "Parvati river beaches"],
+        "duration": "2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "dalhousie",
+    "name": "Dalhousie",
+    "state": "Himachal Pradesh",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Quiet colonial town on five hills",
+    "about": "Dalhousie, spread over five hills in the Chamba district, was founded by the British in the 1850s and retains old churches and quiet forest walks. Nearby Khajjiar's meadow and the town of Chamba add variety.",
+    "interests": ["nature", "mountains", "heritage"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "idealDays": 3,
+    "gettingThere": "Pathankot railway station is about 80 km away, and Kangra (Gaggal) Airport is the nearest airport.",
+    "offbeat": true,
+    "wiki": "Dalhousie, India",
+    "tips": [
+      "Combine Dalhousie with Khajjiar and Chamba for a relaxed three-day circuit.",
+      "Mornings are best for clear views of the Pir Panjal range.",
+      "Winters bring snow; check road conditions before driving."
+    ],
+    "attractions": [
+      {
+        "slug": "khajjiar",
+        "name": "Khajjiar",
+        "type": "Meadow",
+        "interests": ["nature"],
+        "about": "A saucer-shaped meadow ringed by deodar forest about 24 km from Dalhousie, often compared to Switzerland. A small lake and a golden-domed temple sit in the middle.",
+        "highlights": ["Open green meadow", "Khajji Nag Temple", "Horse riding and zorbing"],
+        "duration": "Half day",
+        "wiki": "Khajjiar"
+      },
+      {
+        "slug": "kalatop-sanctuary",
+        "name": "Kalatop Wildlife Sanctuary",
+        "type": "Wildlife Sanctuary",
+        "interests": ["wildlife", "nature"],
+        "about": "A forest of deodar and blue pine between Dalhousie and Khajjiar, with walking trails and chances to see Himalayan birds and langurs.",
+        "highlights": ["Forest trail walks", "Birdwatching", "Forest rest house"],
+        "duration": "2–3 hours",
+        "wiki": "Kalatop Khajjiar Sanctuary"
+      },
+      {
+        "slug": "dainkund-peak",
+        "name": "Dainkund Peak",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "The highest point around Dalhousie, reached by a short walk, with panoramic views of the Pir Panjal and Dhauladhar ranges. The Pohlani Mata temple sits at the top.",
+        "highlights": ["360-degree mountain views", "Pohlani Mata temple", "Easy short hike"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "chamba",
+        "name": "Chamba",
+        "type": "Town",
+        "interests": ["heritage", "culture"],
+        "about": "A historic town on the Ravi river, about 50 km from Dalhousie, known for its stone temples, the Chaugan ground and Chamba rumal embroidery.",
+        "highlights": ["Lakshmi Narayan temple complex", "Bhuri Singh Museum", "Chamba rumal handicrafts"],
+        "duration": "Half day",
+        "wiki": "Chamba, Himachal Pradesh"
+      }
+    ]
+  },
+  {
+    "slug": "amritsar",
+    "name": "Amritsar",
+    "state": "Punjab",
+    "region": "north",
+    "kind": "city",
+    "tagline": "The Golden Temple and Punjabi soul",
+    "about": "Amritsar is the spiritual heart of Sikhism, home to the shimmering Harmandir Sahib. The city also holds powerful memories of the freedom struggle and Partition, and is famous for its hearty Punjabi food.",
+    "interests": ["spiritual", "heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Sri Guru Ram Dass Jee International Airport is about 11 km from the city, and Amritsar Junction has direct trains from Delhi including Shatabdi and Vande Bharat services.",
+    "iconic": true,
+    "wiki": "Amritsar",
+    "themes": ["golden-temple", "jallianwala-bagh", "attari-wagah-border"],
+    "tips": [
+      "Cover your head and remove your shoes before entering any gurdwara; scarves are available at the entrance.",
+      "Visit the Golden Temple both early morning and after dark, when it glows over the water.",
+      "Eat Amritsari kulcha, lassi and fish in the old city."
+    ],
+    "attractions": [
+      {
+        "slug": "golden-temple",
+        "name": "Golden Temple (Harmandir Sahib)",
+        "type": "Gurdwara",
+        "interests": ["spiritual", "heritage"],
+        "about": "The holiest gurdwara of Sikhism, its gold-covered sanctum sits in the middle of the sacred Amrit Sarovar. It is open to all, and its community kitchen serves free langar to tens of thousands of people every day.",
+        "highlights": ["Gold-plated sanctum and reflections", "Langar in the community kitchen", "Gurbani kirtan", "Palki Sahib ceremony at night"],
+        "duration": "2–3 hours",
+        "bestTime": "Early morning or late evening",
+        "goodToKnow": ["Open to all faiths, around the clock", "Head covering is mandatory and tobacco is prohibited"],
+        "wiki": "Golden Temple"
+      },
+      {
+        "slug": "jallianwala-bagh",
+        "name": "Jallianwala Bagh",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "The walled garden where British troops opened fire on a peaceful gathering on 13 April 1919, killing hundreds. Bullet marks on the walls and the Martyrs' Well are preserved as a national memorial.",
+        "highlights": ["Bullet-marked walls", "Martyrs' Well", "Flame-shaped memorial", "Evening light and sound show"],
+        "duration": "1 hour",
+        "wiki": "Jallianwala Bagh"
+      },
+      {
+        "slug": "attari-wagah-border",
+        "name": "Attari–Wagah Border Ceremony",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "A daily beating-retreat ceremony at the India–Pakistan border, about 30 km from Amritsar, with high-kicking BSF soldiers and patriotic crowds. It ends with the lowering of both flags at sunset.",
+        "highlights": ["Synchronized parade drill", "Lowering of the flags", "Patriotic music and cheering"],
+        "duration": "3–4 hours including travel",
+        "bestTime": "Arrive at least 1.5–2 hours before sunset",
+        "goodToKnow": ["Carry photo ID; bags are not allowed"]
+      },
+      {
+        "slug": "partition-museum",
+        "name": "Partition Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Housed in the restored Town Hall, this museum tells the human stories of the 1947 Partition through oral histories, letters, photographs and personal objects.",
+        "highlights": ["Oral history recordings", "Refugee belongings", "Tree of Hope installation"],
+        "duration": "2 hours",
+        "wiki": "Partition Museum"
+      },
+      {
+        "slug": "gobindgarh-fort",
+        "name": "Gobindgarh Fort",
+        "type": "Fort",
+        "interests": ["heritage", "culture"],
+        "about": "An 18th-century fort later strengthened by Maharaja Ranjit Singh, now restored as a living museum with shows, food stalls and Punjabi folk performances.",
+        "highlights": ["Evening light and sound show", "Folk dance performances", "Sikh history exhibits"],
+        "duration": "2–3 hours",
+        "wiki": "Gobindgarh Fort"
+      }
+    ]
+  },
+  {
+    "slug": "anandpur-sahib",
+    "name": "Anandpur Sahib",
+    "state": "Punjab",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Birthplace of the Khalsa",
+    "about": "Anandpur Sahib, in the Shivalik foothills, is where Guru Gobind Singh founded the Khalsa in 1699. It is one of Sikhism's holiest towns and comes alive during the martial festival of Hola Mohalla.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Anandpur Sahib has its own railway station, and Chandigarh Airport is about 90 km away.",
+    "offbeat": true,
+    "wiki": "Anandpur Sahib",
+    "tips": [
+      "Time your visit for Hola Mohalla, held the day after Holi, for displays of Sikh martial arts.",
+      "Cover your head in all gurdwaras.",
+      "Combine with Kiratpur Sahib, about 10 km away."
+    ],
+    "attractions": [
+      {
+        "slug": "takht-sri-kesgarh-sahib",
+        "name": "Takht Sri Kesgarh Sahib",
+        "type": "Gurdwara",
+        "interests": ["spiritual", "heritage"],
+        "about": "One of the five Takhts, the seats of authority in Sikhism, built where the Khalsa was created in 1699. It holds weapons associated with Guru Gobind Singh.",
+        "highlights": ["Historic weapons display", "White marble architecture", "Langar"],
+        "duration": "1.5 hours",
+        "wiki": "Takht Sri Kesgarh Sahib"
+      },
+      {
+        "slug": "virasat-e-khalsa",
+        "name": "Virasat-e-Khalsa",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "A striking modern museum designed by architect Moshe Safdie that narrates 500 years of Sikh and Punjabi history through immersive galleries.",
+        "highlights": ["Boat-shaped roofs and water bodies", "Immersive history galleries", "Punjab culture exhibits"],
+        "duration": "2–3 hours",
+        "wiki": "Virasat-e-Khalsa"
+      },
+      {
+        "slug": "hola-mohalla",
+        "name": "Hola Mohalla",
+        "type": "Festival",
+        "interests": ["culture", "spiritual"],
+        "about": "A three-day Sikh festival started by Guru Gobind Singh, held around Holi. Nihang Sikhs display horsemanship, gatka sword-fighting and mock battles.",
+        "highlights": ["Gatka martial arts", "Nihang processions", "Community langars"],
+        "duration": "1–3 days",
+        "wiki": "Hola Mohalla"
+      },
+      {
+        "slug": "bhakra-dam",
+        "name": "Bhakra Dam",
+        "type": "Dam",
+        "interests": ["water", "nature"],
+        "about": "One of India's highest concrete gravity dams, on the Sutlej river about 30 km from Anandpur Sahib. Its reservoir, Gobind Sagar, is named after Guru Gobind Singh.",
+        "highlights": ["Gobind Sagar reservoir", "Engineering landmark", "Shivalik hill views"],
+        "duration": "2 hours",
+        "wiki": "Bhakra Dam"
+      }
+    ]
+  },
+  {
+    "slug": "kurukshetra",
+    "name": "Kurukshetra",
+    "state": "Haryana",
+    "region": "north",
+    "kind": "town",
+    "tagline": "Land of the Mahabharata and Gita",
+    "about": "Kurukshetra is revered as the battlefield of the Mahabharata and the place where Krishna delivered the Bhagavad Gita to Arjuna. Sacred tanks, temples and museums are spread across the town.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Kurukshetra Junction is on the Delhi–Ambala rail line, about 160 km from Delhi.",
+    "offbeat": true,
+    "wiki": "Kurukshetra",
+    "tips": [
+      "The International Gita Mahotsav, held around November–December, fills Brahma Sarovar with lamps and cultural events.",
+      "Huge crowds gather for holy dips during solar eclipses.",
+      "Hire an auto for half a day to cover the main sites."
+    ],
+    "attractions": [
+      {
+        "slug": "brahma-sarovar",
+        "name": "Brahma Sarovar",
+        "type": "Sacred Tank",
+        "interests": ["spiritual", "water"],
+        "about": "A vast rectangular sacred tank associated with Lord Brahma, surrounded by ghats and temples. A chariot sculpture of Krishna and Arjuna stands nearby.",
+        "highlights": ["Evening aarti", "Krishna-Arjuna chariot", "Gita Mahotsav lights"],
+        "duration": "1.5 hours",
+        "wiki": "Brahma Sarovar"
+      },
+      {
+        "slug": "jyotisar",
+        "name": "Jyotisar",
+        "type": "Sacred Site",
+        "interests": ["spiritual", "heritage"],
+        "about": "The spot where Krishna is believed to have given the Gita sermon to Arjuna, marked by an ancient banyan tree. A light and sound show recreates the scene in the evenings.",
+        "highlights": ["Sacred banyan tree", "Krishna-Arjuna marble chariot", "Light and sound show"],
+        "duration": "1 hour",
+        "wiki": "Jyotisar"
+      },
+      {
+        "slug": "sannihit-sarovar",
+        "name": "Sannihit Sarovar",
+        "type": "Sacred Tank",
+        "interests": ["spiritual"],
+        "about": "A sacred water tank believed to be where seven holy rivers meet, visited for rituals for ancestors. It is crowded with pilgrims during eclipses and Amavasya.",
+        "highlights": ["Ghats and shrines", "Pilgrim rituals"],
+        "duration": "45 minutes",
+        "wiki": "Sannihit Sarovar"
+      },
+      {
+        "slug": "sheikh-chilli-tomb",
+        "name": "Sheikh Chilli's Tomb",
+        "type": "Mausoleum",
+        "interests": ["heritage"],
+        "about": "A Mughal-era tomb of the Sufi saint Abd-ur-Rahim, popularly called Sheikh Chilli, with a pear-shaped marble dome and a madrasa beside it. An archaeological museum is on site.",
+        "highlights": ["Marble dome", "Mughal madrasa", "Harsh ka Tila mound nearby"],
+        "duration": "1 hour",
+        "wiki": "Sheikh Chilli's Tomb"
+      }
+    ]
+  },
+  {
+    "slug": "pinjore",
+    "name": "Pinjore and Morni Hills",
+    "state": "Haryana",
+    "region": "north",
+    "kind": "town",
+    "tagline": "Mughal gardens and Haryana's only hill station",
+    "about": "Pinjore, at the foot of the Shivaliks near Chandigarh, is known for its terraced 17th-century Mughal garden. Nearby Morni Hills, Haryana's only hill station, offers lakes, forest walks and quiet viewpoints.",
+    "interests": ["heritage", "nature", "mountains"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4],
+    "idealDays": 1,
+    "gettingThere": "Kalka railway station is about 5 km from Pinjore, and Chandigarh Airport is about 30 km away.",
+    "offbeat": true,
+    "wiki": "Pinjore",
+    "tips": [
+      "Visit Pinjore Gardens in the evening when the fountains and lights are on.",
+      "Combine with a day in Chandigarh.",
+      "Morni Hills has few eateries, so carry snacks and water."
+    ],
+    "attractions": [
+      {
+        "slug": "pinjore-gardens",
+        "name": "Pinjore Gardens",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "Also called Yadavindra Gardens, this terraced Mughal garden was laid out in the 17th century by Fidai Khan, a foster brother of Aurangzeb. Fountains, water channels and palaces step down through seven terraces.",
+        "highlights": ["Sheesh Mahal and Rang Mahal", "Cascading water channels", "Evening illumination"],
+        "duration": "2 hours",
+        "bestTime": "Evening",
+        "wiki": "Pinjore Gardens"
+      },
+      {
+        "slug": "morni-hills",
+        "name": "Morni Hills",
+        "type": "Hill Station",
+        "interests": ["nature", "mountains"],
+        "about": "A forested range of the Shivaliks, Haryana's only hill station, with winding roads, villages and views over the plains. It is a popular weekend drive from Chandigarh.",
+        "highlights": ["Morni fort", "Forest drives", "Adventure park"],
+        "duration": "Half day",
+        "wiki": "Morni Hills"
+      },
+      {
+        "slug": "tikkar-taal",
+        "name": "Tikkar Taal",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "Twin lakes in Morni Hills, surrounded by hills and forest. Boating is available, and it makes a peaceful picnic spot.",
+        "highlights": ["Boating", "Twin lakes", "Lakeside picnics"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "bhima-devi-temple",
+        "name": "Bhima Devi Temple Complex",
+        "type": "Archaeological Site",
+        "interests": ["heritage"],
+        "about": "The excavated remains of a temple complex from around the 8th to 11th centuries, with finely carved sculptures displayed in an open-air museum next to Pinjore Gardens.",
+        "highlights": ["Carved stone sculptures", "Open-air site museum"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "chandigarh",
+    "name": "Chandigarh",
+    "state": "Chandigarh",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Le Corbusier's planned garden city",
+    "about": "Chandigarh was planned in the 1950s by Le Corbusier as independent India's model modern city, and serves as the capital of both Punjab and Haryana. Wide green avenues, gardens and modernist landmarks make it one of India's most liveable cities.",
+    "interests": ["heritage", "culture", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Chandigarh International Airport is about 12 km from the city centre, and Chandigarh Junction has fast trains from Delhi.",
+    "wiki": "Chandigarh",
+    "tips": [
+      "The city is organised into numbered sectors, which makes navigation easy.",
+      "Time your visit for the Rose Festival in February.",
+      "Use Chandigarh as a base for trips to Pinjore, Kasauli and Shimla."
+    ],
+    "attractions": [
+      {
+        "slug": "rock-garden",
+        "name": "Rock Garden",
+        "type": "Garden",
+        "interests": ["culture"],
+        "about": "A sprawling sculpture garden created secretly by Nek Chand from industrial and household waste, starting in the late 1950s. Thousands of figures, waterfalls and winding passages fill the site.",
+        "highlights": ["Figures made from broken crockery and bangles", "Waterfalls and arcades", "Maze-like passages"],
+        "duration": "2 hours",
+        "wiki": "Rock Garden of Chandigarh"
+      },
+      {
+        "slug": "sukhna-lake",
+        "name": "Sukhna Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A man-made lake at the foot of the Shivaliks, created by Le Corbusier and loved by locals for morning walks and boating. Migratory birds visit in winter.",
+        "highlights": ["Boating", "Lakeside promenade", "Sunset over the Shivaliks"],
+        "duration": "1.5 hours",
+        "bestTime": "Early morning or sunset",
+        "wiki": "Sukhna Lake"
+      },
+      {
+        "slug": "capitol-complex",
+        "name": "Capitol Complex",
+        "type": "Architecture",
+        "interests": ["heritage"],
+        "about": "Le Corbusier's government complex, including the High Court, Legislative Assembly and Secretariat, is part of a UNESCO World Heritage Site covering his architectural work. The Open Hand Monument is its symbol.",
+        "highlights": ["Open Hand Monument", "Palace of Assembly", "Tower of Shadows"],
+        "duration": "2 hours",
+        "goodToKnow": ["Visits are by guided tour; carry photo ID"],
+        "unesco": true,
+        "wiki": "Capitol Complex, Chandigarh"
+      },
+      {
+        "slug": "zakir-hussain-rose-garden",
+        "name": "Zakir Hussain Rose Garden",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "One of Asia's largest rose gardens, with over a thousand varieties of roses spread over about 30 acres. It hosts the annual Rose Festival.",
+        "highlights": ["Rose Festival in February", "Medicinal plants", "Shaded walking paths"],
+        "duration": "1 hour",
+        "bestTime": "February–March",
+        "wiki": "Zakir Hussain Rose Garden"
+      }
+    ]
+  },
+  {
+    "slug": "srinagar",
+    "name": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "region": "north",
+    "kind": "city",
+    "tagline": "Houseboats, shikaras and Mughal gardens",
+    "about": "Srinagar, Kashmir's summer capital, spreads around Dal Lake with its houseboats, floating gardens and Mughal terraces. It is the gateway to Gulmarg, Pahalgam and Sonamarg.",
+    "interests": ["nature", "water", "heritage", "culture"],
+    "bestMonths": [3, 4, 5, 6, 9, 10],
+    "idealDays": 3,
+    "gettingThere": "Srinagar International Airport is about 12 km from the city, and Srinagar railway station is now connected by train to Katra and Jammu.",
+    "iconic": true,
+    "wiki": "Srinagar",
+    "themes": ["dal-lake", "nishat-bagh", "tulip-garden"],
+    "tips": [
+      "Prepaid mobile connections from other states do not work in Jammu and Kashmir; a postpaid connection is the easiest option.",
+      "Spend at least one night on a houseboat.",
+      "Try a traditional Wazwan meal and kahwa tea."
+    ],
+    "attractions": [
+      {
+        "slug": "dal-lake",
+        "name": "Dal Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "Srinagar's iconic lake, lined with carved wooden houseboats and criss-crossed by shikaras. Floating vegetable markets and lotus fields bring it to life.",
+        "highlights": ["Shikara ride at sunset", "Floating vegetable market at dawn", "Char Chinar island", "Houseboat stay"],
+        "duration": "2–3 hours",
+        "bestTime": "Sunrise or sunset",
+        "wiki": "Dal Lake"
+      },
+      {
+        "slug": "nishat-bagh",
+        "name": "Nishat Bagh",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "The largest of the Mughal gardens in the Kashmir Valley, laid out in 1633 by Asif Khan, brother of Nur Jahan. Its terraces descend towards Dal Lake with the Zabarwan mountains behind.",
+        "highlights": ["Twelve terraces", "Chinar trees", "Views of Dal Lake"],
+        "duration": "1 hour",
+        "wiki": "Nishat Bagh"
+      },
+      {
+        "slug": "shalimar-bagh",
+        "name": "Shalimar Bagh",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "A Mughal garden built by Emperor Jahangir for his wife Nur Jahan in 1619, with fountains, a central water channel and black marble pavilions.",
+        "highlights": ["Black marble pavilion", "Fountains and water channels", "Autumn chinar colours"],
+        "duration": "1 hour",
+        "wiki": "Shalimar Bagh, Srinagar"
+      },
+      {
+        "slug": "tulip-garden",
+        "name": "Indira Gandhi Memorial Tulip Garden",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "Asia's largest tulip garden, on the slopes of the Zabarwan range overlooking Dal Lake. Over a million tulips bloom in a short spring window.",
+        "highlights": ["Rows of colourful tulips", "Zabarwan mountain backdrop", "Tulip Festival"],
+        "duration": "1.5 hours",
+        "bestTime": "Late March to April",
+        "goodToKnow": ["Usually open only for a few weeks in spring"],
+        "wiki": "Indira Gandhi Memorial Tulip Garden"
+      },
+      {
+        "slug": "shankaracharya-temple",
+        "name": "Shankaracharya Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "An ancient Shiva temple on a hilltop above Srinagar, reached by a drive and about 240 steps. It offers the best panoramic view over the city and Dal Lake.",
+        "highlights": ["City and lake panorama", "Ancient stone temple", "Sunset views"],
+        "duration": "1.5 hours",
+        "goodToKnow": ["Mobile phones and cameras are usually deposited before the climb"],
+        "wiki": "Shankaracharya Temple"
+      },
+      {
+        "slug": "hazratbal-shrine",
+        "name": "Hazratbal Shrine",
+        "type": "Mosque",
+        "interests": ["spiritual"],
+        "about": "A white marble shrine on the northern shore of Dal Lake that houses a relic revered as a hair of the Prophet Muhammad. It is Kashmir's most important Muslim shrine.",
+        "highlights": ["White marble dome", "Lakeside setting", "Friday prayers"],
+        "duration": "45 minutes",
+        "goodToKnow": ["Dress modestly; women may not be allowed into the inner hall"],
+        "wiki": "Hazratbal Shrine"
+      }
+    ]
+  },
+  {
+    "slug": "gulmarg",
+    "name": "Gulmarg",
+    "state": "Jammu and Kashmir",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Gondola rides and powder snow",
+    "about": "Gulmarg is a high meadow in the Pir Panjal range, famous for one of the world's highest cable cars and India's best skiing. In summer, its flower-filled meadows suit walks, golf and pony rides.",
+    "interests": ["adventure", "mountains", "nature"],
+    "bestMonths": [12, 1, 2, 3, 5, 6, 7, 8, 9],
+    "idealDays": 2,
+    "gettingThere": "Gulmarg is about 50 km from Srinagar airport, a drive of around 1.5–2 hours.",
+    "wiki": "Gulmarg",
+    "tips": [
+      "Book Gondola tickets online in advance, especially in peak season.",
+      "Ski season usually runs from late December to March.",
+      "Agree on pony and guide rates in advance with authorised operators."
+    ],
+    "attractions": [
+      {
+        "slug": "gulmarg-gondola",
+        "name": "Gulmarg Gondola",
+        "type": "Cable Car",
+        "interests": ["adventure", "mountains"],
+        "about": "A two-phase cable car rising from Gulmarg to Kongdoori and then towards Apharwat Peak, among the highest cable cars in the world. The top offers snow even in early summer.",
+        "highlights": ["Phase 1 to Kongdoori", "Phase 2 towards Apharwat Peak", "Views of Nanga Parbat on clear days"],
+        "duration": "3–4 hours",
+        "bestTime": "Morning, before clouds build up",
+        "wiki": "Gulmarg Gondola"
+      },
+      {
+        "slug": "skiing",
+        "name": "Skiing in Gulmarg",
+        "type": "Experience",
+        "interests": ["adventure"],
+        "about": "Gulmarg has groomed slopes for beginners near the village and famous off-piste powder from the top of the Gondola for experienced skiers.",
+        "highlights": ["Beginner ski courses", "Off-piste powder runs", "Equipment hire in the village"],
+        "duration": "Half day to several days",
+        "bestTime": "January–March"
+      },
+      {
+        "slug": "st-marys-church",
+        "name": "St. Mary's Church",
+        "type": "Church",
+        "interests": ["heritage"],
+        "about": "A small stone church built in 1902 in the middle of Gulmarg's meadow, a picturesque reminder of the town's colonial past.",
+        "highlights": ["Stone architecture", "Meadow setting", "Snow-covered in winter"],
+        "duration": "30 minutes"
+      },
+      {
+        "slug": "alpather-lake",
+        "name": "Alpather Lake",
+        "type": "Lake",
+        "interests": ["nature", "mountains"],
+        "about": "A high-altitude lake beneath Apharwat Peak, reached by a trek from the Gondola's top area. It stays frozen until well into summer.",
+        "highlights": ["Frozen lake into June", "Alpine scenery", "Pony trek option"],
+        "duration": "Half day",
+        "bestTime": "June–September"
+      }
+    ]
+  },
+  {
+    "slug": "pahalgam",
+    "name": "Pahalgam",
+    "state": "Jammu and Kashmir",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Lidder river meadows and pine valleys",
+    "about": "Pahalgam sits where the Lidder river and Sheshnag stream meet, surrounded by pine forests and meadows. It is the base for the Amarnath Yatra and for treks deep into the Kashmir Himalaya.",
+    "interests": ["nature", "mountains", "adventure"],
+    "bestMonths": [4, 5, 6, 7, 8, 9, 10],
+    "idealDays": 2,
+    "gettingThere": "Pahalgam is about 95 km from Srinagar, a drive of around 2.5–3 hours.",
+    "wiki": "Pahalgam",
+    "tips": [
+      "Sightseeing at Aru, Betaab Valley and Chandanwari is usually done in local taxi union cabs, not outside vehicles.",
+      "Accommodation fills up during the Amarnath Yatra (July–August); book ahead.",
+      "Carry warm clothes, as evenings are chilly even in summer."
+    ],
+    "attractions": [
+      {
+        "slug": "betaab-valley",
+        "name": "Betaab Valley",
+        "type": "Valley",
+        "interests": ["nature"],
+        "about": "A green valley with a clear stream, about 15 km from Pahalgam, named after the 1983 Hindi film Betaab that was shot here.",
+        "highlights": ["Lidder stream", "Snow-capped peaks", "Picnic meadows"],
+        "duration": "2 hours",
+        "wiki": "Betaab Valley"
+      },
+      {
+        "slug": "aru-valley",
+        "name": "Aru Valley",
+        "type": "Valley",
+        "interests": ["nature", "adventure"],
+        "about": "A meadow village about 12 km from Pahalgam, and the starting point of treks to Kolahoi Glacier and Tarsar Marsar lakes.",
+        "highlights": ["Alpine meadows", "Trek base for Tarsar Marsar", "Pony rides"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "chandanwari",
+        "name": "Chandanwari",
+        "type": "Viewpoint",
+        "interests": ["mountains", "spiritual"],
+        "about": "The starting point of the Amarnath Yatra trek, about 16 km from Pahalgam. Snow bridges often remain here into early summer.",
+        "highlights": ["Snow bridge", "Amarnath trek start", "Mountain scenery"],
+        "duration": "2–3 hours",
+        "wiki": "Chandanwari"
+      },
+      {
+        "slug": "lidder-river",
+        "name": "Lidder River",
+        "type": "River",
+        "interests": ["water", "adventure"],
+        "about": "The clear, fast-flowing river that runs through Pahalgam, popular for riverside walks, trout fishing and rafting in summer.",
+        "highlights": ["Riverside walks", "Rafting", "Trout fishing with permit"],
+        "duration": "2 hours",
+        "wiki": "Lidder River"
+      }
+    ]
+  },
+  {
+    "slug": "sonamarg",
+    "name": "Sonamarg",
+    "state": "Jammu and Kashmir",
+    "region": "north",
+    "kind": "hill station",
+    "tagline": "Meadow of gold below the glaciers",
+    "about": "Sonamarg, meaning 'meadow of gold', lies along the Sindh river on the road to Ladakh. Glaciers, alpine lakes and the approach to Zoji La make it a highlight of Kashmir and the start of the famous Kashmir Great Lakes trek.",
+    "interests": ["mountains", "nature", "adventure"],
+    "bestMonths": [5, 6, 7, 8, 9, 10],
+    "idealDays": 1,
+    "gettingThere": "Sonamarg is about 80 km from Srinagar, a drive of around 2.5–3 hours.",
+    "offbeat": true,
+    "wiki": "Sonamarg",
+    "tips": [
+      "Hire ponies only from authorised operators and agree on the rate first.",
+      "Sonamarg is a good overnight stop on the Srinagar–Leh highway to help with acclimatisation.",
+      "Weather changes quickly; carry rain and warm layers."
+    ],
+    "attractions": [
+      {
+        "slug": "thajiwas-glacier",
+        "name": "Thajiwas Glacier",
+        "type": "Glacier",
+        "interests": ["mountains", "adventure"],
+        "about": "A glacier a few kilometres from Sonamarg, reached on foot or by pony through meadows and forest. Snow remains here well into summer.",
+        "highlights": ["Snowfields in summer", "Pony ride through meadows", "Waterfalls"],
+        "duration": "3–4 hours"
+      },
+      {
+        "slug": "zoji-la",
+        "name": "Zoji La",
+        "type": "Mountain Pass",
+        "interests": ["mountains", "adventure"],
+        "about": "A high pass about 15 km beyond Sonamarg linking the Kashmir Valley with Ladakh. The narrow road offers dramatic views and snow walls in early summer.",
+        "highlights": ["Gateway to Ladakh", "Snow walls", "Zero Point snowfields"],
+        "duration": "Half day",
+        "wiki": "Zoji La"
+      },
+      {
+        "slug": "kashmir-great-lakes",
+        "name": "Kashmir Great Lakes Trek",
+        "type": "Trek",
+        "interests": ["adventure", "nature"],
+        "about": "A celebrated multi-day trek starting near Sonamarg that passes alpine lakes such as Vishansar, Krishansar and Gangabal, with flower-filled meadows and high passes.",
+        "highlights": ["Vishansar and Krishansar lakes", "Gangabal lake", "Alpine meadows"],
+        "duration": "6–7 days",
+        "bestTime": "July–September"
+      },
+      {
+        "slug": "sindh-river",
+        "name": "Sindh River",
+        "type": "River",
+        "interests": ["water", "nature"],
+        "about": "The river that runs along the Sonamarg valley, known for trout fishing and summer rafting, with camping sites on its banks.",
+        "highlights": ["River rafting", "Trout fishing", "Riverside camping"],
+        "duration": "2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "vaishno-devi",
+    "name": "Vaishno Devi (Katra)",
+    "state": "Jammu and Kashmir",
+    "region": "north",
+    "kind": "pilgrimage",
+    "tagline": "Mountain shrine of Mata Vaishno Devi",
+    "about": "The cave shrine of Mata Vaishno Devi, high in the Trikuta mountains above Katra, is one of India's most visited Hindu pilgrimages. Pilgrims walk, ride or fly up to the Bhawan through the day and night.",
+    "interests": ["spiritual", "mountains"],
+    "bestMonths": [3, 4, 5, 6, 9, 10, 11],
+    "idealDays": 2,
+    "gettingThere": "Shri Mata Vaishno Devi Katra railway station has direct trains from Delhi, and Jammu Airport is about 50 km away.",
+    "wiki": "Vaishno Devi",
+    "tips": [
+      "Registration (Yatra card) is mandatory before starting the climb; it can be done online or at Katra.",
+      "Book helicopter, battery car and ropeway services online in advance.",
+      "Navratri and summer holidays bring the biggest crowds."
+    ],
+    "attractions": [
+      {
+        "slug": "bhawan",
+        "name": "Holy Cave (Bhawan)",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The sacred cave shrine where the goddess is worshipped in the form of three natural rock formations, the Pindis. It is reached by a trek of about 12–13 km from Katra.",
+        "highlights": ["Darshan of the three Pindis", "Atka aarti", "Night views on the trek"],
+        "duration": "Full day including trek"
+      },
+      {
+        "slug": "ardhkuwari",
+        "name": "Ardhkuwari",
+        "type": "Cave Shrine",
+        "interests": ["spiritual"],
+        "about": "A narrow cave about halfway up the trail, where the goddess is believed to have meditated for nine months. Pilgrims crawl through the cave, called Garbh Joon.",
+        "highlights": ["Garbh Joon cave", "Midway rest point"],
+        "duration": "1–3 hours depending on queues"
+      },
+      {
+        "slug": "bhairon-temple",
+        "name": "Bhairon Nath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "mountains"],
+        "about": "A temple above the Bhawan dedicated to Bhairon Nath; tradition holds that the pilgrimage is complete only after visiting it. A ropeway now links it with the Bhawan.",
+        "highlights": ["Ropeway from Bhawan", "Panoramic views", "Completion of the yatra"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "shiv-khori",
+        "name": "Shiv Khori",
+        "type": "Cave Shrine",
+        "interests": ["spiritual", "nature"],
+        "about": "A long natural cave shrine in Reasi district with a naturally formed Shiva lingam, often combined with a Vaishno Devi trip.",
+        "highlights": ["Natural cave formations", "Swayambhu lingam", "Short trek from Ransoo"],
+        "duration": "Half day",
+        "wiki": "Shiv Khori"
+      }
+    ]
+  },
+  {
+    "slug": "leh",
+    "name": "Leh",
+    "state": "Ladakh",
+    "region": "north",
+    "kind": "town",
+    "tagline": "Monasteries and moonscapes on the roof of India",
+    "about": "Leh, at about 3,500 metres, was the capital of the old Himalayan kingdom of Ladakh. Its palace, hilltop gompas and stark mountain desert make it the base for exploring Nubra, Pangong and beyond.",
+    "interests": ["mountains", "adventure", "spiritual", "culture"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "idealDays": 5,
+    "gettingThere": "Kushok Bakula Rimpochee Airport is a few kilometres from town, with daily flights from Delhi; by road Leh is reached via Manali or Srinagar in summer.",
+    "iconic": true,
+    "wiki": "Leh",
+    "themes": ["leh-palace", "thiksey-monastery", "shanti-stupa"],
+    "tips": [
+      "Rest completely for the first 24–48 hours after flying in to acclimatise to the altitude.",
+      "Check the current permit and fee requirements for Nubra, Pangong and other protected areas before you travel.",
+      "Only postpaid mobile connections work reliably; carry cash for remote areas."
+    ],
+    "attractions": [
+      {
+        "slug": "leh-palace",
+        "name": "Leh Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A nine-storey royal palace built in the 17th century by King Sengge Namgyal, towering over the old town. Its rooftop offers views of Leh and the Stok range.",
+        "highlights": ["Rooftop views of Stok Kangri", "Old town lanes below", "Small exhibits of royal artefacts"],
+        "duration": "1.5 hours",
+        "wiki": "Leh Palace"
+      },
+      {
+        "slug": "shanti-stupa",
+        "name": "Shanti Stupa",
+        "type": "Stupa",
+        "interests": ["spiritual"],
+        "about": "A white-domed Buddhist stupa on a hilltop at Changspa, built by Japanese and Ladakhi Buddhists and inaugurated in 1991. It is Leh's favourite sunset spot.",
+        "highlights": ["Sunset over Leh", "Panoramic valley views", "Golden Buddha relief"],
+        "duration": "1 hour",
+        "bestTime": "Sunset",
+        "wiki": "Shanti Stupa, Leh"
+      },
+      {
+        "slug": "thiksey-monastery",
+        "name": "Thiksey Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "A striking monastery stacked on a hill about 19 km from Leh, often compared to the Potala Palace in Lhasa. Its Maitreya Buddha statue, about 15 metres tall, is a highlight.",
+        "highlights": ["Morning prayers", "Maitreya Buddha statue", "Indus valley views"],
+        "duration": "1.5 hours",
+        "bestTime": "Early morning for prayers",
+        "wiki": "Thiksey Monastery"
+      },
+      {
+        "slug": "hemis-monastery",
+        "name": "Hemis Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "culture"],
+        "about": "Ladakh's largest and wealthiest monastery, about 45 km from Leh, known for its annual Hemis Festival with masked cham dances honouring Guru Padmasambhava.",
+        "highlights": ["Hemis Festival (June–July)", "Monastery museum", "Large courtyard"],
+        "duration": "2 hours",
+        "wiki": "Hemis Monastery"
+      },
+      {
+        "slug": "sangam",
+        "name": "Indus–Zanskar Sangam",
+        "type": "River Confluence",
+        "interests": ["water", "nature"],
+        "about": "The meeting point of the Indus and Zanskar rivers near Nimmu, where the two differently coloured rivers merge. Rafting trips run here in summer.",
+        "highlights": ["Two-coloured confluence", "River rafting", "Magnetic Hill on the way"],
+        "duration": "2–3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "nubra-valley",
+    "name": "Nubra Valley",
+    "state": "Ladakh",
+    "region": "north",
+    "kind": "valley",
+    "tagline": "Sand dunes and Bactrian camels",
+    "about": "Nubra is a high-altitude valley north of Leh, reached over the Khardung La pass. Sand dunes, double-humped Bactrian camels, monasteries and remote villages near the border make it one of Ladakh's most varied regions.",
+    "interests": ["mountains", "adventure", "culture", "nature"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "idealDays": 2,
+    "gettingThere": "Diskit, Nubra's main village, is about 120 km from Leh via Khardung La, a drive of around 5 hours.",
+    "wiki": "Nubra Valley",
+    "tips": [
+      "Spend at least two nights in Leh before crossing Khardung La.",
+      "Stay overnight in Hunder or Diskit rather than doing a day trip.",
+      "Carry ID, since there are army checkposts on the route."
+    ],
+    "attractions": [
+      {
+        "slug": "khardung-la",
+        "name": "Khardung La",
+        "type": "Mountain Pass",
+        "interests": ["mountains", "adventure"],
+        "about": "A high mountain pass on the road from Leh to Nubra, long promoted as one of the world's highest motorable passes. Snow lines the road even in summer.",
+        "highlights": ["Prayer flags and snow", "Views of the Ladakh range", "Popular motorcycle milestone"],
+        "duration": "30 minutes stop",
+        "goodToKnow": ["Do not linger long at the top due to low oxygen"],
+        "wiki": "Khardung La"
+      },
+      {
+        "slug": "diskit-monastery",
+        "name": "Diskit Monastery",
+        "type": "Monastery",
+        "interests": ["spiritual", "heritage"],
+        "about": "The oldest and largest monastery in Nubra, founded in the 14th century, perched on a hill above the valley. A giant Maitreya Buddha statue faces towards the Shyok river.",
+        "highlights": ["Giant Maitreya Buddha statue", "Valley views", "Prayer halls"],
+        "duration": "1.5 hours",
+        "wiki": "Diskit Monastery"
+      },
+      {
+        "slug": "hunder-sand-dunes",
+        "name": "Hunder Sand Dunes",
+        "type": "Desert",
+        "interests": ["adventure", "nature"],
+        "about": "Cold-desert sand dunes set against snowy mountains, where you can ride the double-humped Bactrian camels that came here with old Silk Route caravans.",
+        "highlights": ["Bactrian camel rides", "Sunset over the dunes", "Riverside camps"],
+        "duration": "2 hours",
+        "bestTime": "Late afternoon",
+        "wiki": "Hunder"
+      },
+      {
+        "slug": "turtuk",
+        "name": "Turtuk",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "A Balti village close to the Line of Control, which came under Indian control in 1971 and opened to tourists in 2010. Apricot orchards, stone lanes and a small royal museum make it a rewarding detour.",
+        "highlights": ["Balti culture and food", "Apricot orchards", "Old royal house museum"],
+        "duration": "Half day",
+        "wiki": "Turtuk"
+      }
+    ]
+  },
+  {
+    "slug": "pangong-tso",
+    "name": "Pangong Tso",
+    "state": "Ladakh",
+    "region": "north",
+    "kind": "lake",
+    "tagline": "Ever-changing blues at 4,200 metres",
+    "about": "Pangong Tso is a long, high-altitude lake that stretches from Ladakh into Tibet, famous for its shifting shades of blue. Its surreal setting became widely known after the film 3 Idiots.",
+    "interests": ["nature", "mountains", "water"],
+    "bestMonths": [5, 6, 7, 8, 9],
+    "idealDays": 2,
+    "gettingThere": "Pangong is about 150–160 km from Leh via the Chang La pass, a drive of around 5–6 hours.",
+    "wiki": "Pangong Tso",
+    "tips": [
+      "Nights are freezing even in summer; carry heavy woollens.",
+      "Stay overnight to see the lake at sunrise and under the stars.",
+      "Do not litter; the lake's ecosystem is fragile."
+    ],
+    "attractions": [
+      {
+        "slug": "lakeshore",
+        "name": "Pangong Lakeshore at Spangmik",
+        "type": "Lake",
+        "interests": ["nature", "water"],
+        "about": "The main stretch of shoreline with camps and homestays, where the lake's colours shift from turquoise to deep blue through the day.",
+        "highlights": ["Changing lake colours", "Sunrise over the water", "Star-filled night skies"],
+        "duration": "Overnight",
+        "bestTime": "Sunrise and late afternoon"
+      },
+      {
+        "slug": "chang-la",
+        "name": "Chang La",
+        "type": "Mountain Pass",
+        "interests": ["mountains", "adventure"],
+        "about": "A high mountain pass on the road from Leh to Pangong, with snow on either side for much of the year and a small temple at the top.",
+        "highlights": ["Snowy pass views", "Chang La Baba temple", "High-altitude drive"],
+        "duration": "30 minutes stop",
+        "wiki": "Chang La"
+      },
+      {
+        "slug": "merak-village",
+        "name": "Merak and Man Villages",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "Tiny villages further along the lakeshore beyond Spangmik, offering quieter homestays and an insight into the life of the Changpa herders.",
+        "highlights": ["Quiet homestays", "Changpa herding life", "Uncrowded lake views"],
+        "duration": "Half day"
+      },
+      {
+        "slug": "tangtse",
+        "name": "Tangtse",
+        "type": "Village",
+        "interests": ["culture", "nature"],
+        "about": "A village on the route between Chang La and Pangong, with a small monastery and marshlands where Himalayan marmots and birds are often seen.",
+        "highlights": ["Himalayan marmots", "Small monastery", "Wetland birdlife"],
+        "duration": "1 hour stop"
+      }
+    ]
+  }
+]

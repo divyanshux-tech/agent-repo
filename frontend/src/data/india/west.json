@@ -1,0 +1,2505 @@
+[
+  {
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "city",
+    "tagline": "The Pink City of palaces",
+    "about": "Rajasthan's capital was planned in 1727 by Maharaja Sawai Jai Singh II and is famous for its terracotta-pink old city, hilltop forts and lively bazaars. The walled city is a UNESCO World Heritage Site, and it makes an easy first stop on the classic Delhi–Agra–Jaipur circuit.",
+    "interests": ["heritage", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Jaipur International Airport is about 13 km from the old city, and Jaipur Junction is well connected by train to Delhi, Mumbai and Agra.",
+    "iconic": true,
+    "wiki": "Jaipur",
+    "themes": ["amber-fort", "hawa-mahal", "jantar-mantar"],
+    "tips": [
+      "Start early at Amber Fort to beat both the heat and the tour-bus crowds.",
+      "A composite ticket covers several monuments and saves time if you plan to see many sights.",
+      "Johari and Bapu Bazaar are best in the late afternoon and evening for jewellery, textiles and mojaris."
+    ],
+    "attractions": [
+      {
+        "slug": "amber-fort",
+        "name": "Amber Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A honey-coloured hilltop fort-palace overlooking Maota Lake, built largely under Raja Man Singh I and his successors. Its courtyards, mirrored halls and ramparts show the blend of Rajput and Mughal styles.",
+        "highlights": ["Sheesh Mahal, the mirror palace", "Ganesh Pol gateway", "Views over Maota Lake and the Aravallis"],
+        "duration": "2–3 hours",
+        "bestTime": "Early morning, before the heat",
+        "unesco": true,
+        "wiki": "Amber Fort"
+      },
+      {
+        "slug": "hawa-mahal",
+        "name": "Hawa Mahal",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "The 'Palace of Winds', built in 1799, is a five-storey pink sandstone facade with hundreds of small latticed windows. Royal women could watch street life below without being seen.",
+        "highlights": ["Honeycomb facade with jharokhas", "Upper-floor views of the old city", "Photographs from the cafes across the road"],
+        "duration": "45 minutes–1 hour",
+        "bestTime": "Early morning, when the sun lights the facade",
+        "wiki": "Hawa Mahal"
+      },
+      {
+        "slug": "jantar-mantar",
+        "name": "Jantar Mantar",
+        "type": "Observatory",
+        "interests": ["heritage"],
+        "about": "An 18th-century astronomical observatory built by Sawai Jai Singh II, with giant masonry instruments for tracking time and celestial positions. It is the largest of his five observatories and a UNESCO World Heritage Site.",
+        "highlights": ["Samrat Yantra, a giant sundial", "Zodiac instruments for each sign", "Hiring a guide to see how the instruments work"],
+        "duration": "1 hour",
+        "unesco": true,
+        "wiki": "Jantar Mantar, Jaipur"
+      },
+      {
+        "slug": "city-palace",
+        "name": "City Palace",
+        "type": "Palace",
+        "interests": ["heritage", "culture"],
+        "about": "The royal residence at the heart of the walled city, part of which is still home to the former royal family. Its museums display costumes, arms and miniature paintings.",
+        "highlights": ["Pritam Niwas Chowk and its four peacock gates", "Mubarak Mahal textile gallery", "Giant silver urns in the Diwan-i-Khas"],
+        "duration": "1.5–2 hours",
+        "wiki": "City Palace, Jaipur"
+      },
+      {
+        "slug": "nahargarh-fort",
+        "name": "Nahargarh Fort",
+        "type": "Fort",
+        "interests": ["heritage", "nature"],
+        "about": "A fort on the ridge of the Aravallis that once formed part of Jaipur's defences. It is the most popular spot for sunset views over the city.",
+        "highlights": ["Sunset over the Pink City", "Madhavendra Bhawan's linked suites", "Drive along the ridge road"],
+        "duration": "2 hours",
+        "bestTime": "Late afternoon to sunset",
+        "wiki": "Nahargarh Fort"
+      }
+    ]
+  },
+  {
+    "slug": "udaipur",
+    "name": "Udaipur",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "city",
+    "tagline": "Romantic city of lakes",
+    "about": "Founded by Maharana Udai Singh II in the 16th century, Udaipur was the capital of the Mewar kingdom. Palaces, ghats and havelis line its lakes, ringed by the Aravalli hills.",
+    "interests": ["heritage", "water", "culture"],
+    "bestMonths": [9, 10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Maharana Pratap Airport at Dabok is about 22 km from the city, and Udaipur City railway station has trains from Delhi, Jaipur and Mumbai.",
+    "iconic": true,
+    "wiki": "Udaipur",
+    "themes": ["city-palace-udaipur", "lake-pichola", "sajjangarh-palace"],
+    "tips": [
+      "Stay near Lal Ghat or Gangaur Ghat to walk to most old-city sights.",
+      "Lake levels depend on the monsoon, so the lakes look fullest from September onwards.",
+      "Book an evening boat ride on Lake Pichola for golden-hour views of the City Palace."
+    ],
+    "attractions": [
+      {
+        "slug": "city-palace-udaipur",
+        "name": "City Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A vast palace complex built over nearly four centuries by successive Mewar rulers, rising above the east bank of Lake Pichola. Its museum is filled with mirrorwork, murals and royal artefacts.",
+        "highlights": ["Mor Chowk peacock mosaics", "Views of Lake Pichola from the upper terraces", "Crystal Gallery"],
+        "duration": "2–3 hours",
+        "wiki": "City Palace, Udaipur"
+      },
+      {
+        "slug": "lake-pichola",
+        "name": "Lake Pichola",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "An artificial lake dating back to the 14th century that is the centrepiece of Udaipur. Boat rides pass the Lake Palace and stop at Jag Mandir island.",
+        "highlights": ["Boat ride at sunset", "Taj Lake Palace on Jag Niwas island", "Jag Mandir island palace"],
+        "duration": "1–2 hours",
+        "bestTime": "Late afternoon",
+        "wiki": "Lake Pichola"
+      },
+      {
+        "slug": "sajjangarh-palace",
+        "name": "Sajjangarh (Monsoon Palace)",
+        "type": "Palace",
+        "interests": ["heritage", "nature"],
+        "about": "A hilltop palace built in the 1880s by Maharana Sajjan Singh, originally to watch monsoon clouds. It sits inside a wildlife sanctuary and offers sweeping views of the city and lakes.",
+        "highlights": ["Sunset over the lakes", "Drive through Sajjangarh Wildlife Sanctuary"],
+        "duration": "1.5–2 hours",
+        "bestTime": "Sunset",
+        "wiki": "Sajjangarh Palace"
+      },
+      {
+        "slug": "bagore-ki-haveli",
+        "name": "Bagore Ki Haveli",
+        "type": "Museum",
+        "interests": ["culture", "heritage"],
+        "about": "An 18th-century haveli on Gangaur Ghat, restored as a museum of Mewari life. It is known for its evening folk dance and puppet show.",
+        "highlights": ["Evening Rajasthani folk performance", "Restored rooms and glasswork", "Turban collection"],
+        "duration": "1–2 hours",
+        "bestTime": "Evening, for the cultural show",
+        "wiki": "Bagore Ki Haveli"
+      },
+      {
+        "slug": "fateh-sagar-lake",
+        "name": "Fateh Sagar Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A large lake north of Lake Pichola, named after Maharana Fateh Singh. Its lakeside road is a favourite evening hangout for locals.",
+        "highlights": ["Nehru Park island", "Evening walk along the promenade", "Udaipur Solar Observatory island"],
+        "duration": "1–2 hours",
+        "wiki": "Fateh Sagar Lake"
+      }
+    ]
+  },
+  {
+    "slug": "jodhpur",
+    "name": "Jodhpur",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "city",
+    "tagline": "The Blue City below Mehrangarh",
+    "about": "Founded by Rao Jodha in 1459, Jodhpur was the capital of the Marwar kingdom. Its old city of blue-washed houses spreads beneath one of India's most imposing forts, on the edge of the Thar Desert.",
+    "interests": ["heritage", "culture", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Jodhpur Airport is about 5 km from the city centre, and Jodhpur Junction has direct trains from Delhi, Jaipur and Mumbai.",
+    "iconic": true,
+    "wiki": "Jodhpur",
+    "themes": ["mehrangarh", "jaswant-thada", "umaid-bhawan-palace"],
+    "tips": [
+      "Walk down from Mehrangarh through the blue lanes of Navchokiya and Brahmpuri.",
+      "Try mirchi bada, pyaaz kachori and makhaniya lassi near the clock tower.",
+      "Wear comfortable shoes as the fort ramps and old-city lanes are steep."
+    ],
+    "attractions": [
+      {
+        "slug": "mehrangarh",
+        "name": "Mehrangarh Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A massive fort on a rocky hill about 125 m above the city, begun by Rao Jodha in 1459. Inside are ornate palaces and one of Rajasthan's best-run museums.",
+        "highlights": ["Phool Mahal and Sheesh Mahal", "Collection of palanquins and howdahs", "Ramparts overlooking the blue city"],
+        "duration": "3 hours",
+        "bestTime": "Morning",
+        "wiki": "Mehrangarh"
+      },
+      {
+        "slug": "jaswant-thada",
+        "name": "Jaswant Thada",
+        "type": "Memorial",
+        "interests": ["heritage"],
+        "about": "A white marble cenotaph built in 1899 in memory of Maharaja Jaswant Singh II. Its thin marble slabs glow when sunlight passes through them.",
+        "highlights": ["Carved marble cenotaph", "Small lake and garden", "View of Mehrangarh"],
+        "duration": "45 minutes",
+        "wiki": "Jaswant Thada"
+      },
+      {
+        "slug": "umaid-bhawan-palace",
+        "name": "Umaid Bhawan Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "One of the world's largest private residences, completed in 1943 in an Art Deco style. Part of it is a royal residence, part a luxury hotel and part a museum open to visitors.",
+        "highlights": ["Museum of royal memorabilia", "Vintage car collection", "Art Deco architecture"],
+        "duration": "1 hour",
+        "wiki": "Umaid Bhawan Palace"
+      },
+      {
+        "slug": "sardar-market",
+        "name": "Sardar Market and Clock Tower",
+        "type": "Market",
+        "interests": ["food", "culture"],
+        "about": "The bustling bazaar around the Ghanta Ghar clock tower in the old city. It sells spices, textiles, bangles and local snacks.",
+        "highlights": ["Spice shops", "Bandhani textiles", "Street food stalls"],
+        "duration": "1–2 hours",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "mandore-gardens",
+        "name": "Mandore",
+        "type": "Garden",
+        "interests": ["heritage", "nature"],
+        "about": "The former capital of Marwar, about 9 km north of the city. Its gardens hold red sandstone cenotaphs of Jodhpur's rulers.",
+        "highlights": ["Royal cenotaphs", "Hall of Heroes with painted figures"],
+        "duration": "1–1.5 hours",
+        "wiki": "Mandore"
+      }
+    ]
+  },
+  {
+    "slug": "jaisalmer",
+    "name": "Jaisalmer",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "city",
+    "tagline": "Golden fort city of the Thar",
+    "about": "Founded by Rawal Jaisal in 1156, Jaisalmer grew rich on the caravan trade across the Thar Desert. Its yellow sandstone fort is still lived in, and the dunes beyond the city offer camel rides and desert camps.",
+    "interests": ["heritage", "adventure", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2],
+    "idealDays": 3,
+    "gettingThere": "Jaisalmer railway station has direct trains from Jodhpur, Jaipur and Delhi, while Jaisalmer Airport has limited, mostly seasonal flights.",
+    "iconic": true,
+    "wiki": "Jaisalmer",
+    "themes": ["jaisalmer-fort", "patwon-ki-haveli", "sam-sand-dunes"],
+    "tips": [
+      "Desert nights in winter get cold, so carry a warm layer for the dunes.",
+      "The Desert Festival is usually held in January or February.",
+      "Choose a licensed desert camp and confirm what the package includes before you pay."
+    ],
+    "attractions": [
+      {
+        "slug": "jaisalmer-fort",
+        "name": "Jaisalmer Fort (Sonar Qila)",
+        "type": "Fort",
+        "interests": ["heritage", "culture"],
+        "about": "One of the few living forts in the world, with homes, shops and temples inside its walls. It is part of the Hill Forts of Rajasthan UNESCO World Heritage Site.",
+        "highlights": ["Raj Mahal palace", "Jain temples with fine carving", "Sunset views from the ramparts"],
+        "duration": "2–3 hours",
+        "unesco": true,
+        "wiki": "Jaisalmer Fort"
+      },
+      {
+        "slug": "patwon-ki-haveli",
+        "name": "Patwon Ki Haveli",
+        "type": "Haveli",
+        "interests": ["heritage"],
+        "about": "A cluster of five havelis built in the 19th century by a wealthy merchant family. Its carved sandstone facades and balconies are among the finest in Rajasthan.",
+        "highlights": ["Intricate jharokhas", "Mirror and painted interiors"],
+        "duration": "1 hour",
+        "wiki": "Patwon Ki Haveli"
+      },
+      {
+        "slug": "sam-sand-dunes",
+        "name": "Sam Sand Dunes",
+        "type": "Experience",
+        "interests": ["adventure", "nature"],
+        "about": "Rolling dunes about 40 km west of Jaisalmer, at the edge of the Desert National Park area. Visitors come for camel or jeep rides, sunsets and overnight camps with folk music.",
+        "highlights": ["Camel ride at sunset", "Jeep dune bashing", "Folk music and dance at camps"],
+        "duration": "Half day or overnight",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "gadisar-lake",
+        "name": "Gadisar Lake",
+        "type": "Lake",
+        "interests": ["heritage", "water"],
+        "about": "A 14th-century reservoir that once supplied the city's water, lined with shrines and chhatris. It is a calm spot for an early morning walk or boat ride.",
+        "highlights": ["Tilon ki Pol gateway", "Sunrise over the ghats"],
+        "duration": "1 hour",
+        "bestTime": "Sunrise",
+        "wiki": "Gadisar Lake"
+      },
+      {
+        "slug": "kuldhara",
+        "name": "Kuldhara",
+        "type": "Ruins",
+        "interests": ["heritage"],
+        "about": "An abandoned village about 18 km from Jaisalmer, once home to Paliwal Brahmins who are said to have left it overnight in the 19th century. Its roofless stone houses are an eerie sight.",
+        "highlights": ["Abandoned lanes and houses", "Restored house showing village life"],
+        "duration": "1 hour",
+        "wiki": "Kuldhara"
+      }
+    ]
+  },
+  {
+    "slug": "pushkar",
+    "name": "Pushkar",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "pilgrimage",
+    "tagline": "Sacred lake and Brahma temple",
+    "about": "A small holy town around a sacred lake, home to one of the very few temples dedicated to Lord Brahma. It is famous for the annual Pushkar Fair held around Kartik Purnima.",
+    "interests": ["spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Ajmer Junction is about 15 km away, and Kishangarh Airport is roughly an hour's drive.",
+    "wiki": "Pushkar",
+    "tips": [
+      "Pushkar is a vegetarian town and alcohol and eggs are not served.",
+      "Remove footwear before going down to the ghats.",
+      "Book well ahead if you plan to visit during the Pushkar Fair in October–November."
+    ],
+    "attractions": [
+      {
+        "slug": "brahma-temple",
+        "name": "Brahma Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The most important temple in Pushkar and one of the rare temples to Lord Brahma, the creator in Hindu belief. Its red spire and marble steps draw pilgrims all year.",
+        "highlights": ["Red shikhara", "Silver-studded floor near the entrance"],
+        "duration": "45 minutes",
+        "goodToKnow": ["Phones and cameras are not allowed inside."],
+        "wiki": "Jagatpita Brahma Mandir"
+      },
+      {
+        "slug": "pushkar-lake",
+        "name": "Pushkar Lake and Ghats",
+        "type": "Lake",
+        "interests": ["spiritual", "water"],
+        "about": "A sacred lake surrounded by around 52 ghats where pilgrims bathe. The evening aarti fills the ghats with bells and lamps.",
+        "highlights": ["Evening aarti", "Varaha Ghat and Gau Ghat", "Sunset from the ghats"],
+        "duration": "1–2 hours",
+        "bestTime": "Sunset",
+        "wiki": "Pushkar Lake"
+      },
+      {
+        "slug": "savitri-temple",
+        "name": "Savitri Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "nature"],
+        "about": "A hilltop temple to Savitri, Brahma's consort, overlooking Pushkar and the desert. A ropeway and a stepped path lead to the top.",
+        "highlights": ["Sunrise view over the town and lake", "Ropeway ride"],
+        "duration": "1.5–2 hours",
+        "bestTime": "Sunrise"
+      },
+      {
+        "slug": "pushkar-fair",
+        "name": "Pushkar Fair",
+        "type": "Festival",
+        "interests": ["culture"],
+        "about": "One of the world's largest camel and livestock fairs, held each year around Kartik Purnima. It combines trading, folk performances and a major pilgrimage dip in the lake.",
+        "highlights": ["Camel and cattle trading grounds", "Folk music and competitions", "Kartik Purnima holy dip"],
+        "duration": "1–2 days",
+        "wiki": "Pushkar Fair"
+      }
+    ]
+  },
+  {
+    "slug": "ranthambore",
+    "name": "Ranthambore",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "national park",
+    "tagline": "Tigers among ancient ruins",
+    "about": "One of India's best-known tiger reserves, where dry deciduous forest surrounds lakes, ruined pavilions and a thousand-year-old fort. Tigers here are often seen in daylight.",
+    "interests": ["wildlife", "heritage", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5],
+    "idealDays": 2,
+    "gettingThere": "Sawai Madhopur Junction is about 10 km from the park gates, and Jaipur airport is around 180 km away.",
+    "wiki": "Ranthambore National Park",
+    "tips": [
+      "Book safari permits online well in advance, especially for weekends and holidays.",
+      "Core zones are closed during the monsoon, roughly July to September.",
+      "Summer is hot but offers better tiger sightings near water."
+    ],
+    "attractions": [
+      {
+        "slug": "tiger-safari",
+        "name": "Jeep or Canter Safari",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "Morning and afternoon safaris run in fixed zones in six-seater jeeps (gypsies) or larger canters. Besides tigers you may see leopards, sloth bears, sambar, marsh crocodiles and many birds.",
+        "highlights": ["Tiger sightings near lakes", "Padam Talao and Rajbagh Talao", "Birdlife"],
+        "duration": "3–3.5 hours per safari",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "ranthambore-fort",
+        "name": "Ranthambore Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A 10th-century fort on a hill inside the park, part of the Hill Forts of Rajasthan UNESCO World Heritage Site. It offers views over the forest and lakes.",
+        "highlights": ["Hammir Mahal ruins", "Views over the tiger reserve"],
+        "duration": "2 hours",
+        "unesco": true,
+        "wiki": "Ranthambore Fort"
+      },
+      {
+        "slug": "trinetra-ganesh-temple",
+        "name": "Trinetra Ganesh Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A revered Ganesh temple inside the fort, where the deity is shown with three eyes. Devotees send wedding invitations to the temple by post.",
+        "highlights": ["Three-eyed Ganesh idol", "Walk up through the fort"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "surwal-lake",
+        "name": "Surwal Lake",
+        "type": "Lake",
+        "interests": ["wildlife", "water"],
+        "about": "A seasonal lake outside the park known for migratory and resident birds in winter. It is a quiet alternative between safaris.",
+        "highlights": ["Painted storks and flamingos in winter", "Rural landscapes"],
+        "duration": "1–2 hours",
+        "bestTime": "Early morning in winter"
+      }
+    ]
+  },
+  {
+    "slug": "mount-abu",
+    "name": "Mount Abu",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "hill station",
+    "tagline": "Rajasthan's only hill station",
+    "about": "Set on a plateau in the Aravalli range, Mount Abu offers cool air, a lake and forests in the middle of the desert state. It is also home to the exquisite Dilwara Jain temples.",
+    "interests": ["mountains", "spiritual", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 2,
+    "gettingThere": "Abu Road railway station is about 28 km below the town, and Udaipur airport is roughly a 3.5–4 hour drive away.",
+    "wiki": "Mount Abu",
+    "tips": [
+      "Weekends and Gujarat school holidays bring big crowds, so visit midweek if you can.",
+      "Carry a light jacket for evenings, even in summer."
+    ],
+    "attractions": [
+      {
+        "slug": "dilwara-temples",
+        "name": "Dilwara Temples",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A group of five Jain temples built between the 11th and 13th centuries, famous for their astonishingly fine white marble carving. The Vimal Vasahi and Luna Vasahi temples are the highlights.",
+        "highlights": ["Carved marble ceilings", "Vimal Vasahi temple", "Luna Vasahi temple"],
+        "duration": "1.5 hours",
+        "goodToKnow": ["Photography is not allowed inside.", "Dress modestly; leather items are not permitted."],
+        "wiki": "Dilwara Temples"
+      },
+      {
+        "slug": "nakki-lake",
+        "name": "Nakki Lake",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A small lake at the heart of Mount Abu surrounded by hills and odd-shaped rocks, including Toad Rock. Boating and the lakeside promenade are popular in the evenings.",
+        "highlights": ["Boating", "Toad Rock", "Lakeside market"],
+        "duration": "1–2 hours",
+        "wiki": "Nakki Lake"
+      },
+      {
+        "slug": "guru-shikhar",
+        "name": "Guru Shikhar",
+        "type": "Viewpoint",
+        "interests": ["mountains", "spiritual"],
+        "about": "The highest peak of the Aravalli range at about 1,722 m, about 15 km from town. A small shrine to Dattatreya stands at the top.",
+        "highlights": ["Highest point in the Aravallis", "Dattatreya shrine", "Panoramic views"],
+        "duration": "1.5–2 hours",
+        "wiki": "Guru Shikhar"
+      },
+      {
+        "slug": "sunset-point-abu",
+        "name": "Sunset Point",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "A popular ridge-top viewpoint southwest of Nakki Lake. Crowds gather every evening to watch the sun drop over the plains.",
+        "highlights": ["Sunset over the plains", "Short walk from the lake"],
+        "duration": "1 hour",
+        "bestTime": "Sunset"
+      }
+    ]
+  },
+  {
+    "slug": "chittorgarh",
+    "name": "Chittorgarh",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "town",
+    "tagline": "Fort of Rajput valour",
+    "about": "Chittorgarh's fort was the capital of Mewar for centuries and is tied to legends of Rani Padmini and Meera Bai. Spread over a long plateau, it is one of India's largest forts.",
+    "interests": ["heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Chittorgarh Junction is well connected by rail, and Udaipur airport is about 100 km away.",
+    "wiki": "Chittorgarh",
+    "tips": [
+      "Hire an auto-rickshaw or guide to cover the fort, as the sights are spread over several kilometres.",
+      "It works well as a day trip from Udaipur."
+    ],
+    "attractions": [
+      {
+        "slug": "chittor-fort",
+        "name": "Chittor Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A vast hill fort with seven gates, palaces, temples and water reservoirs, part of the Hill Forts of Rajasthan UNESCO World Heritage Site. It witnessed three famous sieges in Mewar's history.",
+        "highlights": ["Seven gateways on the climb", "Rana Kumbha Palace ruins", "Gaumukh reservoir"],
+        "duration": "3–4 hours",
+        "unesco": true,
+        "wiki": "Chittor Fort"
+      },
+      {
+        "slug": "vijay-stambha",
+        "name": "Vijay Stambha",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "A nine-storey Tower of Victory built by Rana Kumbha in the 15th century. Its surfaces are covered with sculptures of Hindu deities.",
+        "highlights": ["Carved sculptures on every level", "Views from the top when open"],
+        "duration": "30–45 minutes",
+        "unesco": true,
+        "wiki": "Vijay Stambha"
+      },
+      {
+        "slug": "kirti-stambha",
+        "name": "Kirti Stambha",
+        "type": "Monument",
+        "interests": ["heritage", "spiritual"],
+        "about": "A 12th-century Tower of Fame dedicated to the first Jain tirthankara, Adinath. It is older and smaller than the Vijay Stambha.",
+        "highlights": ["Jain carvings", "Adjoining Jain temple"],
+        "duration": "30 minutes",
+        "unesco": true,
+        "wiki": "Kirti Stambha"
+      },
+      {
+        "slug": "padmini-palace",
+        "name": "Rani Padmini's Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A small palace beside a pool, linked to the legend of Rani Padmini. Its pavilion stands in the water.",
+        "highlights": ["Water pavilion", "Legend of Rani Padmini"],
+        "duration": "30 minutes",
+        "unesco": true
+      },
+      {
+        "slug": "meera-temple",
+        "name": "Meera and Kumbha Shyam Temples",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "Twin temples within the fort associated with the poet-saint Meera Bai, a devotee of Krishna. They are built in the Indo-Aryan style.",
+        "highlights": ["Meera Bai shrine", "Carved temple exteriors"],
+        "duration": "30 minutes",
+        "unesco": true
+      }
+    ]
+  },
+  {
+    "slug": "bikaner",
+    "name": "Bikaner",
+    "state": "Rajasthan",
+    "region": "west",
+    "kind": "city",
+    "tagline": "Desert city of forts and bhujia",
+    "about": "Founded by Rao Bika in 1488, Bikaner is a desert city known for an undefeated fort, red sandstone palaces and its famous bhujia. It sees fewer tourists than Jaipur or Jaisalmer.",
+    "interests": ["heritage", "food", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Bikaner Junction has trains from Delhi and Jaipur, and Bikaner's Nal Airport has limited flights.",
+    "offbeat": true,
+    "wiki": "Bikaner",
+    "tips": [
+      "Buy bhujia and rasgullas from the old-city sweet shops.",
+      "The Camel Festival is usually held in January."
+    ],
+    "attractions": [
+      {
+        "slug": "junagarh-fort",
+        "name": "Junagarh Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "Built in the late 16th century by Raja Rai Singh, a general in Akbar's army, this fort sits on the plains rather than a hill. Its palaces have richly painted and gilded interiors.",
+        "highlights": ["Anup Mahal", "Badal Mahal with cloud paintings", "Armoury and museum"],
+        "duration": "2 hours",
+        "wiki": "Junagarh Fort"
+      },
+      {
+        "slug": "karni-mata-temple",
+        "name": "Karni Mata Temple, Deshnoke",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "A temple about 30 km from Bikaner where thousands of rats are revered as sacred. Spotting a rare white rat is considered lucky.",
+        "highlights": ["Silver doors", "Sacred rats", "Marble facade"],
+        "duration": "1 hour",
+        "goodToKnow": ["You must remove footwear, so carry socks."],
+        "wiki": "Karni Mata Temple"
+      },
+      {
+        "slug": "camel-research-centre",
+        "name": "National Research Centre on Camel",
+        "type": "Experience",
+        "interests": ["wildlife", "culture"],
+        "about": "A government research farm just outside Bikaner that breeds and studies camels. Visitors can see different camel breeds and try camel-milk products.",
+        "highlights": ["Camel breeds of India", "Camel-milk ice cream and tea"],
+        "duration": "1 hour",
+        "bestTime": "Afternoon"
+      },
+      {
+        "slug": "lalgarh-palace",
+        "name": "Lalgarh Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A red sandstone palace built in the early 20th century for Maharaja Ganga Singh in Indo-Saracenic style. Part of it is now a heritage hotel and museum.",
+        "highlights": ["Latticed sandstone facades", "Sadul Singh Museum"],
+        "duration": "1 hour",
+        "wiki": "Lalgarh Palace"
+      }
+    ]
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "city",
+    "tagline": "India's first World Heritage City",
+    "about": "Founded by Sultan Ahmed Shah in 1411 on the Sabarmati river, Ahmedabad's walled old city became India's first UNESCO World Heritage City in 2017. It mixes Indo-Islamic monuments, pol neighbourhoods, Gandhi's ashram and great street food.",
+    "interests": ["heritage", "food", "culture"],
+    "bestMonths": [11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Sardar Vallabhbhai Patel International Airport is about 9 km from the city centre, and Ahmedabad Junction (Kalupur) is a major rail hub.",
+    "wiki": "Ahmedabad",
+    "tips": [
+      "Join the morning heritage walk through the old-city pols, run by the municipal corporation.",
+      "Manek Chowk turns into a busy food market at night.",
+      "January brings the Uttarayan kite festival, the city's biggest celebration."
+    ],
+    "attractions": [
+      {
+        "slug": "sabarmati-ashram",
+        "name": "Sabarmati Ashram",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "Mahatma Gandhi's home from 1917 to 1930, from where he began the Dandi March in 1930. The simple riverside ashram has a museum on his life.",
+        "highlights": ["Hriday Kunj, Gandhi's cottage", "Museum and archives", "Riverside setting"],
+        "duration": "1–1.5 hours",
+        "wiki": "Sabarmati Ashram"
+      },
+      {
+        "slug": "adalaj-stepwell",
+        "name": "Adalaj Stepwell",
+        "type": "Stepwell",
+        "interests": ["heritage"],
+        "about": "A five-storey stepwell built in 1498, about 18 km from the city. Its carved pillars and cool galleries blend Hindu, Jain and Islamic motifs.",
+        "highlights": ["Five levels of carved galleries", "Octagonal well shaft"],
+        "duration": "1 hour",
+        "bestTime": "Morning, for soft light",
+        "wiki": "Adalaj Stepwell"
+      },
+      {
+        "slug": "sidi-saiyyed-mosque",
+        "name": "Sidi Saiyyed Mosque",
+        "type": "Mosque",
+        "interests": ["heritage"],
+        "about": "A mosque built in 1573, famous for its intricately carved stone window showing an intertwined tree. The Sidi Saiyyed jali has become a symbol of Ahmedabad.",
+        "highlights": ["Tree of Life stone lattice"],
+        "duration": "30 minutes",
+        "goodToKnow": ["Women are not allowed inside the prayer hall but can view the jali from the courtyard."],
+        "unesco": true,
+        "wiki": "Sidi Saiyyed Mosque"
+      },
+      {
+        "slug": "calico-museum",
+        "name": "Calico Museum of Textiles",
+        "type": "Museum",
+        "interests": ["culture", "heritage"],
+        "about": "One of the world's finest textile museums, with centuries of Indian fabrics, costumes and embroidery. Visits are by guided tour only.",
+        "highlights": ["Royal court textiles", "Regional embroidery"],
+        "duration": "2–3 hours",
+        "goodToKnow": ["Entry is by guided tour with limited spots, so book in advance."],
+        "wiki": "Calico Museum of Textiles"
+      },
+      {
+        "slug": "sabarmati-riverfront",
+        "name": "Sabarmati Riverfront",
+        "type": "Promenade",
+        "interests": ["nature", "water"],
+        "about": "A long landscaped promenade along both banks of the Sabarmati river. It is popular for evening walks and cycling, and the Atal Bridge footbridge crosses the river.",
+        "highlights": ["Atal Bridge", "Evening walk"],
+        "duration": "1–2 hours",
+        "bestTime": "Evening"
+      }
+    ]
+  },
+  {
+    "slug": "rann-of-kutch",
+    "name": "Rann of Kutch",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "town",
+    "tagline": "White salt desert under moonlight",
+    "about": "The Great Rann of Kutch is a vast seasonal salt marsh that dries into a gleaming white desert in winter. The surrounding Kutch region is known for its embroidery, crafts villages and the Harappan city of Dholavira.",
+    "interests": ["nature", "culture", "heritage", "adventure"],
+    "bestMonths": [11, 12, 1, 2],
+    "idealDays": 3,
+    "gettingThere": "Bhuj has an airport and a railway station, and the white desert at Dhordo is about 80 km north of Bhuj.",
+    "wiki": "Great Rann of Kutch",
+    "tips": [
+      "An entry permit is needed for the White Rann; it is issued at Bhirandiyara checkpost or online.",
+      "Visit on a full-moon night for the famous glowing salt flats.",
+      "Rann Utsav tent cities run in winter and get booked early."
+    ],
+    "attractions": [
+      {
+        "slug": "white-rann",
+        "name": "White Rann at Dhordo",
+        "type": "Experience",
+        "interests": ["nature"],
+        "about": "The most visited stretch of salt desert, where the crust stretches to the horizon. Sunsets and moonlit nights here are unforgettable.",
+        "highlights": ["Sunset over the salt", "Full-moon walk", "Watchtower viewpoint"],
+        "duration": "Half day",
+        "bestTime": "Sunset and full-moon nights"
+      },
+      {
+        "slug": "rann-utsav",
+        "name": "Rann Utsav",
+        "type": "Festival",
+        "interests": ["culture"],
+        "about": "A winter festival held near Dhordo with a tent city, folk music, crafts stalls and desert activities. It runs for several months each winter.",
+        "highlights": ["Kutchi folk performances", "Crafts bazaar", "Camel cart rides"],
+        "duration": "1–2 days",
+        "wiki": "Rann Utsav"
+      },
+      {
+        "slug": "kalo-dungar",
+        "name": "Kalo Dungar",
+        "type": "Viewpoint",
+        "interests": ["nature", "spiritual"],
+        "about": "The highest point in Kutch at about 460 m, offering a panoramic view across the Rann. A Dattatreya temple stands at the top.",
+        "highlights": ["Panorama over the Rann", "Dattatreya temple"],
+        "duration": "2 hours",
+        "wiki": "Kalo Dungar"
+      },
+      {
+        "slug": "dholavira",
+        "name": "Dholavira",
+        "type": "Archaeological Site",
+        "interests": ["heritage"],
+        "about": "One of the largest cities of the Harappan civilisation, on Khadir Bet island in the Rann. It became a UNESCO World Heritage Site in 2021 for its water management and town planning.",
+        "highlights": ["Reservoirs and water channels", "Citadel ruins", "Site museum"],
+        "duration": "2–3 hours",
+        "unesco": true,
+        "wiki": "Dholavira"
+      },
+      {
+        "slug": "bhuj-palaces",
+        "name": "Aina Mahal and Prag Mahal, Bhuj",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "Two royal palaces of the Kutch rulers side by side in Bhuj. Aina Mahal is an 18th-century palace of mirrors, while Prag Mahal is a 19th-century Italian Gothic building with a clock tower.",
+        "highlights": ["Mirrored halls of Aina Mahal", "Prag Mahal clock tower"],
+        "duration": "1.5 hours",
+        "wiki": "Aina Mahal"
+      },
+      {
+        "slug": "kutch-craft-villages",
+        "name": "Craft Villages of Kutch",
+        "type": "Experience",
+        "interests": ["culture"],
+        "about": "Villages such as Hodka, Bhujodi and Nirona are home to artisans who practise embroidery, weaving, Rogan art and bell-making. Buying directly supports the craftspeople.",
+        "highlights": ["Rogan art at Nirona", "Handloom weaving at Bhujodi", "Bhunga mud houses"],
+        "duration": "Half day"
+      }
+    ]
+  },
+  {
+    "slug": "gir",
+    "name": "Gir National Park",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "national park",
+    "tagline": "Last home of the Asiatic lion",
+    "about": "Gir in Saurashtra is the only place in the world where Asiatic lions live in the wild. Its dry teak forest also shelters leopards, deer, crocodiles and the pastoral Maldhari community.",
+    "interests": ["wildlife", "nature"],
+    "bestMonths": [12, 1, 2, 3, 4, 5],
+    "idealDays": 2,
+    "gettingThere": "Junagadh railway station is about 60 km from Sasan Gir, and Rajkot has the nearest major airport.",
+    "wiki": "Gir National Park",
+    "tips": [
+      "The park is closed to safaris during the monsoon, from mid-June to mid-October.",
+      "Safari permits are released online and sell out quickly, so book early.",
+      "Combine your trip with Junagadh or Somnath, both within driving distance."
+    ],
+    "attractions": [
+      {
+        "slug": "gir-jungle-safari",
+        "name": "Gir Jungle Trail Safari",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "Jeep safaris start from Sasan Gir and follow fixed routes through the sanctuary. Lion sightings are common, along with spotted deer, sambar and nilgai.",
+        "highlights": ["Asiatic lions", "Leopards and marsh crocodiles", "Birdlife"],
+        "duration": "3 hours",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "devalia-safari-park",
+        "name": "Devalia Safari Park",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "A fenced interpretation zone near Sasan Gir with bus safaris that almost guarantee lion sightings. It is a good backup if you miss a permit for the main forest.",
+        "highlights": ["Lions at close range", "Short bus safari"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "kamleshwar-dam",
+        "name": "Kamleshwar Dam",
+        "type": "Lake",
+        "interests": ["wildlife", "water"],
+        "about": "A reservoir inside the forest that supports a large population of marsh crocodiles. It is a lifeline for wildlife in the dry months.",
+        "highlights": ["Mugger crocodiles", "Waterbirds"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "girnar",
+        "name": "Girnar Hill, Junagadh",
+        "type": "Trek",
+        "interests": ["spiritual", "mountains", "adventure"],
+        "about": "A sacred mountain near Junagadh with Hindu and Jain temples along thousands of stone steps. A ropeway now carries visitors to the Ambaji temple.",
+        "highlights": ["Jain temple cluster", "Ambaji temple", "Girnar ropeway"],
+        "duration": "Half day",
+        "bestTime": "Start before dawn if climbing",
+        "wiki": "Girnar"
+      },
+      {
+        "slug": "uparkot-fort",
+        "name": "Uparkot Fort, Junagadh",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "An ancient fort in Junagadh with Buddhist caves, stepwells and a mosque within its walls. Its history goes back over two thousand years.",
+        "highlights": ["Adi Kadi Vav and Navghan Kuvo stepwells", "Buddhist caves"],
+        "duration": "2 hours",
+        "wiki": "Uparkot Fort"
+      }
+    ]
+  },
+  {
+    "slug": "dwarka",
+    "name": "Dwarka",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "pilgrimage",
+    "tagline": "Krishna's kingdom by the sea",
+    "about": "Dwarka on the western tip of Saurashtra is revered as Lord Krishna's ancient capital and is one of the Char Dham pilgrimage sites. The town combines major temples with a quiet coastline.",
+    "interests": ["spiritual", "beaches", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Dwarka has its own railway station, and Jamnagar airport is roughly 130 km away.",
+    "wiki": "Dwarka",
+    "tips": [
+      "Janmashtami is the biggest festival here and draws huge crowds.",
+      "Leave phones and cameras at your hotel or in lockers before entering the main temple."
+    ],
+    "attractions": [
+      {
+        "slug": "dwarkadhish-temple",
+        "name": "Dwarkadhish Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "The main temple of Dwarka, dedicated to Krishna as king. Its five-storey spire is topped by a large flag that is changed several times a day.",
+        "highlights": ["Flag-changing ritual", "Carved spire", "Gomti Ghat steps"],
+        "duration": "1–2 hours",
+        "wiki": "Dwarkadhish Temple"
+      },
+      {
+        "slug": "nageshvara-jyotirlinga",
+        "name": "Nageshwar Jyotirlinga",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A Shiva temple about 17 km from Dwarka, regarded by many as one of the twelve Jyotirlingas. A large statue of Shiva stands outside.",
+        "highlights": ["Jyotirlinga shrine", "Large seated Shiva statue"],
+        "duration": "1 hour",
+        "wiki": "Nageshvara Jyotirlinga"
+      },
+      {
+        "slug": "bet-dwarka",
+        "name": "Bet Dwarka",
+        "type": "Island",
+        "interests": ["spiritual", "water"],
+        "about": "An island off Okha believed to have been Krishna's residence. It is reached by the Sudarshan Setu bridge or by ferry.",
+        "highlights": ["Krishna temple on the island", "Sudarshan Setu bridge"],
+        "duration": "Half day",
+        "wiki": "Bet Dwarka"
+      },
+      {
+        "slug": "rukmini-temple",
+        "name": "Rukmini Devi Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A finely carved temple to Krishna's consort Rukmini, standing about 2 km outside town. Local legend explains why it is separate from the main temple.",
+        "highlights": ["Sculpted exterior panels"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "shivrajpur-beach",
+        "name": "Shivrajpur Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A clean beach about 12 km from Dwarka with Blue Flag certification. It is good for a calm evening by the sea.",
+        "highlights": ["Clear water", "Sunset"],
+        "duration": "2 hours",
+        "bestTime": "Late afternoon"
+      }
+    ]
+  },
+  {
+    "slug": "somnath",
+    "name": "Somnath",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "pilgrimage",
+    "tagline": "First of the Jyotirlingas",
+    "about": "Somnath on the Saurashtra coast is home to the first of the twelve Jyotirlinga shrines of Shiva. The temple has been destroyed and rebuilt many times; its present form was completed in 1951.",
+    "interests": ["spiritual", "heritage", "beaches"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Veraval Junction is about 7 km away and Somnath has its own station, while Keshod and Diu are the nearest airports.",
+    "wiki": "Somnath",
+    "tips": [
+      "Phones, cameras and bags must be deposited before entering the temple.",
+      "Stay for the evening light and sound show by the sea."
+    ],
+    "attractions": [
+      {
+        "slug": "somnath-temple",
+        "name": "Somnath Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "A grand seaside temple in the Chalukya style, rebuilt after Independence through the efforts of Sardar Patel. The Baan Stambh pillar notes that there is no land between this point and the South Pole.",
+        "highlights": ["Evening aarti", "Baan Stambh arrow pillar", "Light and sound show"],
+        "duration": "2 hours",
+        "bestTime": "Evening",
+        "wiki": "Somnath temple"
+      },
+      {
+        "slug": "bhalka-tirth",
+        "name": "Bhalka Tirth",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The place where Lord Krishna is believed to have been struck by a hunter's arrow before leaving his earthly form. A temple marks the spot.",
+        "highlights": ["Reclining Krishna image", "Sacred peepal tree"],
+        "duration": "30 minutes",
+        "wiki": "Bhalka Tirth"
+      },
+      {
+        "slug": "triveni-sangam-somnath",
+        "name": "Triveni Sangam",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "The meeting point of the Hiran, Kapila and Saraswati rivers before they flow into the sea. Pilgrims take a holy dip here.",
+        "highlights": ["Ghats at the confluence", "Nearby Gita Mandir"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "somnath-beach",
+        "name": "Somnath Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "The beach beside the temple, with a walkway along the sea. The waters are rough, so it is better for strolling than swimming.",
+        "highlights": ["Temple views from the shore", "Sea walkway"],
+        "duration": "1 hour",
+        "goodToKnow": ["Swimming is not advised because of strong currents."]
+      }
+    ]
+  },
+  {
+    "slug": "statue-of-unity",
+    "name": "Statue of Unity and Ekta Nagar",
+    "state": "Gujarat",
+    "region": "west",
+    "kind": "town",
+    "tagline": "World's tallest statue",
+    "about": "The 182 m statue of Sardar Vallabhbhai Patel, unveiled in 2018, faces the Sardar Sarovar Dam on the Narmada. The surrounding Ekta Nagar (Kevadia) area has parks, viewpoints and attractions for a full day out.",
+    "interests": ["heritage", "nature", "water"],
+    "bestMonths": [7, 8, 9, 10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Ekta Nagar railway station is about 5 km from the statue, and Vadodara airport is roughly 90 km away.",
+    "wiki": "Statue of Unity",
+    "tips": [
+      "The statue complex is closed on Mondays.",
+      "Book viewing gallery tickets online, as slots sell out on weekends.",
+      "The Narmada and dam look their best after the monsoon."
+    ],
+    "attractions": [
+      {
+        "slug": "statue-viewing-gallery",
+        "name": "Statue of Unity Viewing Gallery",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "Lifts take visitors to a gallery at about 153 m, inside the statue's chest. It overlooks the dam, the Narmada valley and the Satpura and Vindhya hills.",
+        "highlights": ["Viewing gallery", "Museum and exhibition on Sardar Patel", "Evening laser show"],
+        "duration": "2–3 hours",
+        "wiki": "Statue of Unity"
+      },
+      {
+        "slug": "sardar-sarovar-dam",
+        "name": "Sardar Sarovar Dam",
+        "type": "Dam",
+        "interests": ["water", "nature"],
+        "about": "One of India's largest concrete gravity dams on the Narmada. When the gates open in the monsoon, it is a dramatic sight.",
+        "highlights": ["Dam viewpoint", "Monsoon water release"],
+        "duration": "1 hour",
+        "wiki": "Sardar Sarovar Dam"
+      },
+      {
+        "slug": "valley-of-flowers-ekta",
+        "name": "Valley of Flowers (Bharat Vann)",
+        "type": "Garden",
+        "interests": ["nature"],
+        "about": "A large flower garden planted along the Narmada near the statue. It is a pleasant walk with the statue as a backdrop.",
+        "highlights": ["Flower terraces", "Statue views"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "zarwani-ecotourism",
+        "name": "Zarwani Eco-tourism",
+        "type": "Nature",
+        "interests": ["nature", "adventure"],
+        "about": "A forest area in the Shoolpaneshwar Wildlife Sanctuary near Ekta Nagar with a waterfall, trails and river activities. It is best after the monsoon.",
+        "highlights": ["Waterfall", "Forest trails"],
+        "duration": "Half day"
+      }
+    ]
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "region": "west",
+    "kind": "city",
+    "tagline": "The city that never sleeps",
+    "about": "India's financial capital and home of Bollywood, Mumbai packs colonial landmarks, sea-facing promenades and buzzing street food into a fast-paced island city. Its Victorian Gothic and Art Deco ensembles are a UNESCO World Heritage Site.",
+    "interests": ["heritage", "food", "culture", "beaches"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Chhatrapati Shivaji Maharaj International Airport is in the suburbs, and CSMT and Mumbai Central are the main long-distance railway stations.",
+    "iconic": true,
+    "wiki": "Mumbai",
+    "themes": ["gateway-of-india", "elephanta-caves", "marine-drive"],
+    "tips": [
+      "Use local trains outside rush hours for fast, cheap travel along the city.",
+      "Try vada pav, pav bhaji and Irani cafe bun maska.",
+      "Monsoon (June–September) brings heavy rain and occasional flooding."
+    ],
+    "attractions": [
+      {
+        "slug": "gateway-of-india",
+        "name": "Gateway of India",
+        "type": "Monument",
+        "interests": ["heritage"],
+        "about": "A basalt arch on the Apollo Bunder waterfront, completed in 1924 to commemorate the visit of King George V. It faces the Taj Mahal Palace hotel and is the departure point for Elephanta ferries.",
+        "highlights": ["Waterfront promenade", "Taj Mahal Palace hotel", "Harbour boat rides"],
+        "duration": "45 minutes",
+        "bestTime": "Early morning or evening",
+        "wiki": "Gateway of India"
+      },
+      {
+        "slug": "elephanta-caves",
+        "name": "Elephanta Caves",
+        "type": "Caves",
+        "interests": ["heritage", "spiritual"],
+        "about": "Rock-cut cave temples dedicated to Shiva on Elephanta Island, reached by an hour-long ferry ride from the Gateway of India. The giant three-headed Sadashiva sculpture is a masterpiece of Indian art.",
+        "highlights": ["Trimurti (Sadashiva) sculpture", "Ardhanarishvara panel", "Ferry ride across the harbour"],
+        "duration": "Half day",
+        "goodToKnow": ["The caves are closed on Mondays."],
+        "unesco": true,
+        "wiki": "Elephanta Caves"
+      },
+      {
+        "slug": "csmt",
+        "name": "Chhatrapati Shivaji Maharaj Terminus",
+        "type": "Landmark",
+        "interests": ["heritage"],
+        "about": "A working railway station completed in 1888 in Victorian Gothic style with Indian touches. It is a UNESCO World Heritage Site and one of the busiest stations in India.",
+        "highlights": ["Central dome and gargoyles", "Facade lit up at night"],
+        "duration": "30 minutes",
+        "unesco": true,
+        "wiki": "Chhatrapati Shivaji Maharaj Terminus"
+      },
+      {
+        "slug": "marine-drive",
+        "name": "Marine Drive",
+        "type": "Promenade",
+        "interests": ["water", "culture"],
+        "about": "A curving seafront boulevard from Nariman Point to Girgaum Chowpatty, lined with Art Deco buildings. At night its streetlights earn it the name Queen's Necklace.",
+        "highlights": ["Sunset over the Arabian Sea", "Queen's Necklace lights", "Girgaum Chowpatty snacks"],
+        "duration": "1–2 hours",
+        "bestTime": "Sunset",
+        "unesco": true,
+        "wiki": "Marine Drive, Mumbai"
+      },
+      {
+        "slug": "haji-ali-dargah",
+        "name": "Haji Ali Dargah",
+        "type": "Shrine",
+        "interests": ["spiritual"],
+        "about": "A mosque and tomb on an islet off Worli, reached by a narrow causeway that is submerged at high tide. It is visited by people of all faiths.",
+        "highlights": ["Causeway walk", "White Indo-Islamic architecture"],
+        "duration": "1 hour",
+        "goodToKnow": ["Check tide timings, as the causeway floods at high tide."],
+        "wiki": "Haji Ali Dargah"
+      },
+      {
+        "slug": "sanjay-gandhi-national-park",
+        "name": "Sanjay Gandhi National Park",
+        "type": "National Park",
+        "interests": ["nature", "heritage"],
+        "about": "A large forest within city limits in Borivali, home to leopards and many birds. Inside are the ancient Buddhist Kanheri Caves.",
+        "highlights": ["Kanheri Caves", "Forest trails", "Lion and tiger safari"],
+        "duration": "Half day",
+        "wiki": "Sanjay Gandhi National Park"
+      }
+    ]
+  },
+  {
+    "slug": "aurangabad",
+    "name": "Chhatrapati Sambhajinagar (Aurangabad)",
+    "state": "Maharashtra",
+    "region": "west",
+    "kind": "city",
+    "tagline": "Gateway to Ajanta and Ellora",
+    "about": "The city formerly called Aurangabad is the base for India's most celebrated rock-cut caves at Ajanta and Ellora. It also has Mughal monuments and a mighty hill fort at Daulatabad.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [7, 8, 9, 10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "The city has an airport and a railway station; Ellora is about 30 km away and Ajanta about 100 km.",
+    "iconic": true,
+    "wiki": "Chhatrapati Sambhajinagar",
+    "themes": ["ajanta-caves", "ellora-caves", "daulatabad-fort"],
+    "tips": [
+      "Ajanta Caves are closed on Mondays and Ellora Caves on Tuesdays, so plan accordingly.",
+      "Keep a separate full day for Ajanta because of the drive.",
+      "The monsoon turns the Ajanta gorge green and brings its waterfall to life."
+    ],
+    "attractions": [
+      {
+        "slug": "ajanta-caves",
+        "name": "Ajanta Caves",
+        "type": "Caves",
+        "interests": ["heritage", "spiritual"],
+        "about": "About 30 Buddhist rock-cut caves carved into a horseshoe-shaped gorge between the 2nd century BCE and around the 6th century CE. Their murals are among the finest surviving examples of ancient Indian painting.",
+        "highlights": ["Padmapani Bodhisattva mural in Cave 1", "Chaitya halls", "Viewpoint over the gorge"],
+        "duration": "4–5 hours",
+        "goodToKnow": ["Closed on Mondays.", "Flash photography is not allowed."],
+        "unesco": true,
+        "wiki": "Ajanta Caves"
+      },
+      {
+        "slug": "ellora-caves",
+        "name": "Ellora Caves",
+        "type": "Caves",
+        "interests": ["heritage", "spiritual"],
+        "about": "Thirty-four Buddhist, Hindu and Jain cave temples carved side by side between roughly the 6th and 10th centuries. The Kailasa temple (Cave 16) was carved top-down out of a single rock.",
+        "highlights": ["Kailasa temple", "Buddhist Vishvakarma cave", "Jain caves"],
+        "duration": "3–4 hours",
+        "goodToKnow": ["Closed on Tuesdays."],
+        "unesco": true,
+        "wiki": "Ellora Caves"
+      },
+      {
+        "slug": "daulatabad-fort",
+        "name": "Daulatabad Fort",
+        "type": "Fort",
+        "interests": ["heritage", "adventure"],
+        "about": "A hill fort once called Devagiri, briefly made capital by Muhammad bin Tughluq in the 14th century. Its defences include moats, spiked gates and a pitch-dark tunnel.",
+        "highlights": ["Chand Minar", "Dark passage", "Summit views"],
+        "duration": "2–3 hours",
+        "bestTime": "Morning",
+        "wiki": "Daulatabad Fort"
+      },
+      {
+        "slug": "bibi-ka-maqbara",
+        "name": "Bibi Ka Maqbara",
+        "type": "Tomb",
+        "interests": ["heritage"],
+        "about": "A 17th-century mausoleum built by Aurangzeb's son Azam Shah for his mother. Its resemblance to the Taj Mahal earned it the nickname 'Taj of the Deccan'.",
+        "highlights": ["Charbagh garden", "Marble dome"],
+        "duration": "1 hour",
+        "wiki": "Bibi Ka Maqbara"
+      },
+      {
+        "slug": "grishneshwar-temple",
+        "name": "Grishneshwar Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "One of the twelve Jyotirlinga shrines of Shiva, close to the Ellora Caves. The red stone temple was rebuilt in the 18th century by Ahilyabai Holkar.",
+        "highlights": ["Carved red basalt walls", "Easy to pair with Ellora"],
+        "duration": "1 hour",
+        "goodToKnow": ["Men are traditionally asked to remove shirts to enter the inner sanctum."],
+        "wiki": "Grishneshwar Temple"
+      }
+    ]
+  },
+  {
+    "slug": "lonavala",
+    "name": "Lonavala",
+    "state": "Maharashtra",
+    "region": "west",
+    "kind": "hill station",
+    "tagline": "Monsoon getaway in the Sahyadris",
+    "about": "A hill station in the Sahyadri range between Mumbai and Pune, known for misty valleys, waterfalls and chikki. Ancient Buddhist caves and hill forts are close by.",
+    "interests": ["mountains", "nature", "heritage", "adventure"],
+    "bestMonths": [6, 7, 8, 9, 10, 11, 12, 1, 2],
+    "idealDays": 2,
+    "gettingThere": "Lonavala railway station is on the Mumbai–Pune line, and Pune airport is about 65 km away.",
+    "wiki": "Lonavala",
+    "tips": [
+      "Weekends in monsoon are very crowded, so travel midweek if possible.",
+      "Paths to forts get slippery in rain; wear shoes with good grip.",
+      "Pick up chikki and fudge from the local shops."
+    ],
+    "attractions": [
+      {
+        "slug": "karla-caves",
+        "name": "Karla Caves",
+        "type": "Caves",
+        "interests": ["heritage", "spiritual"],
+        "about": "Buddhist rock-cut caves from around the 2nd century BCE, with one of the largest and best-preserved chaitya halls in India. The Ekvira Devi temple stands at the entrance.",
+        "highlights": ["Great chaitya hall", "Carved pillars and elephants", "Ekvira temple"],
+        "duration": "1.5–2 hours",
+        "wiki": "Karla Caves"
+      },
+      {
+        "slug": "bhaja-caves",
+        "name": "Bhaja Caves",
+        "type": "Caves",
+        "interests": ["heritage"],
+        "about": "A group of early Buddhist caves near Malavli, among the oldest in Maharashtra. A cluster of stupas and fine reliefs are the highlights.",
+        "highlights": ["Stupa group", "Early reliefs", "Seasonal waterfall nearby"],
+        "duration": "1.5 hours",
+        "wiki": "Bhaja Caves"
+      },
+      {
+        "slug": "lohagad",
+        "name": "Lohagad Fort",
+        "type": "Trek",
+        "interests": ["adventure", "heritage", "mountains"],
+        "about": "A hill fort associated with Chhatrapati Shivaji Maharaj, reached by an easy stepped climb. The narrow Vinchu Kata ridge offers striking views, especially in the monsoon.",
+        "highlights": ["Vinchu Kata ridge", "Monsoon clouds", "Fort gates"],
+        "duration": "3–4 hours",
+        "wiki": "Lohagad"
+      },
+      {
+        "slug": "tigers-leap",
+        "name": "Tiger's Leap",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "A cliff-edge viewpoint with a sheer drop into the valley, named for the rock's shape. Waterfalls appear nearby during the monsoon.",
+        "highlights": ["Valley views", "Monsoon mist"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "rajmachi",
+        "name": "Rajmachi",
+        "type": "Trek",
+        "interests": ["adventure", "nature"],
+        "about": "A twin-fort plateau reached by a long trek or rough road from Lonavala. It is especially popular in the monsoon and during firefly season just before it.",
+        "highlights": ["Shrivardhan and Manaranjan forts", "Fireflies in May–June"],
+        "duration": "Full day or overnight",
+        "wiki": "Rajmachi"
+      }
+    ]
+  },
+  {
+    "slug": "mahabaleshwar",
+    "name": "Mahabaleshwar",
+    "state": "Maharashtra",
+    "region": "west",
+    "kind": "hill station",
+    "tagline": "Strawberries and Sahyadri sunsets",
+    "about": "Maharashtra's best-known hill station, once the summer capital of the Bombay Presidency. It is known for viewpoints, strawberry farms and as the source of the Krishna river.",
+    "interests": ["mountains", "nature", "heritage", "food"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5],
+    "idealDays": 2,
+    "gettingThere": "Pune airport is about 120 km away, and the nearest major railway station is Satara, roughly 55 km away.",
+    "wiki": "Mahabaleshwar",
+    "tips": [
+      "Strawberry season runs roughly from December to March.",
+      "Combine your trip with Panchgani, about 18 km away.",
+      "Heavy monsoon rain makes some viewpoints hard to visit in July and August."
+    ],
+    "attractions": [
+      {
+        "slug": "pratapgad",
+        "name": "Pratapgad Fort",
+        "type": "Fort",
+        "interests": ["heritage", "mountains"],
+        "about": "A hill fort built by Chhatrapati Shivaji Maharaj in 1656, about 24 km from Mahabaleshwar. It is famous as the site of his encounter with Afzal Khan in 1659.",
+        "highlights": ["Bhavani temple", "Statue of Shivaji Maharaj", "Ramparts over the Konkan"],
+        "duration": "2–3 hours",
+        "wiki": "Pratapgad"
+      },
+      {
+        "slug": "venna-lake",
+        "name": "Venna Lake",
+        "type": "Lake",
+        "interests": ["water", "food"],
+        "about": "A lake surrounded by trees in the town, with boating and horse rides. Food stalls along the shore serve corn and strawberry treats.",
+        "highlights": ["Boating", "Strawberries and cream"],
+        "duration": "1–2 hours",
+        "wiki": "Venna Lake"
+      },
+      {
+        "slug": "arthurs-seat",
+        "name": "Arthur's Seat",
+        "type": "Viewpoint",
+        "interests": ["nature", "mountains"],
+        "about": "Called the 'Queen of Points', this viewpoint looks over deep valleys and the Savitri river gorge. It shows the contrast between the dry Deccan and green Konkan sides.",
+        "highlights": ["Valley views", "Window Point nearby"],
+        "duration": "1 hour",
+        "bestTime": "Morning, before clouds roll in"
+      },
+      {
+        "slug": "old-mahabaleshwar-temple",
+        "name": "Panchganga and Mahabaleshwar Temples",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "Old Mahabaleshwar holds ancient temples, including the Panchganga temple, where five rivers including the Krishna are believed to originate. The Mahabaleshwar Shiva temple is nearby.",
+        "highlights": ["Source of the Krishna river", "Stone temple architecture"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "kaas-plateau",
+        "name": "Kaas Plateau",
+        "type": "Nature",
+        "interests": ["nature"],
+        "about": "A volcanic plateau near Satara that bursts into colourful wildflowers after the monsoon. It is part of the Western Ghats UNESCO World Heritage Site.",
+        "highlights": ["Seasonal wildflower carpets", "Kaas Lake"],
+        "duration": "2–3 hours",
+        "bestTime": "Late August to early October",
+        "goodToKnow": ["Visitor numbers are capped in bloom season, so book entry online."],
+        "unesco": true,
+        "wiki": "Kaas Plateau"
+      }
+    ]
+  },
+  {
+    "slug": "nashik",
+    "name": "Nashik",
+    "state": "Maharashtra",
+    "region": "west",
+    "kind": "city",
+    "tagline": "Temples, Kumbh and vineyards",
+    "about": "A holy city on the Godavari linked with the Ramayana and one of the four sites of the Kumbh Mela. Today it is also India's best-known wine region.",
+    "interests": ["spiritual", "food", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Nashik Road railway station is well connected to Mumbai, which is about 170 km away; Nashik's Ozar airport has limited flights.",
+    "wiki": "Nashik",
+    "tips": [
+      "Grape harvest season (January–March) is the best time for vineyard visits.",
+      "Trimbakeshwar can get very crowded on Mondays and during Shravan."
+    ],
+    "attractions": [
+      {
+        "slug": "trimbakeshwar",
+        "name": "Trimbakeshwar Temple",
+        "type": "Temple",
+        "interests": ["spiritual", "heritage"],
+        "about": "One of the twelve Jyotirlinga shrines of Shiva, about 28 km from Nashik near the source of the Godavari. The black stone temple was rebuilt in the 18th century by the Peshwas.",
+        "highlights": ["Three-faced linga", "Brahmagiri hills"],
+        "duration": "2–3 hours",
+        "wiki": "Trimbakeshwar Shiva Temple"
+      },
+      {
+        "slug": "ramkund-panchavati",
+        "name": "Ramkund and Panchavati",
+        "type": "Ghat",
+        "interests": ["spiritual"],
+        "about": "Sacred ghats and temples on the Godavari where, according to the Ramayana, Rama, Sita and Lakshmana lived during their exile. Kalaram Temple and Sita Gufa are nearby.",
+        "highlights": ["Ramkund ghat", "Kalaram Temple", "Sita Gufa"],
+        "duration": "2 hours",
+        "bestTime": "Evening aarti"
+      },
+      {
+        "slug": "pandavleni-caves",
+        "name": "Pandavleni Caves",
+        "type": "Caves",
+        "interests": ["heritage"],
+        "about": "A group of about 24 Buddhist caves carved between the 1st century BCE and the 3rd century CE on Trirashmi hill. The climb rewards you with views over the city.",
+        "highlights": ["Chaitya hall", "Inscriptions", "City views"],
+        "duration": "1.5–2 hours",
+        "wiki": "Pandavleni Caves"
+      },
+      {
+        "slug": "sula-vineyards",
+        "name": "Sula Vineyards",
+        "type": "Experience",
+        "interests": ["food"],
+        "about": "One of India's pioneering wineries, just outside Nashik, offering tours and tastings. Its winter music festival is well known.",
+        "highlights": ["Winery tour", "Wine tasting", "Vineyard views at sunset"],
+        "duration": "2 hours",
+        "wiki": "Sula Vineyards"
+      }
+    ]
+  },
+  {
+    "slug": "north-goa",
+    "name": "North Goa",
+    "state": "Goa",
+    "region": "west",
+    "kind": "beach town",
+    "tagline": "Beaches, forts and nightlife",
+    "about": "North Goa has the state's liveliest beaches, from busy Calangute and Baga to quieter Morjim and Ashwem. Portuguese forts, the Latin quarter of Panaji and weekly markets add colour.",
+    "interests": ["beaches", "food", "culture", "heritage"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 4,
+    "gettingThere": "Manohar International Airport at Mopa serves North Goa, and Thivim is the nearest major railway station.",
+    "iconic": true,
+    "wiki": "North Goa district",
+    "themes": ["calangute-baga", "fort-aguada", "fontainhas"],
+    "tips": [
+      "Renting a scooter is the easiest way to get around, but carry your licence and wear a helmet.",
+      "Christmas and New Year are the busiest and most expensive weeks.",
+      "Swim only in flagged zones; lifeguards mark safe areas."
+    ],
+    "attractions": [
+      {
+        "slug": "calangute-baga",
+        "name": "Calangute and Baga Beaches",
+        "type": "Beach",
+        "interests": ["beaches", "food"],
+        "about": "Goa's busiest beach stretch, lined with shacks, water sports and clubs. Baga's Tito's Lane is the hub of nightlife.",
+        "highlights": ["Water sports", "Beach shacks", "Tito's Lane nightlife"],
+        "duration": "Half day",
+        "wiki": "Calangute"
+      },
+      {
+        "slug": "fort-aguada",
+        "name": "Fort Aguada",
+        "type": "Fort",
+        "interests": ["heritage", "beaches"],
+        "about": "A 17th-century Portuguese fort at the mouth of the Mandovi, built to guard against the Dutch and Marathas. Its lighthouse is one of the oldest in Asia.",
+        "highlights": ["Old lighthouse", "Sea views", "Freshwater spring cistern"],
+        "duration": "1–1.5 hours",
+        "bestTime": "Late afternoon",
+        "wiki": "Fort Aguada"
+      },
+      {
+        "slug": "chapora-fort",
+        "name": "Chapora Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A ruined hilltop fort above Vagator beach, made famous by the film Dil Chahta Hai. It offers wide views of the Chapora river and coastline.",
+        "highlights": ["Sunset over Vagator", "Chapora river views"],
+        "duration": "1 hour",
+        "bestTime": "Sunset",
+        "wiki": "Chapora Fort"
+      },
+      {
+        "slug": "fontainhas",
+        "name": "Fontainhas, Panaji",
+        "type": "Neighbourhood",
+        "interests": ["heritage", "culture", "food"],
+        "about": "Panaji's Latin quarter, with narrow lanes of colourful Portuguese-era houses, tiled azulejos and old bakeries. It is lovely for a slow walk.",
+        "highlights": ["Painted houses", "Our Lady of the Immaculate Conception Church nearby", "Goan cafes"],
+        "duration": "2 hours",
+        "bestTime": "Morning",
+        "wiki": "Fontainhas"
+      },
+      {
+        "slug": "anjuna-flea-market",
+        "name": "Anjuna Flea Market",
+        "type": "Market",
+        "interests": ["culture", "food"],
+        "about": "A weekly Wednesday market by Anjuna beach that began in the hippie era. Stalls sell clothes, jewellery, spices and souvenirs.",
+        "highlights": ["Clothes and handicrafts", "Live music", "Beachside setting"],
+        "duration": "2 hours",
+        "goodToKnow": ["Held on Wednesdays in the tourist season."]
+      }
+    ]
+  },
+  {
+    "slug": "south-goa",
+    "name": "South Goa",
+    "state": "Goa",
+    "region": "west",
+    "kind": "beach town",
+    "tagline": "Quiet coves and palm-lined sands",
+    "about": "South Goa is calmer than the north, with long white-sand beaches, crescent coves and leafy villages. It suits families and travellers looking to unwind.",
+    "interests": ["beaches", "nature", "water"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Dabolim Airport and Madgaon (Margao) railway station are the main gateways to South Goa.",
+    "wiki": "South Goa district",
+    "tips": [
+      "Many shacks close during the monsoon from June to September.",
+      "Book Dudhsagar jeep trips from Collem, the base village."
+    ],
+    "attractions": [
+      {
+        "slug": "palolem-beach",
+        "name": "Palolem Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A crescent-shaped beach with calm water and huts along the palms. Kayaking and dolphin-spotting boat trips start here.",
+        "highlights": ["Kayaking", "Dolphin-spotting trips", "Silent noise parties"],
+        "duration": "Half day",
+        "wiki": "Palolem Beach"
+      },
+      {
+        "slug": "colva-beach",
+        "name": "Colva and Benaulim",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "A long, wide sweep of sand near Margao, popular with Goan families. Benaulim to the south is quieter.",
+        "highlights": ["Long beach walks", "Sunset", "Water sports"],
+        "duration": "Half day",
+        "wiki": "Colva"
+      },
+      {
+        "slug": "cabo-de-rama",
+        "name": "Cabo de Rama Fort",
+        "type": "Fort",
+        "interests": ["heritage", "nature"],
+        "about": "A clifftop fort linked in legend to Lord Rama and later held by the Portuguese. A small church still stands inside, and the cliffs offer sweeping sea views.",
+        "highlights": ["Clifftop views", "Church of Santo Antonio"],
+        "duration": "1–1.5 hours",
+        "wiki": "Cabo de Rama"
+      },
+      {
+        "slug": "dudhsagar-falls",
+        "name": "Dudhsagar Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "adventure"],
+        "about": "A four-tiered waterfall on the Mandovi river on the Goa–Karnataka border, about 310 m tall. A railway line passes in front of it, making a famous view.",
+        "highlights": ["Milky cascade", "Jeep ride through Bhagwan Mahavir Sanctuary"],
+        "duration": "Half day",
+        "goodToKnow": ["Jeep safaris to the falls usually stop during the peak monsoon."],
+        "wiki": "Dudhsagar Falls"
+      },
+      {
+        "slug": "butterfly-beach",
+        "name": "Butterfly Beach",
+        "type": "Beach",
+        "interests": ["beaches", "nature"],
+        "about": "A small secluded cove near Palolem, usually reached by boat. It is known for dolphin sightings on the way.",
+        "highlights": ["Boat ride", "Secluded cove"],
+        "duration": "2–3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "old-goa",
+    "name": "Old Goa",
+    "state": "Goa",
+    "region": "west",
+    "kind": "town",
+    "tagline": "Baroque churches of Portuguese Goa",
+    "about": "Old Goa was the capital of Portuguese India from the 16th century, once compared to Lisbon in grandeur. Its surviving churches and convents form a UNESCO World Heritage Site.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [11, 12, 1, 2, 3],
+    "idealDays": 1,
+    "gettingThere": "Old Goa is about 10 km from Panaji, and Karmali railway station is close by.",
+    "wiki": "Old Goa",
+    "tips": [
+      "Dress modestly when entering churches.",
+      "The Feast of St. Francis Xavier on 3 December draws huge crowds."
+    ],
+    "attractions": [
+      {
+        "slug": "basilica-of-bom-jesus",
+        "name": "Basilica of Bom Jesus",
+        "type": "Church",
+        "interests": ["heritage", "spiritual"],
+        "about": "A Baroque basilica completed in 1605 that holds the mortal remains of St. Francis Xavier. It is one of the most important churches in India.",
+        "highlights": ["Tomb of St. Francis Xavier", "Gilded altars", "Laterite facade"],
+        "duration": "45 minutes",
+        "unesco": true,
+        "wiki": "Basilica of Bom Jesus"
+      },
+      {
+        "slug": "se-cathedral",
+        "name": "Se Cathedral",
+        "type": "Church",
+        "interests": ["heritage", "spiritual"],
+        "about": "One of the largest churches in Asia, dedicated to St. Catherine and completed in the early 17th century. Its tower houses the Golden Bell.",
+        "highlights": ["Golden Bell", "Gilded main altar"],
+        "duration": "45 minutes",
+        "unesco": true,
+        "wiki": "Se Cathedral"
+      },
+      {
+        "slug": "church-of-st-francis-of-assisi",
+        "name": "Church of St. Francis of Assisi",
+        "type": "Church",
+        "interests": ["heritage"],
+        "about": "A church beside the Se Cathedral with richly painted wooden panels and a carved altar. The attached convent houses the Archaeological Museum.",
+        "highlights": ["Painted panels", "Archaeological Museum next door"],
+        "duration": "1 hour",
+        "unesco": true
+      },
+      {
+        "slug": "church-of-st-augustine-ruins",
+        "name": "Ruins of St. Augustine Church",
+        "type": "Ruins",
+        "interests": ["heritage"],
+        "about": "The towering remains of a 17th-century church on Holy Hill, once one of the largest in Goa. Only part of its bell tower still stands.",
+        "highlights": ["Bell tower ruin", "Holy Hill views"],
+        "duration": "30 minutes",
+        "unesco": true
+      }
+    ]
+  },
+  {
+    "slug": "diu",
+    "name": "Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "west",
+    "kind": "island",
+    "tagline": "Portuguese island on the Gujarat coast",
+    "about": "A small island off Saurashtra that was a Portuguese colony until 1961. It combines a seaside fort, whitewashed churches, quiet beaches and an easy-going pace.",
+    "interests": ["beaches", "heritage", "water"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Diu Airport has limited flights, and Veraval railway station is about 90 km away by road.",
+    "offbeat": true,
+    "wiki": "Diu, India",
+    "tips": [
+      "Hire a scooter or bicycle; the island is small and easy to explore.",
+      "Combine with Somnath and Gir for a Saurashtra circuit."
+    ],
+    "attractions": [
+      {
+        "slug": "diu-fort",
+        "name": "Diu Fort",
+        "type": "Fort",
+        "interests": ["heritage", "water"],
+        "about": "A massive Portuguese sea fort built in the 16th century at the island's eastern tip. Cannons, ramparts and a lighthouse look out over the sea.",
+        "highlights": ["Cannons on the ramparts", "Lighthouse", "Panikotha sea fort offshore"],
+        "duration": "1.5 hours",
+        "wiki": "Diu Fort"
+      },
+      {
+        "slug": "naida-caves",
+        "name": "Naida Caves",
+        "type": "Caves",
+        "interests": ["nature", "adventure"],
+        "about": "A maze of caves and tunnels just outside the town walls, believed to have been formed when the Portuguese quarried stone. Light filters through openings in the rock.",
+        "highlights": ["Shafts of sunlight", "Photogenic passages"],
+        "duration": "1 hour",
+        "bestTime": "Late morning, for light beams",
+        "wiki": "Naida Caves"
+      },
+      {
+        "slug": "nagoa-beach",
+        "name": "Nagoa Beach",
+        "type": "Beach",
+        "interests": ["beaches", "water"],
+        "about": "A horseshoe-shaped beach lined with hoka palms, the most popular on the island. Calm water makes it good for water sports.",
+        "highlights": ["Hoka palms", "Parasailing and banana rides"],
+        "duration": "Half day",
+        "wiki": "Nagoa Beach"
+      },
+      {
+        "slug": "st-pauls-church-diu",
+        "name": "St. Paul's Church",
+        "type": "Church",
+        "interests": ["heritage", "spiritual"],
+        "about": "A Baroque church completed in the early 17th century with an elaborate white facade. It is one of the finest Portuguese churches in India.",
+        "highlights": ["Carved white facade", "Wooden altar"],
+        "duration": "30 minutes",
+        "wiki": "St. Paul's Church, Diu"
+      }
+    ]
+  },
+  {
+    "slug": "daman",
+    "name": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "west",
+    "kind": "beach town",
+    "tagline": "Portuguese forts by the sea",
+    "about": "A small coastal town split by the Daman Ganga river into Moti Daman and Nani Daman. Portuguese-era forts and churches sit beside casual beaches, making it a quick getaway from Mumbai and Surat.",
+    "interests": ["beaches", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Vapi railway station is about 12 km away on the Mumbai–Ahmedabad line.",
+    "offbeat": true,
+    "wiki": "Daman, India",
+    "tips": [
+      "Beaches here are better for walks and sunsets than swimming.",
+      "Silvassa in Dadra and Nagar Haveli is an easy side trip."
+    ],
+    "attractions": [
+      {
+        "slug": "moti-daman-fort",
+        "name": "Moti Daman Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A large Portuguese fort enclosing a quiet old town with government buildings, churches and a lighthouse. It is pleasant to walk along its walls.",
+        "highlights": ["Fort walls", "Lighthouse", "Old Portuguese lanes"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "bom-jesus-church-daman",
+        "name": "Bom Jesus Church",
+        "type": "Church",
+        "interests": ["heritage", "spiritual"],
+        "about": "A 17th-century church inside Moti Daman Fort, known for its carved doorway and ornate altar.",
+        "highlights": ["Carved portal", "Painted interiors"],
+        "duration": "30 minutes",
+        "wiki": "Bom Jesus Church, Daman"
+      },
+      {
+        "slug": "devka-beach",
+        "name": "Devka Beach",
+        "type": "Beach",
+        "interests": ["beaches"],
+        "about": "Daman's most popular beach, with a seafront promenade and an amusement park. It is busy in the evenings.",
+        "highlights": ["Seafront promenade", "Sunset"],
+        "duration": "2 hours",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "jampore-beach",
+        "name": "Jampore Beach",
+        "type": "Beach",
+        "interests": ["beaches", "nature"],
+        "about": "A quieter beach south of Moti Daman lined with casuarina trees. It is good for a peaceful walk.",
+        "highlights": ["Casuarina groves", "Quiet shoreline"],
+        "duration": "2 hours"
+      },
+      {
+        "slug": "nani-daman-fort",
+        "name": "Nani Daman Fort (St. Jerome Fort)",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A smaller Portuguese fort on the north bank of the river, with a church inside and a large gateway with statues.",
+        "highlights": ["Gateway statues", "River views"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "khajuraho",
+    "name": "Khajuraho",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "town",
+    "tagline": "Temples of sculpted stone",
+    "about": "Built by the Chandela dynasty mainly between 950 and 1050 CE, Khajuraho's Hindu and Jain temples are famed for their sculptures of gods, daily life and love. About 20 of the original temples survive in a UNESCO World Heritage Site.",
+    "interests": ["heritage", "spiritual", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Khajuraho Airport is about 5 km from the temples, and Khajuraho railway station has trains from Delhi and Jhansi.",
+    "iconic": true,
+    "wiki": "Khajuraho Group of Monuments",
+    "themes": ["western-group", "kandariya-mahadeva", "eastern-group"],
+    "tips": [
+      "Hire an ASI-approved guide to understand the sculpture panels.",
+      "The Khajuraho Dance Festival is held every February.",
+      "Panna National Park is about 30 km away for a tiger safari."
+    ],
+    "attractions": [
+      {
+        "slug": "western-group",
+        "name": "Western Group of Temples",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "The largest and best-preserved group of temples, set in a landscaped enclosure. It includes the Kandariya Mahadeva, Lakshmana and Vishvanatha temples.",
+        "highlights": ["Lakshmana temple panels", "Varaha shrine", "Evening light and sound show"],
+        "duration": "3 hours",
+        "bestTime": "Early morning or late afternoon",
+        "unesco": true,
+        "wiki": "Khajuraho Group of Monuments"
+      },
+      {
+        "slug": "kandariya-mahadeva",
+        "name": "Kandariya Mahadeva Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "The largest and most ornate temple at Khajuraho, dedicated to Shiva. Its rising spires imitate a mountain peak and its walls carry hundreds of sculptures.",
+        "highlights": ["Soaring shikhara", "Sculpted walls", "Inner sanctum"],
+        "duration": "1 hour",
+        "unesco": true,
+        "wiki": "Kandariya Mahadeva Temple"
+      },
+      {
+        "slug": "eastern-group",
+        "name": "Eastern Group (Jain Temples)",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A cluster of Jain and Hindu temples east of the village. The Parsvanatha temple is noted for its delicate sculptures.",
+        "highlights": ["Parsvanatha temple", "Adinatha temple", "Fewer crowds"],
+        "duration": "1.5 hours",
+        "unesco": true
+      },
+      {
+        "slug": "panna-national-park",
+        "name": "Panna National Park",
+        "type": "National Park",
+        "interests": ["wildlife", "nature"],
+        "about": "A tiger reserve along the Ken river where tigers were successfully reintroduced after being locally wiped out. Safaris and river boat rides are offered.",
+        "highlights": ["Tiger safari", "Ken river gorge", "Vultures and gharials"],
+        "duration": "Half day",
+        "wiki": "Panna National Park"
+      },
+      {
+        "slug": "raneh-falls",
+        "name": "Raneh Falls",
+        "type": "Waterfall",
+        "interests": ["nature"],
+        "about": "A canyon on the Ken river about 20 km from Khajuraho, carved into colourful granite. The falls are fullest after the monsoon.",
+        "highlights": ["Crystalline granite canyon", "Seasonal cascades"],
+        "duration": "1.5 hours",
+        "wiki": "Raneh Falls"
+      }
+    ]
+  },
+  {
+    "slug": "orchha",
+    "name": "Orchha",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "town",
+    "tagline": "Bundela palaces on the Betwa",
+    "about": "A small riverside town that was the capital of the Bundela Rajputs from the 16th century. Palaces, temples and royal cenotaphs stand frozen in time beside the Betwa river.",
+    "interests": ["heritage", "spiritual", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Jhansi Junction is about 16 km away, and Gwalior airport is roughly 120 km away.",
+    "offbeat": true,
+    "wiki": "Orchha",
+    "tips": [
+      "Watch sunset over the chhatris from the riverbank.",
+      "Ram Raja Temple has fixed darshan times, so check locally before you go."
+    ],
+    "attractions": [
+      {
+        "slug": "jahangir-mahal",
+        "name": "Jahangir Mahal",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A palace built by Raja Bir Singh Deo in the early 17th century for a visit by the Mughal emperor Jahangir. Its domes and balconies blend Rajput and Mughal design.",
+        "highlights": ["Domed pavilions", "Views over Orchha from the top floors"],
+        "duration": "1.5 hours",
+        "wiki": "Jahangir Mahal"
+      },
+      {
+        "slug": "ram-raja-temple",
+        "name": "Ram Raja Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "The only temple where Lord Rama is worshipped as a king, with a guard of honour by the police each day. It was originally a palace.",
+        "highlights": ["Daily guard of honour", "Evening aarti"],
+        "duration": "1 hour",
+        "wiki": "Ram Raja Temple"
+      },
+      {
+        "slug": "chaturbhuj-temple",
+        "name": "Chaturbhuj Temple",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "A towering temple on a high platform, built in the 16th century and dedicated to Vishnu. You can climb to the roof for wide views.",
+        "highlights": ["Tall spires", "Rooftop views"],
+        "duration": "45 minutes",
+        "wiki": "Chaturbhuj Temple, Orchha"
+      },
+      {
+        "slug": "orchha-chhatris",
+        "name": "Royal Chhatris",
+        "type": "Memorial",
+        "interests": ["heritage", "nature"],
+        "about": "Fourteen cenotaphs of the Bundela rulers lining the Kanchan Ghat on the Betwa. They are most striking at sunset.",
+        "highlights": ["Sunset reflections", "Vultures nesting on the domes"],
+        "duration": "1 hour",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "orchha-wildlife-sanctuary",
+        "name": "Orchha Wildlife Sanctuary",
+        "type": "Nature",
+        "interests": ["nature", "wildlife", "adventure"],
+        "about": "A sanctuary on an island between the Betwa and Jamni rivers, good for walks and birdwatching. Rafting on the Betwa is sometimes possible here.",
+        "highlights": ["Birdwatching", "River landscapes"],
+        "duration": "2–3 hours"
+      }
+    ]
+  },
+  {
+    "slug": "bhopal-sanchi",
+    "name": "Bhopal and Sanchi",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "city",
+    "tagline": "City of lakes and ancient stupas",
+    "about": "Bhopal, the capital of Madhya Pradesh, is known for its lakes, mosques and museums. It is the base for two UNESCO sites: the Buddhist stupas of Sanchi and the prehistoric Bhimbetka rock shelters.",
+    "interests": ["heritage", "spiritual", "water", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 3,
+    "gettingThere": "Raja Bhoj Airport serves Bhopal, and Sanchi is about 46 km away by road or a short train ride.",
+    "wiki": "Bhopal",
+    "tips": [
+      "Give Sanchi a half day and Bhimbetka a half day; both are easy day trips.",
+      "Try Bhopali poha and kebabs in the old city near Chowk Bazaar."
+    ],
+    "attractions": [
+      {
+        "slug": "sanchi-stupa",
+        "name": "Sanchi Stupa",
+        "type": "Monument",
+        "interests": ["heritage", "spiritual"],
+        "about": "The Great Stupa was first built by Emperor Ashoka in the 3rd century BCE and later enlarged. Its four carved gateways tell stories from the Buddha's life and Jataka tales.",
+        "highlights": ["Carved toranas", "Great Stupa", "Archaeological museum"],
+        "duration": "2–3 hours",
+        "unesco": true,
+        "wiki": "Sanchi"
+      },
+      {
+        "slug": "bhimbetka",
+        "name": "Bhimbetka Rock Shelters",
+        "type": "Archaeological Site",
+        "interests": ["heritage", "nature"],
+        "about": "Rock shelters about 45 km from Bhopal with paintings, some of which are thought to be tens of thousands of years old. They show hunting scenes, animals and dances.",
+        "highlights": ["Prehistoric rock paintings", "Forest setting"],
+        "duration": "2 hours",
+        "unesco": true,
+        "wiki": "Bhimbetka rock shelters"
+      },
+      {
+        "slug": "upper-lake",
+        "name": "Upper Lake (Bada Talab)",
+        "type": "Lake",
+        "interests": ["water", "nature"],
+        "about": "A huge lake believed to have been created by Raja Bhoj in the 11th century, still a source of the city's water. Boat Club and the lakeside drive are popular in the evenings.",
+        "highlights": ["Boating", "Sunset from VIP Road"],
+        "duration": "1–2 hours",
+        "bestTime": "Evening",
+        "wiki": "Upper Lake (Bhopal)"
+      },
+      {
+        "slug": "taj-ul-masajid",
+        "name": "Taj-ul-Masajid",
+        "type": "Mosque",
+        "interests": ["heritage", "spiritual"],
+        "about": "One of the largest mosques in India, begun by Shah Jahan Begum in the 19th century. Its pink facade and white domes overlook a lake.",
+        "highlights": ["Huge courtyard", "Pink and white domes"],
+        "duration": "45 minutes",
+        "wiki": "Taj-ul-Masajid"
+      },
+      {
+        "slug": "tribal-museum-bhopal",
+        "name": "Madhya Pradesh Tribal Museum",
+        "type": "Museum",
+        "interests": ["culture"],
+        "about": "A museum showcasing the homes, art and beliefs of the state's tribal communities through large walk-through installations made by tribal artists.",
+        "highlights": ["Life-size village installations", "Gond and Bhil art"],
+        "duration": "2 hours"
+      }
+    ]
+  },
+  {
+    "slug": "mandu",
+    "name": "Mandu",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "town",
+    "tagline": "Afghan palaces on a plateau",
+    "about": "A ruined fortress city on a plateau of the Vindhyas, once capital of the Malwa sultans. It is tied to the romance of Baz Bahadur and Rani Roopmati and has some of India's finest Afghan architecture.",
+    "interests": ["heritage", "nature"],
+    "bestMonths": [7, 8, 9, 10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Indore's Devi Ahilya Bai Holkar Airport is about 95 km away by road.",
+    "offbeat": true,
+    "wiki": "Mandu, Madhya Pradesh",
+    "tips": [
+      "The monsoon turns Mandu green and fills its tanks, making it especially beautiful.",
+      "Try the baobab fruit sold by local vendors; the trees here are rare in India."
+    ],
+    "attractions": [
+      {
+        "slug": "jahaz-mahal",
+        "name": "Jahaz Mahal",
+        "type": "Palace",
+        "interests": ["heritage", "water"],
+        "about": "The 'Ship Palace' stands between two lakes, so it appears to float. It was built by Sultan Ghiyas-ud-din Khilji in the 15th century.",
+        "highlights": ["Reflections in Munj Talao", "Arched pavilions"],
+        "duration": "1 hour",
+        "wiki": "Jahaz Mahal"
+      },
+      {
+        "slug": "hindola-mahal",
+        "name": "Hindola Mahal",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "The 'Swinging Palace' is an audience hall whose steeply sloping walls make it seem to sway. It stands in the royal enclave next to Jahaz Mahal.",
+        "highlights": ["Sloping buttress walls"],
+        "duration": "30 minutes",
+        "wiki": "Hindola Mahal"
+      },
+      {
+        "slug": "roopmati-pavilion",
+        "name": "Rani Roopmati's Pavilion",
+        "type": "Viewpoint",
+        "interests": ["heritage", "nature"],
+        "about": "Pavilions on the edge of the plateau from which, it is said, Roopmati gazed at the Narmada river far below. The view over the Nimar plains is superb.",
+        "highlights": ["Sunset over the plains", "Baz Bahadur's Palace nearby"],
+        "duration": "1 hour",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "hoshang-shah-tomb",
+        "name": "Hoshang Shah's Tomb",
+        "type": "Tomb",
+        "interests": ["heritage"],
+        "about": "India's first major marble tomb, built in the 15th century for the Malwa sultan Hoshang Shah. It is said to have inspired the builders of the Taj Mahal.",
+        "highlights": ["White marble dome", "Lattice screens"],
+        "duration": "45 minutes",
+        "wiki": "Hoshang Shah's Tomb"
+      },
+      {
+        "slug": "jami-masjid-mandu",
+        "name": "Jami Masjid",
+        "type": "Mosque",
+        "interests": ["heritage"],
+        "about": "A grand mosque modelled on the Great Mosque of Damascus, completed in the 15th century. Its courtyard and domed colonnades are strikingly symmetrical.",
+        "highlights": ["Vast courtyard", "Rows of domes"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "pachmarhi",
+    "name": "Pachmarhi",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "hill station",
+    "tagline": "Queen of the Satpuras",
+    "about": "Madhya Pradesh's only hill station, set in the Satpura range at about 1,100 m. Forests, waterfalls, gorges and ancient caves make it ideal for nature walks.",
+    "interests": ["mountains", "nature", "adventure", "spiritual"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 3,
+    "gettingThere": "Pipariya railway station is about 50 km away, and Bhopal airport is roughly a 5-hour drive.",
+    "wiki": "Pachmarhi",
+    "tips": [
+      "Many sights are reached by permitted gypsies, which you can book in town.",
+      "Some trails and waterfalls close in the monsoon for safety.",
+      "Mahashivratri brings a big pilgrimage to the Chauragarh temple."
+    ],
+    "attractions": [
+      {
+        "slug": "dhoopgarh",
+        "name": "Dhoopgarh",
+        "type": "Viewpoint",
+        "interests": ["mountains", "nature"],
+        "about": "The highest point in the Satpura range at about 1,350 m. It is the best place in Pachmarhi for sunrise and sunset.",
+        "highlights": ["Sunset over the Satpuras", "Highest point in central India"],
+        "duration": "2 hours",
+        "bestTime": "Sunset",
+        "wiki": "Dhupgarh"
+      },
+      {
+        "slug": "bee-falls",
+        "name": "Bee Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A popular waterfall reached by a short walk down stone steps. It feeds a pool where visitors can paddle in the dry season.",
+        "highlights": ["Natural pool", "Forest walk"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "pandav-caves-pachmarhi",
+        "name": "Pandav Caves",
+        "type": "Caves",
+        "interests": ["heritage"],
+        "about": "Five rock-cut caves on a low hill, believed to be ancient Buddhist dwellings. Local legend links them to the Pandavas of the Mahabharata.",
+        "highlights": ["Rock-cut chambers", "Garden around the hill"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "jata-shankar",
+        "name": "Jata Shankar",
+        "type": "Caves",
+        "interests": ["spiritual", "nature"],
+        "about": "A sacred cave in a deep ravine with a natural Shiva linga and rock formations resembling Shiva's matted hair. A stream rises inside the cave.",
+        "highlights": ["Natural stalagmite linga", "Gorge walk"],
+        "duration": "1 hour"
+      },
+      {
+        "slug": "satpura-national-park",
+        "name": "Satpura National Park",
+        "type": "National Park",
+        "interests": ["wildlife", "nature", "adventure"],
+        "about": "A tiger reserve around Pachmarhi known for walking safaris, canoe trips and jeep safaris, with entry from Madhai. Sloth bears, leopards and Indian giant squirrels live here.",
+        "highlights": ["Walking and canoe safaris", "Sloth bears", "Denwa river backwaters"],
+        "duration": "Half day",
+        "wiki": "Satpura National Park"
+      }
+    ]
+  },
+  {
+    "slug": "kanha",
+    "name": "Kanha",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "national park",
+    "tagline": "Sal forests and barasingha meadows",
+    "about": "Kanha Tiger Reserve in the Maikal hills is one of India's finest wildlife parks, with sal forests and wide meadows. It saved the hard-ground barasingha from extinction and is said to have inspired The Jungle Book.",
+    "interests": ["wildlife", "nature"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 3,
+    "gettingThere": "Jabalpur airport is about 160 km away, and Gondia and Jabalpur are the nearest major railway stations.",
+    "wiki": "Kanha Tiger Reserve",
+    "tips": [
+      "Core zones are closed from July to September.",
+      "Book safari permits online on the MP forest department portal well in advance.",
+      "Winter mornings are very cold in open jeeps, so carry warm layers."
+    ],
+    "attractions": [
+      {
+        "slug": "kanha-safari",
+        "name": "Core Zone Safari",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "Jeep safaris run in the Kanha, Kisli, Mukki and Sarhi core zones. Tigers, leopards, gaur, dholes and the barasingha are the main draws.",
+        "highlights": ["Tigers", "Barasingha herds", "Gaur (Indian bison)"],
+        "duration": "4–5 hours per safari",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "kanha-meadows",
+        "name": "Kanha Meadows",
+        "type": "Nature",
+        "interests": ["wildlife", "nature"],
+        "about": "Open grasslands in the Kanha zone where herds of deer graze and predators hunt. They are among the most photographed landscapes in Indian wildlife.",
+        "highlights": ["Barasingha and chital herds", "Misty winter mornings"],
+        "duration": "During safari"
+      },
+      {
+        "slug": "bamni-dadar",
+        "name": "Bamni Dadar",
+        "type": "Viewpoint",
+        "interests": ["nature"],
+        "about": "A plateau viewpoint inside the park, often called Sunset Point. It overlooks the forest canopy stretching to the horizon.",
+        "highlights": ["Sunset over the forest", "Gaur and sambar sightings"],
+        "duration": "During evening safari",
+        "bestTime": "Sunset"
+      },
+      {
+        "slug": "kanha-museum",
+        "name": "Kanha Interpretation Centre",
+        "type": "Museum",
+        "interests": ["wildlife", "culture"],
+        "about": "A small museum at Kanha with exhibits on the park's ecology, wildlife and local Baiga and Gond communities.",
+        "highlights": ["Ecology displays", "Wildlife conservation story"],
+        "duration": "1 hour"
+      }
+    ]
+  },
+  {
+    "slug": "bandhavgarh",
+    "name": "Bandhavgarh",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "national park",
+    "tagline": "High tiger density, ancient fort",
+    "about": "A compact tiger reserve in the Vindhya hills known for one of the highest tiger densities in India. An ancient hilltop fort and rock-cut caves add history to the safari.",
+    "interests": ["wildlife", "nature", "heritage"],
+    "bestMonths": [10, 11, 12, 1, 2, 3, 4, 5, 6],
+    "idealDays": 3,
+    "gettingThere": "Umaria railway station is about 35 km away, and Jabalpur airport is roughly 170 km away.",
+    "wiki": "Bandhavgarh National Park",
+    "tips": [
+      "Core zones are closed from July to September.",
+      "Plan at least three to four safaris for a good chance of tiger sightings.",
+      "Summer (April–June) is hot but tigers are easier to spot near water."
+    ],
+    "attractions": [
+      {
+        "slug": "tala-zone-safari",
+        "name": "Tala Zone Safari",
+        "type": "Safari",
+        "interests": ["wildlife"],
+        "about": "The most famous of the three core zones, alongside Magadhi and Khitauli. Its valleys and meadows are home to several well-known tiger families.",
+        "highlights": ["Tiger sightings", "Chakradhara meadow", "Leopards and sloth bears"],
+        "duration": "4–5 hours per safari",
+        "bestTime": "Early morning"
+      },
+      {
+        "slug": "bandhavgarh-fort",
+        "name": "Bandhavgarh Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "An ancient fort atop Bandhavgarh hill, linked in legend to Lord Rama. Access is restricted because it lies within the tiger reserve.",
+        "highlights": ["Ancient ramparts", "Views over the forest"],
+        "duration": "Varies",
+        "goodToKnow": ["Access is limited and controlled by the forest department."]
+      },
+      {
+        "slug": "shesh-shaiya",
+        "name": "Shesh Shaiya",
+        "type": "Monument",
+        "interests": ["heritage", "spiritual"],
+        "about": "A large statue of Vishnu reclining on the serpent Sheshnag, carved near a spring at the base of the fort hill. It is visited on the Tala safari route.",
+        "highlights": ["Reclining Vishnu", "Spring that feeds the Charanganga stream"],
+        "duration": "During safari"
+      },
+      {
+        "slug": "bandhavgarh-caves",
+        "name": "Ancient Caves",
+        "type": "Caves",
+        "interests": ["heritage"],
+        "about": "Man-made caves in the park's sandstone hills, some with Brahmi inscriptions dating back nearly two thousand years. A few are visible from safari routes.",
+        "highlights": ["Brahmi inscriptions", "Carved animal figures"],
+        "duration": "During safari"
+      }
+    ]
+  },
+  {
+    "slug": "ujjain",
+    "name": "Ujjain",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "pilgrimage",
+    "tagline": "City of Mahakal",
+    "about": "One of Hinduism's seven sacred cities, Ujjain on the Shipra river is home to the Mahakaleshwar Jyotirlinga and hosts the Simhastha Kumbh Mela every twelve years. It was also a great centre of astronomy and learning.",
+    "interests": ["spiritual", "heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Ujjain Junction is well connected by rail, and Indore airport is about 55 km away.",
+    "wiki": "Ujjain",
+    "tips": [
+      "Book the Bhasma Aarti at Mahakaleshwar online well in advance.",
+      "Pair Ujjain with Omkareshwar and Indore for a Malwa circuit."
+    ],
+    "attractions": [
+      {
+        "slug": "mahakaleshwar",
+        "name": "Mahakaleshwar Jyotirlinga",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "One of the twelve Jyotirlingas and the only one where the linga faces south. The pre-dawn Bhasma Aarti, performed with sacred ash, is world famous.",
+        "highlights": ["Bhasma Aarti", "Shri Mahakal Lok corridor", "Nagchandreshwar shrine (opens on Nag Panchami)"],
+        "duration": "2–3 hours",
+        "bestTime": "Pre-dawn for Bhasma Aarti",
+        "goodToKnow": ["Bhasma Aarti requires advance registration and a dress code."],
+        "wiki": "Mahakaleshwar Jyotirlinga"
+      },
+      {
+        "slug": "ram-ghat-ujjain",
+        "name": "Ram Ghat",
+        "type": "Ghat",
+        "interests": ["spiritual", "water"],
+        "about": "The oldest and busiest ghat on the Shipra and a main bathing site during the Kumbh. The evening Shipra aarti is a lovely sight.",
+        "highlights": ["Evening aarti", "Riverside temples"],
+        "duration": "1 hour",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "kal-bhairav-temple",
+        "name": "Kal Bhairav Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A temple to Kal Bhairav, the guardian deity of Ujjain, known for the tradition of offering liquor to the deity.",
+        "highlights": ["Unique liquor offering ritual", "Old Maratha-era structure"],
+        "duration": "45 minutes"
+      },
+      {
+        "slug": "harsiddhi-temple",
+        "name": "Harsiddhi Temple",
+        "type": "Temple",
+        "interests": ["spiritual"],
+        "about": "A Shakti Peetha temple near Mahakaleshwar with two tall lamp pillars. When all the lamps are lit in the evening, it is a spectacular sight.",
+        "highlights": ["Deepstambh lamp pillars", "Evening lighting"],
+        "duration": "45 minutes",
+        "bestTime": "Evening"
+      },
+      {
+        "slug": "vedh-shala-ujjain",
+        "name": "Vedh Shala (Jantar Mantar)",
+        "type": "Observatory",
+        "interests": ["heritage"],
+        "about": "An observatory built by Sawai Jai Singh II in the 18th century. Ujjain was historically the prime meridian of Indian astronomy.",
+        "highlights": ["Masonry sundials", "Planetarium nearby"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "gwalior",
+    "name": "Gwalior",
+    "state": "Madhya Pradesh",
+    "region": "central",
+    "kind": "city",
+    "tagline": "Hill fort city of music",
+    "about": "Gwalior is crowned by one of India's most formidable hill forts, which Mughal emperor Babur described as 'the pearl amongst the fortresses of Hind'. The city is linked with the musician Tansen and is a UNESCO Creative City of Music.",
+    "interests": ["heritage", "culture"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Gwalior has its own airport and a major railway station on the Delhi–Mumbai line.",
+    "wiki": "Gwalior",
+    "tips": [
+      "Watch the evening light and sound show at Gwalior Fort.",
+      "The Tansen Music Festival is held every December."
+    ],
+    "attractions": [
+      {
+        "slug": "gwalior-fort",
+        "name": "Gwalior Fort",
+        "type": "Fort",
+        "interests": ["heritage"],
+        "about": "A hilltop fort with walls nearly 3 km long, holding palaces, temples and water tanks. Its history spans many dynasties, from the Tomars to the Scindias.",
+        "highlights": ["Man Mandir Palace with blue tiles", "Giant Jain rock sculptures", "Gurudwara Data Bandi Chhod"],
+        "duration": "3–4 hours",
+        "wiki": "Gwalior Fort"
+      },
+      {
+        "slug": "teli-ka-mandir",
+        "name": "Teli ka Mandir",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "The tallest structure within Gwalior Fort, a temple dating to around the 8th–9th century. It blends northern and southern Indian temple styles.",
+        "highlights": ["Barrel-vaulted roof", "Carved doorway"],
+        "duration": "30 minutes",
+        "wiki": "Teli ka Mandir"
+      },
+      {
+        "slug": "sas-bahu-temples",
+        "name": "Sas-Bahu Temples",
+        "type": "Temple",
+        "interests": ["heritage"],
+        "about": "Twin temples inside the fort built in the 11th century by the Kachchhapaghata dynasty. Their pillared halls are richly carved.",
+        "highlights": ["Carved pillars and ceilings", "Views from the fort edge"],
+        "duration": "30 minutes"
+      },
+      {
+        "slug": "jai-vilas-palace",
+        "name": "Jai Vilas Palace",
+        "type": "Palace",
+        "interests": ["heritage"],
+        "about": "A 19th-century European-style palace of the Scindia family, part of which is a museum. Its Durbar Hall holds two of the world's largest chandeliers.",
+        "highlights": ["Durbar Hall chandeliers", "Silver toy train on the dining table"],
+        "duration": "1.5–2 hours",
+        "wiki": "Jai Vilas Mahal"
+      },
+      {
+        "slug": "tansen-tomb",
+        "name": "Tomb of Tansen and Mohammad Ghaus",
+        "type": "Tomb",
+        "interests": ["heritage", "culture"],
+        "about": "The tomb of the Sufi saint Mohammad Ghaus, with the smaller tomb of his disciple Tansen, one of Akbar's nine jewels, in its garden.",
+        "highlights": ["Mughal stone latticework", "Tansen's tomb"],
+        "duration": "45 minutes"
+      }
+    ]
+  },
+  {
+    "slug": "bastar",
+    "name": "Bastar (Jagdalpur)",
+    "state": "Chhattisgarh",
+    "region": "central",
+    "kind": "town",
+    "tagline": "Waterfalls and tribal heartland",
+    "about": "Bastar in southern Chhattisgarh is a land of thick forests, waterfalls and vibrant tribal cultures. Jagdalpur is the base for visiting Chitrakote Falls and Kanger Valley National Park.",
+    "interests": ["nature", "culture", "water", "adventure"],
+    "bestMonths": [7, 8, 9, 10, 11, 12, 1, 2],
+    "idealDays": 3,
+    "gettingThere": "Jagdalpur has a small airport with limited flights, and Raipur, about 300 km away, is the nearest major airport.",
+    "offbeat": true,
+    "wiki": "Bastar district",
+    "tips": [
+      "Bastar Dussehra, a 75-day festival, is the region's most famous celebration.",
+      "Visit a weekly haat (tribal market) to see local crafts and produce.",
+      "Check current local advisories before travelling to remote areas."
+    ],
+    "attractions": [
+      {
+        "slug": "chitrakote-falls",
+        "name": "Chitrakote Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A wide horseshoe-shaped waterfall on the Indravati river, about 40 km from Jagdalpur. It is often called the Niagara of India and is at its fullest in the monsoon.",
+        "highlights": ["Horseshoe falls", "Boat ride near the base", "Rainbows in the spray"],
+        "duration": "2–3 hours",
+        "bestTime": "Monsoon and soon after",
+        "wiki": "Chitrakote Falls"
+      },
+      {
+        "slug": "tirathgarh-falls",
+        "name": "Tirathgarh Falls",
+        "type": "Waterfall",
+        "interests": ["nature", "water"],
+        "about": "A stepped waterfall on the Kanger river inside Kanger Valley National Park. Water cascades down a series of rock terraces.",
+        "highlights": ["Tiered cascades", "Small Shiva temple"],
+        "duration": "1.5 hours",
+        "wiki": "Tirathgarh Falls"
+      },
+      {
+        "slug": "kanger-valley",
+        "name": "Kanger Valley National Park",
+        "type": "National Park",
+        "interests": ["nature", "wildlife", "adventure"],
+        "about": "A forested valley known for its limestone caves and rich birdlife, including the hill myna, Chhattisgarh's state bird.",
+        "highlights": ["Kutumsar and Kailash caves", "Hill mynas", "Forest drives"],
+        "duration": "Half day",
+        "goodToKnow": ["The caves usually close during the monsoon."],
+        "wiki": "Kanger Valley National Park"
+      },
+      {
+        "slug": "kutumsar-cave",
+        "name": "Kutumsar Cave",
+        "type": "Caves",
+        "interests": ["nature", "adventure"],
+        "about": "A deep limestone cave with stalactites, stalagmites and blind fish in its pools. A guide leads visitors through the narrow passages.",
+        "highlights": ["Stalactite formations", "Blind cave fish"],
+        "duration": "1.5 hours",
+        "wiki": "Kutumsar Cave"
+      },
+      {
+        "slug": "danteshwari-temple",
+        "name": "Danteshwari Temple, Dantewada",
+        "type": "Temple",
+        "interests": ["spiritual", "culture"],
+        "about": "A revered Shakti Peetha at the confluence of the Shankini and Dankini rivers, dedicated to Bastar's guardian goddess. It is central to Bastar Dussehra.",
+        "highlights": ["River confluence", "Tribal festival traditions"],
+        "duration": "1 hour",
+        "wiki": "Danteshwari Temple"
+      }
+    ]
+  },
+  {
+    "slug": "raipur",
+    "name": "Raipur and Sirpur",
+    "state": "Chhattisgarh",
+    "region": "central",
+    "kind": "city",
+    "tagline": "Gateway to Chhattisgarh's heritage",
+    "about": "Raipur, Chhattisgarh's capital, is a good base for exploring the state's tribal culture and ancient sites. Nearby Sirpur has brick temples and Buddhist monasteries dating back to around the 6th–8th centuries.",
+    "interests": ["heritage", "culture", "wildlife"],
+    "bestMonths": [10, 11, 12, 1, 2, 3],
+    "idealDays": 2,
+    "gettingThere": "Swami Vivekananda Airport and Raipur Junction connect the city to major Indian cities; Sirpur is about 80 km away.",
+    "offbeat": true,
+    "wiki": "Raipur",
+    "tips": [
+      "Combine Sirpur and Barnawapara in one long day trip from Raipur.",
+      "The Sirpur National Dance and Music Festival is held in winter."
+    ],
+    "attractions": [
+      {
+        "slug": "laxman-temple-sirpur",
+        "name": "Lakshmana Temple, Sirpur",
+        "type": "Temple",
+        "interests": ["heritage", "spiritual"],
+        "about": "One of the finest brick temples in India, built around the 7th century. Its finely moulded brick spire is remarkably well preserved.",
+        "highlights": ["Carved brick shikhara", "Stone doorway with Vishnu motifs"],
+        "duration": "1 hour",
+        "wiki": "Lakshmana Temple, Sirpur"
+      },
+      {
+        "slug": "sirpur-monuments",
+        "name": "Sirpur Group of Monuments",
+        "type": "Archaeological Site",
+        "interests": ["heritage", "spiritual"],
+        "about": "Excavated remains of Buddhist viharas, Hindu and Jain temples and a market along the Mahanadi. Sirpur was a major centre of learning visited by the pilgrim Xuanzang.",
+        "highlights": ["Buddhist viharas", "Surang Tila temple", "Mahanadi riverbank"],
+        "duration": "2–3 hours",
+        "wiki": "Sirpur Group of Monuments"
+      },
+      {
+        "slug": "barnawapara",
+        "name": "Barnawapara Wildlife Sanctuary",
+        "type": "National Park",
+        "interests": ["wildlife", "nature"],
+        "about": "A sanctuary of teak and sal forest about 100 km from Raipur. Leopards, gaur, sloth bears and many birds live here.",
+        "highlights": ["Jeep safari", "Gaur herds", "Birdwatching"],
+        "duration": "Half day",
+        "wiki": "Barnawapara Wildlife Sanctuary"
+      },
+      {
+        "slug": "mahant-ghasidas-museum",
+        "name": "Mahant Ghasidas Memorial Museum",
+        "type": "Museum",
+        "interests": ["heritage", "culture"],
+        "about": "One of the oldest museums in India, founded in 1875, with sculptures, coins and tribal artefacts from across Chhattisgarh.",
+        "highlights": ["Ancient sculptures from Sirpur", "Tribal galleries"],
+        "duration": "1.5 hours"
+      },
+      {
+        "slug": "purkhauti-muktangan",
+        "name": "Purkhauti Muktangan",
+        "type": "Museum",
+        "interests": ["culture"],
+        "about": "An open-air museum in Naya Raipur showcasing Chhattisgarh's tribal and folk traditions through life-size installations and huts.",
+        "highlights": ["Tribal village replicas", "Folk art installations"],
+        "duration": "1.5–2 hours"
+      }
+    ]
+  }
+]
